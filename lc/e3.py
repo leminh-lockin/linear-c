@@ -3,7 +3,7 @@
 python -m lc.e3 --cell 16x16 --font UbuntuSansMono --fit stretch --seed 0 --steps 800 [--mode shapes|style]
 style = same-budget human font (E4.1): only contrast, offset, blur and stroke weight are trained.
 """
-import argparse, hashlib, json, math, statistics as st, time
+import argparse, hashlib, importlib.metadata as md, json, math, statistics as st, time
 from pathlib import Path
 import numpy as np
 import torch
@@ -59,6 +59,9 @@ def main():
     a = ap.parse_args(); w, h = map(int, a.cell.split("x"))
     start = glyphs.atlas(a.font, h, w, a.fit, a.contrast)
     a.start_sha = hashlib.sha256(start.tobytes()).hexdigest()  # the letters themselves are part of the settings
+    # audit G2: resume only with the same training code, model revision and library versions
+    a.code_sha = hashlib.sha256(b"".join((ROOT / "lc" / f).read_bytes() for f in ("e3.py", "learn.py", "vlm.py", "pages.py", "read.py"))
+                                + " ".join(md.version(x) for x in ("torch", "transformers", "pillow", "numpy")).encode()).hexdigest()
     tag = f"e3_{a.mode}_{a.cell}_{a.font}_s{a.seed}_n{a.steps}"
     def matches(d):  # resume only an unfinished run with exactly the same settings
         c = json.loads((d / "config.json").read_text())

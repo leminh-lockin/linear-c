@@ -31,13 +31,20 @@ def paired(a, b, key="cer"):
     return dict(pages=len(ids), base=base, arm=float(np.minimum(y, 1).mean()), gain=d, lo=lo, hi=hi, relative=d / base)
 
 
+def without_runaways(a, b):
+    ok = [i for i in a if not a[i]["runaway"] and not b[i]["runaway"]]
+    return {i: a[i] for i in ok}, {i: b[i] for i in ok}
+
+
 def main():
     run, base, *arms = sys.argv[1:]; data = load(run); out = {}
     for check in dict.fromkeys(c for c, _ in data):
         for arm in arms:
-            for key in ("cer", "cer_merged"):
+            for key in ("cer", "cer_merged", "no_runaway"):
                 if (check, arm) in data:
-                    c = out[f"{check}/{arm}/{key}"] = paired(data[check, base], data[check, arm], key)
+                    x, y = data[check, base], data[check, arm]
+                    if key == "no_runaway": x, y = without_runaways(x, y)
+                    c = out[f"{check}/{arm}/{key}"] = paired(x, y, "cer" if key == "no_runaway" else key)
                     print(f"{check:9} {arm:10} {key:10} {base} {c['base']:.4f} -> {c['arm']:.4f}  gain {c['gain']:+.4f} [{c['lo']:+.4f}, {c['hi']:+.4f}]  relative {100 * c['relative']:+.1f}%  n={c['pages']}")
     (Path(run) / "comparison.json").write_text(json.dumps(out, indent=1))
 
