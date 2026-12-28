@@ -9,7 +9,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from . import glyphs, pages as P
-from .learn import Glyphs, checkpointing, jitter, quantize
+from .learn import Glyphs, jitter, quantize
 from .read import read_pages
 from .runs import ROOT, Run
 
@@ -80,13 +80,14 @@ def main():
         run.finish(dict(step=step, val=vals, best=min(vals, key=lambda v: v[1]) if vals else None), status)
 
     def validate():
-        checkpointing(q.model, False); torch.cuda.empty_cache()
+        torch.cuda.empty_cache()
         g = net.final(); np.save(run.dir / f"g_{step:05d}.npy", g)
         r = read_pages(q, run, g, "val", range(300, 300 + a.val_pages), kind="val", step=step)
         vals.append([step, st.mean(min(x["cer"], 1) for x in r)]); print("VAL", step, round(vals[-1][1], 4), flush=True)
-        checkpointing(q.model); torch.cuda.empty_cache()
+        torch.cuda.empty_cache()
 
-    checkpointing(q.model); t = time.time()
+    assert not q.model.training and not any(getattr(x, "gradient_checkpointing", False) for x in q.model.modules())  # audit G2: plain eval mode
+    t = time.time()
 
     def train():
         nonlocal step, skipped

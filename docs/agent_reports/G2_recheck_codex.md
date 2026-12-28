@@ -1,0 +1,11 @@
+FAIL
+
+**Resume fault fixed.** The regression test passed. I also ran 63 CPU cases with in-memory saves, the actual page reader and simulated generation. Every schedule recorded each due score once, selected the final candidate as best and finished `complete`, including 825 steps with `val_every=100`. [tests/test_learn.py:55](tests/test_learn.py:55) · [lc/e3.py:42](lc/e3.py:42)
+
+STOP before the final step saved the preceding step. STOP at entry or between validation batches left the final score pending, and resume reran validation. STOP during the last batch or after the score was saved allowed completion. An interruption after the score was saved resumed directly to `complete`. [lc/read.py:21](lc/read.py:21) · [lc/runs.py:30](lc/runs.py:30) · [lc/e3.py:46](lc/e3.py:46)
+
+The settings match includes `start_sha`. E3 saves and restores `skipped` and raises on the sixth nonfinite-gradient step. [lc/e3.py:61](lc/e3.py:61) · [lc/e3.py:74](lc/e3.py:74) · [lc/e3.py:79](lc/e3.py:79) · [lc/e3.py:101](lc/e3.py:101)
+
+**Checkpoint equivalence remains unproven.** The “train no checkpoint” arm clears only two parent flags. Transformers checks each block’s flag. I replayed the mode switches on a small CPU Qwen3-VL model with 52 blocks. All 52 remained enabled in that arm. [lc/e2b.py:13](lc/e2b.py:13) · [modeling_utils.py:3243](.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3243) · [modeling_layers.py:96](.venv/lib/python3.12/site-packages/transformers/modeling_layers.py:96)
+
+The final eval retained the embedding hook and showed the same 1.5234375 maximum logit shift as checkpointed batch 1. Relative gradient error was 29.86% in final eval and 30.42% with checkpointing, versus 1.27% on the initial eval repeat. These comparisons against the first eval cannot isolate checkpointing or attribute the shift to bf16 rounding. [lc/learn.py:39](lc/learn.py:39) · [metrics.json:10](results/20261228_012402_e2b_16x16/metrics.json:10) · [metrics.json:42](results/20261228_012402_e2b_16x16/metrics.json:42) · [metrics.json:106](results/20261228_012402_e2b_16x16/metrics.json:106)
