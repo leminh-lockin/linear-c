@@ -21,3 +21,6 @@
 - E1 so far: 16x16 0.203 (UbuntuSansMono stretch), 8x16 0.444 (CourierNewBold stretch), 8x12 0.962. Knee cell = 16x16. The full job was stopped by hand after 8x12 because the smaller cells are expected above 90%; they are rerun with `--quick` (2 fonts generated instead of 5) to confirm that. The unfinished 8x8 run folder has status "running" and is not used.
 - Codex 1 (sol 6.2, high, 1426 reasoning tokens) reviewed E2/E3 before any training: float32 check would not fit on the GPU, resume would crash (numpy float in the optimizer state), the style control could not learn stroke weight, resume could mix settings, E2 could miss a cut deepstack path. All 8 findings fixed.
 - Muse bridge works after Loc updated its rules. First job accepted; it found that `cer("")` divides by zero (now a clear error).
+- E1 more: 12x16 0.253, 10x16 0.326 (`results/20261228_00*_e1_12x16`, `_e1_10x16`).
+- G1 (Codex 2, sol 6.2 high, 17,790 reasoning tokens): CONDITIONAL. Numbers reproduce exactly, no leaks. Conditions and fixes are in the protocol addition of 00:50.
+- Literature (Muse, titles checked by script): 2612.35654 "The Pixel Tax" reports an English legibility size of 8.4 px/em for Qwen3-VL-8B and flat thresholds over font weight. More evidence against a large effect of shape.

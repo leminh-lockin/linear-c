@@ -27,3 +27,8 @@
   2. Batch size changes the greedy text of a page (0/8 identical, mean CER 0.391 vs 0.399 for batch 1 and 8) although equal-sized pages need no padding. Every arm therefore uses batch 8 and the same page order.
   3. Validation pages: 0-19 rank fonts by loss, 100-139 choose the best font by generation, 200-279 measure the reported curve, so the curve does not carry the selection bias.
 - **2026-12-28 00:25, during E1.** Cells 12x16 and 10x16 are added to the reading curve, because the best font goes from 20% CER at 16x16 to above 40% at 8x16 and a matched-CER comparison needs points in between. Same procedure and pages. They do not replace a listed cell and do not change the rule for the knee.
+- **2026-12-28 00:50, conditions of audit G1 (CONDITIONAL), before any training.**
+  1. Human baseline at the training cells: a deep search (52 faces including bold and light weights, six fits, two contrasts; loss on val 0-19; generation on val 100-179 for 10 candidates) replaces the first choice of baseline. Pixel fonts now keep their designed spacing.
+  2. The output cap is a constant 410 tokens for every page and arm (before: twice the longest reference of the batch, 392 to 410).
+  3. Runaways weigh heavily at small cells, so final comparisons also report the result without pages where either arm ran away.
+  4. Training cells: 16x16 (knee) and 12x16 as "the next smaller cell", because 12x16 reading like 16x16 would mean 25% fewer pixels.

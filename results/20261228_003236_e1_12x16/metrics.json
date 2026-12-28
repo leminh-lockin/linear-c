@@ -1,3 +1,69 @@
 {
- "status": "running"
+ "status": "complete",
+ "cell": [
+  12,
+  16
+ ],
+ "best": [
+  "UbuntuSansMono",
+  "stretch",
+  "plain"
+ ],
+ "cer": 0.25283203125,
+ "lo": 0.230321044921875,
+ "hi": 0.284033203125,
+ "visual_tokens": 48,
+ "chars_per_token": 5.333333333333333,
+ "chars_per_token_unpadded": 5.333333333333333,
+ "runaways": 2,
+ "variants": 204,
+ "fonts": 34,
+ "top5": [
+  {
+   "v": [
+    "LiberationMonoBold",
+    "stretch",
+    "plain"
+   ],
+   "loss": 0.706306716799736,
+   "cer": 0.259375
+  },
+  {
+   "v": [
+    "UbuntuMono",
+    "stretch",
+    "plain"
+   ],
+   "loss": 0.7114421159029007,
+   "cer": 0.25546875
+  },
+  {
+   "v": [
+    "UbuntuSansMono",
+    "stretch",
+    "plain"
+   ],
+   "loss": 0.7121125817298889,
+   "cer": 0.23759765625
+  },
+  {
+   "v": [
+    "MesloLGS",
+    "stretch",
+    "plain"
+   ],
+   "loss": 0.7298409521579743,
+   "cer": 0.24765625
+  },
+  {
+   "v": [
+    "TrebuchetMS",
+    "native",
+    "alt"
+   ],
+   "loss": 0.7373523503541947,
+   "cer": 0.2568359375
+  }
+ ],
+ "minutes": 5.0
 }

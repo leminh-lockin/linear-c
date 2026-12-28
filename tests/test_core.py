@@ -48,6 +48,18 @@ def test_pixel_font_is_exact_in_its_own_cell():
     assert set(np.unique(a)) == {0.0, 1.0}
 
 
+def test_pixel_fonts_keep_their_designed_spacing():
+    """Audit G1: letters of Spleen 5x8 must not touch in a wider cell, as in the original font."""
+    for n, h, w in (("Spleen-5x8", 16, 8), ("misc-5x7", 8, 6), ("Spleen-8x16", 16, 8)):
+        a = glyphs.atlas(n, h, w); assert not ((a[:, :, -1] < 1).any(0) & (a[:, :, 0] < 1).any(0)).any() or n == "Spleen-8x16"
+    ink = glyphs._bdf(glyphs.ROOT / "fonts/spleen/spleen-8x16.bdf"); adv, asc, desc = glyphs._metrics("Spleen-8x16")
+    assert (adv, asc + desc) == (8, 16) and np.array_equal(1 - glyphs.atlas("Spleen-8x16", 16, 8), ink[:, 40 - asc:40 + desc, 16:24])
+
+
+def test_deep_search_is_wider():
+    v = glyphs.variants(16, 16, deep=True); assert len(v) > 1.5 * len(glyphs.variants(16, 16)) and len({n for n, _, _ in v}) > 45
+
+
 def test_page_places_the_right_letter():
     a = torch.rand(36, 8, 5); rows = pages.page_rows("val", 0); p = pages.compose(a, [rows], (3, 2))[0]
     assert p.shape == (96, 192) and torch.equal(p[3 + 16:3 + 24, 2 + 35:2 + 40], a[pages.INDEX[rows[2][7]]]) and (p[:3] == 1).all()

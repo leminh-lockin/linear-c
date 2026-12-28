@@ -9,7 +9,7 @@ from . import pages as P
 ENGLISH = ("The library opens at nine in the morning and closes late in the evening. Students often meet there to read, "
            "compare their notes and prepare for the next exam. On rainy days every seat near the window is taken.")
 runs = {}
-for f in sorted((ROOT / "results").glob("*_e1_*/metrics.json")):
+for f in [*sorted((ROOT / "results").glob("*_e1_*/metrics.json")), *sorted((ROOT / "results").glob("*_e1deep_*/metrics.json"))]:  # deep wins
     m = json.loads(f.read_text())
     if m["status"] == "complete": runs[tuple(m["cell"])] = (m, f.parent.name)
 tok = Qwen("cpu", load=False).tok

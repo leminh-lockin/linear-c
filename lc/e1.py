@@ -15,23 +15,24 @@ def losses(q, a, idx, batch=10):
     return out
 
 
-def cell(q, w, h, quick=False):
-    t0, run = time.time(), Run(f"e1_{w}x{h}", w=w, h=h, prompt=PROMPT, batch=8, quick=quick, screen="val 0-19", choose="val 100-139", measure="val 200-279")
+def cell(q, w, h, quick=False, deep=False):
+    choose = range(100, 180) if deep else range(100, 140)
+    t0, run = time.time(), Run(f"e1{'deep' if deep else ''}_{w}x{h}", w=w, h=h, prompt=PROMPT, batch=8, quick=quick, deep=deep, screen="val 0-19", choose=f"val 100-{choose[-1]}", measure="val 200-279")
     get = lambda v: glyphs.atlas(v[0], h, w, *v[1:])
-    vs = glyphs.variants(h, w)
+    vs = glyphs.variants(h, w, deep)
     L = {}
     for v in vs:
         run.check_stop(); L[v] = losses(q, get(v), list(range(5)))
-    for v in sorted(vs, key=lambda v: st.mean(L[v]))[:20 if quick else 50]:
+    for v in sorted(vs, key=lambda v: st.mean(L[v]))[:20 if quick else 100 if deep else 50]:
         run.check_stop(); L[v] += losses(q, get(v), list(range(5, 20)))
     full = sorted((v for v in vs if len(L[v]) == 20), key=lambda v: st.mean(L[v]))
     for v in vs: run.row(kind="loss", font=v[0], fit=v[1], contrast=v[2], loss=L[v])
-    top, seen = [], set()
-    for v in full:  # five different fonts, each with its best fit and contrast
-        if v[0] not in seen and len(top) < (2 if quick else 5): seen.add(v[0]); top.append(v)
+    top, seen = [], []
+    for v in full:  # five different fonts, each with its best fit and contrast (deep: 10 candidates, up to 2 per font)
+        if seen.count(v[0]) < (2 if deep else 1) and len(top) < (2 if quick else 10 if deep else 5): seen.append(v[0]); top.append(v)
     score = {}
     for v in top:
-        r = read_pages(q, run, get(v), "val", range(100, 140), kind="choose", font=v[0], fit=v[1], contrast=v[2])
+        r = read_pages(q, run, get(v), "val", choose, kind="choose", font=v[0], fit=v[1], contrast=v[2])
         score[v] = st.mean(min(x["cer"], 1) for x in r); print(w, h, v, round(st.mean(L[v]), 4), round(score[v], 4), flush=True)
     best = min(top, key=score.get)
     r = read_pages(q, run, get(best), "val", range(200, 280), kind="measure", font=best[0], fit=best[1], contrast=best[2])
@@ -44,6 +45,6 @@ def cell(q, w, h, quick=False):
 
 if __name__ == "__main__":
     q = Qwen()
-    quick = "--quick" in sys.argv  # for cells expected to be unreadable: 2 fonts are generated instead of 5
+    quick, deep = "--quick" in sys.argv, "--deep" in sys.argv  # for cells expected to be unreadable: 2 fonts are generated instead of 5
     for c in sys.argv[1:]:
-        if c != "--quick": cell(q, *map(int, c.split("x")), quick=quick)
+        if c[0] != "-": cell(q, *map(int, c.split("x")), quick=quick, deep=deep)
