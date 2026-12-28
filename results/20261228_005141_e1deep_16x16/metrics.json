@@ -1,3 +1,114 @@
 {
- "status": "running"
+ "status": "complete",
+ "cell": [
+  16,
+  16
+ ],
+ "best": [
+  "UbuntuSansMono-300",
+  "stretch2",
+  "plain"
+ ],
+ "cer": 0.21552734375,
+ "lo": 0.174852294921875,
+ "hi": 0.264503173828125,
+ "visual_tokens": 64,
+ "chars_per_token": 4.0,
+ "chars_per_token_unpadded": 4.0,
+ "runaways": 5,
+ "variants": 612,
+ "fonts": 51,
+ "top5": [
+  {
+   "v": [
+    "UbuntuSansMono-300",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.5038217738270759,
+   "cer": 0.169775390625
+  },
+  {
+   "v": [
+    "MesloLGS",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.5111636266112327,
+   "cer": 0.173828125
+  },
+  {
+   "v": [
+    "UbuntuSansMono-300",
+    "stretch0",
+    "plain"
+   ],
+   "loss": 0.5177814424037933,
+   "cer": 0.21279296875
+  },
+  {
+   "v": [
+    "AndaleMono",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.5180007889866829,
+   "cer": 0.172802734375
+  },
+  {
+   "v": [
+    "DejaVuSansMono",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.5237146854400635,
+   "cer": 0.19853515625
+  },
+  {
+   "v": [
+    "TrebuchetMS",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.5243826150894165,
+   "cer": 0.1861328125
+  },
+  {
+   "v": [
+    "RobotoCondensed",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.5260606065392495,
+   "cer": 0.243994140625
+  },
+  {
+   "v": [
+    "UbuntuSansMono",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.5288814038038254,
+   "cer": 0.22255859375
+  },
+  {
+   "v": [
+    "DejaVuSansMono-Bold",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.5297544717788696,
+   "cer": 0.204931640625
+  },
+  {
+   "v": [
+    "UbuntuSansMono-500",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.5304555565118789,
+   "cer": 0.191796875
+  }
+ ],
+ "minutes": 16.5
 }

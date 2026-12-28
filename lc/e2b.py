@@ -6,14 +6,14 @@ from .runs import Run
 from .vlm import Qwen
 
 run, q = Run("e2b_16x16"), Qwen(); A = torch.tensor(glyphs.atlas("UbuntuSansMono", 16, 16, "stretch"), device="cuda")
-refs = [P.page_rows("train", i) for i in range(4)]; out = {}
+refs = [P.page_rows("train", i) for i in range(4)]; out = {}; N = len(q.answer_ids(refs[0]))
 
 
 def grad(ck, batch):
     checkpointing(q.model, ck != "eval") if ck != "train" else (checkpointing(q.model, False), q.model.train(), setattr(q.model.model.visual, "gradient_checkpointing", False), setattr(q.model.model.language_model, "gradient_checkpointing", False)); g = A.clone().requires_grad_(); L = []; logits = None
     for k in range(0, 4, batch):
         loss, lo = q.forced(P.compose(g, refs[k:k + batch]), refs[k:k + batch]); (loss.sum() / 4).backward(); L += loss.tolist()
-        if logits is None: logits = lo[0, :240].detach().float().cpu()
+        if logits is None: logits = lo[0, :N].detach().float().cpu()  # answer tokens of page 0 only
     return g.grad.flatten().cpu(), logits, L
 
 
