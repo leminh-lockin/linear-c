@@ -1,0 +1,69 @@
+{
+ "status": "complete",
+ "cell": [
+  8,
+  12
+ ],
+ "best": [
+  "NotoSans",
+  "stretch",
+  "plain"
+ ],
+ "cer": 0.9623046875,
+ "lo": 0.933836669921875,
+ "hi": 0.985302734375,
+ "visual_tokens": 24,
+ "chars_per_token": 10.666666666666666,
+ "chars_per_token_unpadded": 10.666666666666666,
+ "runaways": 73,
+ "variants": 202,
+ "fonts": 34,
+ "top5": [
+  {
+   "v": [
+    "NotoSansMono",
+    "stretch",
+    "plain"
+   ],
+   "loss": 2.1433202743530275,
+   "cer": 0.97119140625
+  },
+  {
+   "v": [
+    "AndaleMono",
+    "stretch",
+    "plain"
+   ],
+   "loss": 2.1760769486427307,
+   "cer": 0.9716796875
+  },
+  {
+   "v": [
+    "LiberationSansNarrow",
+    "stretch",
+    "plain"
+   ],
+   "loss": 2.183225762844086,
+   "cer": 0.97236328125
+  },
+  {
+   "v": [
+    "NotoSans",
+    "stretch",
+    "plain"
+   ],
+   "loss": 2.1856494426727293,
+   "cer": 0.95869140625
+  },
+  {
+   "v": [
+    "FreeMono",
+    "tall",
+    "plain"
+   ],
+   "loss": 2.1954964637756347,
+   "cer": 0.98916015625
+  }
+ ],
+ "minutes": 6.8
+}

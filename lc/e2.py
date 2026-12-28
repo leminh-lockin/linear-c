@@ -35,24 +35,32 @@ with torch.no_grad():
 save(); print(m, flush=True)
 
 # checkpointing: same logits, less memory
-one, m["checkpointing"] = refs[:1], {}
+one, m["checkpointing"], plain = refs[:1], {}, None
 for on in (False, True):
     checkpointing(q.model, on); torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
     g = A.clone().requires_grad_(); t = time.time()
     try:
-        loss, logits = q.forced(P.compose(g, one), one); loss.sum().backward(); torch.cuda.synchronize()
-        m["checkpointing"][str(on)] = dict(loss=loss.item(), grad_norm=g.grad.norm().item(), peak_gib=round(torch.cuda.max_memory_allocated() / 2**30, 2), s=round(time.time() - t, 2))
+        merged = []  # the four vision outputs that the language model really uses in this pass
+        vis = q.model.model.visual
+        hooks = [k.register_forward_hook(lambda mod, i, o: (o.retain_grad(), merged.append(o)) and None) for k in [vis.merger, *vis.deepstack_merger_list]]
+        loss, logits = q.forced(P.compose(g, one), one)
+        if on: m["checkpoint_logit_diff"] = (logits.detach().float().cpu() - plain).abs().max().item() if plain is not None else "no reference"
+        else: plain = logits.detach().float().cpu()
+        loss.sum().backward(); torch.cuda.synchronize()
+        m["checkpointing"][str(on)] = dict(loss=loss.item(), grad_norm=g.grad.norm().item(), peak_gib=round(torch.cuda.max_memory_allocated() / 2**30, 2), s=round(time.time() - t, 2),
+            answer_grad_per_vision_output=[x.grad.float().norm().item() for x in merged])
         del loss, logits
     except torch.OutOfMemoryError: m["checkpointing"][str(on)] = "out of memory"
-    g = None
+    for k in hooks: k.remove()
+    g, merged = None, []
 checkpointing(q.model, False); torch.cuda.empty_cache(); save(); print(m["checkpointing"], flush=True)
 
-# 3 finite differences in float32 on a 1-row page, so that rounding noise does not hide the change
-q.model.float(); r1 = [[refs[0][0]]]
-base = (A * 0.8 + 0.1)
+# 3 finite differences on the CPU (float32 does not fit on the GPU) on a 1-row page, so that rounding noise does not hide the change
+q.model.cpu().float(); q.device = "cpu"; torch.cuda.empty_cache(); r1 = [[refs[0][0]]]
+base = (A.cpu() * 0.8 + 0.1)
 f = lambda a: q.forced(P.compose(a, r1), r1)[0].sum()
 g = base.clone().requires_grad_(); f(g).backward(); G = g.grad
-used = torch.tensor(sorted({P.INDEX[c] for c in r1[0][0]}), device="cuda")
+used = torch.tensor(sorted({P.INDEX[c] for c in r1[0][0]}))
 order = G[used].abs().flatten().argsort(descending=True)
 pick = [*order[:5].tolist(), *order[torch.randperm(len(order) // 2, generator=torch.Generator().manual_seed(0))[:5] + 5].tolist()]
 m["finite_difference"] = []
@@ -64,11 +72,7 @@ for k in pick:
             u, d = base.clone(), base.clone(); u[c, y, x] += eps; d[c, y, x] -= eps
             fd = (f(u) - f(d)).item() / (2 * eps); best = best or []; best.append(fd)
     m["finite_difference"].append(dict(symbol=P.ALPHABET[c], y=y, x=x, autograd=G[c, y, x].item(), fd_001=best[0], fd_0003=best[1]))
-# which parts of the vision features carry gradient
-px = patchify(P.compose(base, r1)).detach().requires_grad_()
-vo = q.model.model.get_image_features(px, torch.tensor([[1, P.pad32(h) // 16, P.pad32(32 * w) // 16]], device="cuda"))
-m["feature_grads"] = [torch.autograd.grad(t.float().pow(2).sum(), px, retain_graph=True)[0].norm().item() for t in [torch.cat(list(vo.pooler_output)), *[torch.cat(list(d)) if isinstance(d, (list, tuple)) else d for d in vo.deepstack_features]]]
-del vo, px; save(); print(*m["finite_difference"], m["feature_grads"], sep="\n", flush=True)
+save(); print(*m["finite_difference"], sep="\n", flush=True)
 del q.model; torch.cuda.empty_cache(); q = Qwen()
 
 # 4 frozen weights and 5 tiny overfit: 4 fixed strings of 2 rows

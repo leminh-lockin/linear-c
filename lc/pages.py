@@ -53,6 +53,7 @@ def edit_distance(a, b):
 
 def cer(ref, hyp):
     ref, hyp = strip(ref), strip(hyp)
+    if not ref: raise ValueError("empty reference")
     return edit_distance(ref, hyp) / len(ref)
 
 

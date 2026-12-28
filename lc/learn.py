@@ -34,9 +34,8 @@ def jitter(pages, gen, noise=0.02, bright=0.05):
 
 
 def checkpointing(model, on=True):
-    """Transformers only checkpoints in training mode. This model has no active dropout, which e2 verifies."""
-    if on:
-        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-        model.train()
-    else:
-        model.gradient_checkpointing_disable(); model.eval()
+    """Transformers only checkpoints in training mode, so after one enable, train()/eval() is the switch.
+    (Enabling repeatedly piles up hooks.) e2 verifies that both modes give the same logits."""
+    if on and not getattr(model, "_lc_ckpt", False):
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); model._lc_ckpt = True
+    model.train(on)

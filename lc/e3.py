@@ -3,7 +3,7 @@
 python -m lc.e3 --cell 16x16 --font UbuntuSansMono --fit stretch --seed 0 --steps 800 [--mode shapes|style]
 style = same-budget human font (E4.1): only contrast, offset, blur and stroke weight are trained.
 """
-import argparse, json, statistics as st, time
+import argparse, json, math, statistics as st, time
 from pathlib import Path
 import numpy as np
 import torch
@@ -28,7 +28,7 @@ class Style(torch.nn.Module):
         b = blur / 4  # negative values sharpen
         x = F.conv2d(F.conv2d(x, k(b).view(1, 1, 3, 1), padding=(1, 0)), k(b).view(1, 1, 1, 3), padding=(0, 1))
         near = F.max_pool2d(F.pad(x, (1, 1, 1, 1)), 3, 1); thin = -F.max_pool2d(-F.pad(x, (1, 1, 1, 1)), 3, 1)
-        x = x + F.relu(weight) * (near - x) - F.relu(-weight) * (x - thin)
+        x = x + weight * torch.where(weight >= 0, near - x, x - thin)  # slope defined at 0
         x = x[:, 0, 1:-1, 1:-1] * torch.exp(contrast) + offset * 0.5
         return 1 - x + (x - x.clamp(0, 1)).detach()
 
@@ -47,7 +47,10 @@ def main():
     a = ap.parse_args(); w, h = map(int, a.cell.split("x"))
     start = glyphs.atlas(a.font, h, w, a.fit, a.contrast)
     tag = f"e3_{a.mode}_{a.cell}_{a.font}_s{a.seed}_n{a.steps}"
-    old = [d for d in sorted((ROOT / "results").glob(f"*_{tag}")) if (d / "last.pt").exists() and json.loads((d / "metrics.json").read_text())["status"] != "complete"]
+    def matches(d):  # resume only an unfinished run with exactly the same settings
+        c = json.loads((d / "config.json").read_text())
+        return (d / "last.pt").exists() and json.loads((d / "metrics.json").read_text())["status"] != "complete" and all(c.get(k) == v for k, v in vars(a).items())
+    old = [d for d in sorted((ROOT / "results").glob(f"*_{tag}")) if matches(d)]
     from .vlm import Qwen
     q = Qwen(); net = (Glyphs if a.mode == "shapes" else Style)(start).cuda()
     opt = torch.optim.Adam(net.parameters(), lr=a.lr); gen = torch.Generator("cuda").manual_seed(a.seed)
@@ -70,13 +73,13 @@ def main():
         vals.append([step, st.mean(min(x["cer"], 1) for x in r)]); print("VAL", step, round(vals[-1][1], 4), flush=True)
         checkpointing(q.model); torch.cuda.empty_cache()
 
-    if not vals: validate()
+    if step % a.val_every == 0 and (not vals or vals[-1][0] != step): validate(); save()  # start, or a validation cut short
     checkpointing(q.model); t, skipped = time.time(), 0
     while step < a.steps:
-        for gr in opt.param_groups: gr["lr"] = a.lr * min(1, (step + 1) / 20) * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * step / a.steps)))
+        for gr in opt.param_groups: gr["lr"] = a.lr * min(1, (step + 1) / 20) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * step / a.steps)))
         opt.zero_grad(); tot = 0.0
         for k in range(0, a.batch, a.micro):
-            refs = [P.page_rows("train", (a.seed + 1) * 10_000_000 + step * a.batch + k + j, rows=a.rows) for j in range(a.micro)]
+            refs = [P.page_rows("train", (a.seed + 1) * 10_000_000 + step * a.batch + k + j, rows=a.rows) for j in range(min(a.micro, a.batch - k))]
             loss = q.forced(jitter(P.compose(net(), refs), gen), refs)[0].sum() / a.batch
             loss.backward(); tot += loss.item()
         if torch.isfinite(net.g.grad).all(): opt.step(); net.clamp()
@@ -84,8 +87,9 @@ def main():
         step += 1
         run.row(kind="train", step=step, loss=tot, grad=net.g.grad.norm().item(), moved=float(np.abs(net.final() - start).mean()), skipped=skipped, s=round(time.time() - t, 1))
         if step % 25 == 0: print(step, round(tot, 4), round(time.time() - t), "s", flush=True)
-        if step % a.val_every == 0 or step == a.steps: validate()
-        if step % 50 == 0 or step == a.steps: save("complete" if step == a.steps else "running")
+        due = step % a.val_every == 0 or step == a.steps
+        if due or step % 50 == 0: save()
+        if due: validate(); save("complete" if step == a.steps else "running")
         if (ROOT / ".night/STOP").exists(): save("stopped"); return
     print("DONE", vals, flush=True)
 

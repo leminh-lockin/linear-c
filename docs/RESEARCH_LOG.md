@@ -18,3 +18,6 @@
 - Literature delta (3 web searches, no agent): no paper found that optimizes glyph shapes for a VLM reader. This is a short search, not proof of absence.
 - Muse answers pings but its schedule refuses `research_text`. Not worked around. It needs new rules pasted by Loc (`.night/muse/PASTE_RULES.txt`). Test job 89ece947d32c stays queued.
 - A speech worker of another project holds about 2.2 GB of VRAM. Not ours, left alone; training must fit in about 5.3 GB.
+- E1 so far: 16x16 0.203 (UbuntuSansMono stretch), 8x16 0.444 (CourierNewBold stretch), 8x12 0.962. Knee cell = 16x16. The full job was stopped by hand after 8x12 because the smaller cells are expected above 90%; they are rerun with `--quick` (2 fonts generated instead of 5) to confirm that. The unfinished 8x8 run folder has status "running" and is not used.
+- Codex 1 (sol 6.2, high, 1426 reasoning tokens) reviewed E2/E3 before any training: float32 check would not fit on the GPU, resume would crash (numpy float in the optimizer state), the style control could not learn stroke weight, resume could mix settings, E2 could miss a cut deepstack path. All 8 findings fixed.
+- Muse bridge works after Loc updated its rules. First job accepted; it found that `cer("")` divides by zero (now a clear error).

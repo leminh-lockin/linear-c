@@ -1,3 +1,69 @@
 {
- "status": "running"
+ "status": "complete",
+ "cell": [
+  8,
+  16
+ ],
+ "best": [
+  "CourierNewBold",
+  "stretch",
+  "plain"
+ ],
+ "cer": 0.443994140625,
+ "lo": 0.41157104492187496,
+ "hi": 0.481884765625,
+ "visual_tokens": 32,
+ "chars_per_token": 8.0,
+ "chars_per_token_unpadded": 8.0,
+ "runaways": 6,
+ "variants": 202,
+ "fonts": 34,
+ "top5": [
+  {
+   "v": [
+    "LiberationMono",
+    "native",
+    "plain"
+   ],
+   "loss": 1.1303723573684692,
+   "cer": 0.42998046875
+  },
+  {
+   "v": [
+    "LiberationMonoBold",
+    "stretch",
+    "plain"
+   ],
+   "loss": 1.138898092508316,
+   "cer": 0.48388671875
+  },
+  {
+   "v": [
+    "DejaVuSansMono",
+    "native",
+    "plain"
+   ],
+   "loss": 1.1696882367134094,
+   "cer": 0.4337890625
+  },
+  {
+   "v": [
+    "CourierNewBold",
+    "stretch",
+    "plain"
+   ],
+   "loss": 1.1762195914983749,
+   "cer": 0.41416015625
+  },
+  {
+   "v": [
+    "MesloLGS",
+    "native",
+    "plain"
+   ],
+   "loss": 1.177383816242218,
+   "cer": 0.42177734375
+  }
+ ],
+ "minutes": 5.6
 }

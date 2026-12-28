@@ -25,6 +25,14 @@ def test_style_starts_as_the_font_and_every_knob_gets_gradient():
     a = glyphs.atlas("UbuntuSansMono", 16, 16, "stretch"); s = e3.Style(a)
     assert abs(s.final() - a).max() < 1e-6
     (s() * torch.rand(36, 16, 16)).sum().backward()
-    assert (s.g.grad[:3] != 0).all()
+    assert (s.g.grad != 0).all()
     with torch.no_grad(): s.g[3] = 0.5
     assert s.final().mean() < a.mean()  # heavier strokes mean more ink
+
+
+def test_optimizer_state_reloads_safely(tmp_path):
+    import math
+    n = learn.Glyphs(torch.rand(36, 8, 5)); o = torch.optim.Adam(n.parameters())
+    for g in o.param_groups: g["lr"] = 0.01 * 0.5 * (1 + math.cos(math.pi * 3 / 8))
+    n().sum().backward(); o.step(); torch.save(o.state_dict(), tmp_path / "o.pt")
+    o.load_state_dict(torch.load(tmp_path / "o.pt", weights_only=True))
