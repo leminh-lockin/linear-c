@@ -1,0 +1,75 @@
+{
+ "status": "complete",
+ "clean/H": {
+  "cer": [
+   0.14269406392694065,
+   0.0,
+   0.42808219178082196
+  ],
+  "cer_nospace": 0.15120967741935484,
+  "gain": 1.5703125,
+  "characters_per_token": 7.46484375,
+  "runaways": 0,
+  "tokens": 64
+ },
+ "clean/L_s0": {
+  "cer": [
+   0.13219275927286417,
+   0.015363351345290512,
+   0.25325785015931807
+  ],
+  "cer_nospace": 0.1396408010048489,
+  "gain": 1.5703125,
+  "characters_per_token": 7.46484375,
+  "runaways": 0,
+  "tokens": 64
+ },
+ "clean/S256_s0": {
+  "cer": [
+   0.2809110629067245,
+   0.0,
+   0.75
+  ],
+  "cer_nospace": 0.28165374677002586,
+  "gain": 1.5703125,
+  "characters_per_token": 7.46484375,
+  "runaways": 1,
+  "tokens": 64
+ },
+ "clean/H512": {
+  "cer": [
+   0.08941241685144125,
+   0.0,
+   0.2590909090909091
+  ],
+  "cer_nospace": 0.09480218988254037,
+  "gain": 1.91796875,
+  "characters_per_token": 9.125,
+  "runaways": 0,
+  "tokens": 64
+ },
+ "clean/blank": {
+  "cer": [
+   0.9501175657254899,
+   0.9002351314509798,
+   1.0
+  ],
+  "cer_nospace": 0.9540229885057472,
+  "gain": 1.5703125,
+  "characters_per_token": 7.46484375,
+  "runaways": 0,
+  "tokens": 64
+ },
+ "clean/other": {
+  "cer": [
+   0.8811465466651945,
+   0.8246741015096636,
+   0.9620390455531453
+  ],
+  "cer_nospace": 0.8990478582289251,
+  "gain": 1.5703125,
+  "characters_per_token": 7.46484375,
+  "runaways": 0,
+  "tokens": 64
+ }
+}

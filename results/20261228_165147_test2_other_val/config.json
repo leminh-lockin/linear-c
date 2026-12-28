@@ -1,0 +1,62 @@
+{
+ "stage": "other",
+ "without": [],
+ "split": "val",
+ "pages": 4,
+ "first": 0,
+ "steps": 3000,
+ "H": {
+  "font": "Lato",
+  "squeeze": 0.85,
+  "W": 512,
+  "H": 128,
+  "pitch": 0.9,
+  "by": "word",
+  "dark": 1,
+  "blank": 0,
+  "track": 0.02,
+  "snap": false
+ },
+ "H512": {
+  "font": "Lato",
+  "squeeze": 0.85,
+  "W": 512,
+  "H": 128,
+  "pitch": 1.0,
+  "by": "word",
+  "dark": 1.0,
+  "blank": 0,
+  "track": 0.04,
+  "snap": false
+ },
+ "arms": {
+  "S256_s0": "results/20261228_152210_t2_S256_s0_n3000/g_01750.npy",
+  "L_s0": "results/20261228_160814_t2_L_s0_n3000/g_00500.npy"
+ },
+ "sha256": {
+  "S256_s0": "1a5c4c1c6a7f3c2baabe331e2a755ca0ea582443c1f86af9cb5e9e1e905ffb55",
+  "L_s0": "6bd95224850d17011fc6337fe3e1b52c8c9543c128b1b937060004e85f3b706a"
+ },
+ "prompt": "The image shows a passage of English text. Transcribe it exactly on one line. Output only the text.",
+ "name": "test2_other_val",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/test2.py",
+  "other",
+  "--split",
+  "val",
+  "--pages",
+  "4",
+  "--first",
+  "0"
+ ],
+ "commit": "6694f6516ccdd140d601284b1cd14532a14e3e12",
+ "dirty": false,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}

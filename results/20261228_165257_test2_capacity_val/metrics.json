@@ -1,0 +1,37 @@
+{
+ "status": "complete",
+ "random/L_s0": {
+  "cer": [
+   0.92431640625,
+   0.77294921875,
+   1.0
+  ],
+  "cer_nospace": 0.9021526418786693,
+  "gain": 6.1484375,
+  "characters_per_token": 8.0,
+  "runaways": 3,
+  "tokens": 64,
+  "signs_wrong": 0.78466796875,
+  "bits_per_token_fano": 5.399352813656641,
+  "bits_needed": 52.55717506513797,
+  "fano_of_unrelated_answers": 0.024272711405956215,
+  "bits_per_token_confusion": 17.21294158430456,
+  "bits_confusion_of_unrelated_answers": 8.486758088114474
+ },
+ "random/S256_s0": {
+  "cer": [
+   0.36014819007917465,
+   0.13330078125,
+   0.7893474088291746
+  ],
+  "cer_nospace": 0.3464087627481186,
+  "gain": 3.4765625,
+  "characters_per_token": 8.08203125,
+  "runaways": 1,
+  "tokens": 64,
+  "signs_wrong": 0.36328125,
+  "bits_per_token_fano": 16.589121376032377,
+  "bits_needed": 31.98740904876927,
+  "fano_of_unrelated_answers": 0.1720173731364234
+ }
+}
