@@ -25,6 +25,7 @@ class Rows:
     def ci(self, check, arm):  # mean and a bootstrap interval over pages
         x = self.raw(check, arm); m = x[np.random.default_rng(0).integers(0, len(x), (ONE_DRAW, len(x)))].mean(1); lo, hi = np.percentile(m, [2.5, 97.5]); return f"{num(x.mean())}% [{num(lo)}, {num(hi)}]"
     def median(self, check, arm): return num(float(np.median(self.raw(check, arm)))) + "%"
+    def lost(self, check, arm): return int((self.raw(check, arm) > .5).sum())  # protocol addition of 15:36
     def diff(self, check, a, b, check_b=None): return span(paired(self.data[check, a], self.data[check_b or check, b]))
     def runaways(self, check, arm): return sum(bool(r["runaway"]) for r in self.data[check, arm].values())
     def pages(self, check, arm): return len(self.data[check, arm])
