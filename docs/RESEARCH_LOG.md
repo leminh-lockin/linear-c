@@ -9,3 +9,5 @@
 - Experiment code lives in `lc/`, run with `python -m`, because `scripts/queue.py` would shadow the standard `queue` module.
 - `linear_c_pilot.py` is not in this folder, so the OCR-proxy fallback of section 9 would have to be rewritten.
 - Codex review of the queue found that workers could survive a timeout and that quick jobs could be marked as timeouts. Fixed, with tests.
+- Qwen3-VL-2B-Instruct @ 89644892e4d85e24eaac8bacfd4f463576704203: 512x128 page, 64 visual tokens, not resized, CER 0.047 on 128 characters, peak 4.0 GiB. Its generation_config turns sampling on, so greedy must be forced.
+- Muse: Loc asked for the web-account bridge. Copied from ACADEMIC-FORGE to `lc/muse_bridge/` (port 8791, sessions `lc-muse-*`, state in `.night/muse`). This replaces the CLI bridge. Loc explicitly allowed the tunnel. Close it at the end with `lc/muse_bridge/up.sh stop`.

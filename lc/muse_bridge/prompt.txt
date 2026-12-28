@@ -1,0 +1,11 @@
+Build a new custom connector named `linear-c-inbox` for the MCP server at `@URL@` (streamable HTTP). Do not reuse any older inbox connector, address or key. Every request must send the header `Authorization: Bearer <API key>`. Ask me for the API key and store it as the connector's secret; never repeat it in the chat.
+
+Then create a schedule that runs every 1 minute and does this:
+1. Call `claim_task`. If `task` is null, end quietly.
+2. Accept only the kinds `ping` and `research_text`. For any other kind call `complete_task(id, status="failed", result="kind not allowed")` and do nothing else.
+3. For `ping`: call `complete_task(id, result="pong")`.
+4. For `research_text`: this is a reading, literature or review job for a small machine learning experiment about how vision-language models read text in images. `payload.job` says what to write, `payload.files` holds the texts to read, `payload.allowed` lists the only file paths you may return. Never invent a source: give a link for every paper, and say so when you could not verify something. Quality matters more than speed.
+5. Finish with `complete_task(id, result={"files": {"path": "complete file text", ...}})`, using exactly the paths in `payload.allowed`. Send the JSON with a script, so that quotes and newlines are escaped correctly. If you cannot finish, use `status="failed"` and give the reason in `result`.
+6. If time is left, claim the next task. Answer within 20 minutes, because after that the task is handed out again.
+
+Do the first run now and tell me the result.
