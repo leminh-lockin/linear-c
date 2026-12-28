@@ -1,0 +1,16 @@
+{
+ "name": "e2b_16x16",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/e2b.py"
+ ],
+ "commit": "c76f2c503a13b7e4b8a18f8e3b059fe6cbbf344f",
+ "dirty": false,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}

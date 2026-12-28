@@ -24,3 +24,5 @@
 - E1 more: 12x16 0.253, 10x16 0.326 (`results/20261228_00*_e1_12x16`, `_e1_10x16`).
 - G1 (Codex 2, sol 6.2 high, 17,790 reasoning tokens): CONDITIONAL. Numbers reproduce exactly, no leaks. Conditions and fixes are in the protocol addition of 00:50.
 - Literature (Muse, titles checked by script): 2612.35654 "The Pixel Tax" reports an English legibility size of 8.4 px/em for Qwen3-VL-8B and flat thresholds over font weight. More evidence against a large effect of shape.
+- Deep font search, 16x16: UbuntuSansMono-300 stretch2 wins on val 100-179 (0.170) but measures 0.216 [0.175, 0.265] on val 200-279; the first font measured 0.203 [0.172, 0.241] on the same pages. The two are not distinguishable; 0.170 was selection luck. 12x16: UbuntuSansMono-500 stretch, 0.278 [0.240, 0.322].
+- G2 (Codex 1): FAIL because a STOP during the final validation could lose it, and because the checkpointing logit difference was unexplained. Fix: one schedule function `drive` with a regression test. Rounding: `results/20261228_012402_e2b_16x16`.
