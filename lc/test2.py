@@ -1,6 +1,6 @@
 """Run 002, section 5.3. python -m lc.test2 clean|robust|fourbit|other|capacity|bill [--split test|val] [--pages 120]
 
-Arms: H and the checkpoints with the lowest validation CER of every complete main run (3000 steps). Test runs are logged in results/test_access.log.
+Arms: H and the checkpoints with the lowest validation CER of the chosen training runs (docs/PROTOCOL.md, 16:59). Test runs are logged in results/test_access.log.
 """
 import argparse, ast, datetime as dt, glob, hashlib, io, json, sysconfig, time, uuid
 from pathlib import Path
@@ -13,16 +13,30 @@ from .runs import ROOT, Run
 from .vlm import Qwen, to_png_image
 
 
-def learned(steps=3000):
-    out, codes = {}, set()
+SETTINGS = {.03: (3000, 250), .01: (2400, 200)}  # learning rate: steps, validation every
+
+
+def choose(found, strict=True):
+    """found: {(arm, seed, lr): best validation CER}. Protocol of 16:59: seed 0 with the lower validation CER fixes the arm's learning rate, seed 1 must use it. Returns {name: (arm, seed, lr)}."""
+    out = {}
+    for arm in sorted({k[0] for k in found}):
+        tries = {lr: v for (x, seed, lr), v in found.items() if (x, seed) == (arm, 0)}; assert not strict or arm == "S512" or set(tries) == set(SETTINGS), f"{arm}: both learning rates must be tried"
+        lr = min(tries, key=lambda z: (tries[z], z)); out[f"{arm}_s0"] = (arm, 0, lr)
+        if (arm, 1, lr) in found: out[f"{arm}_s1"] = (arm, 1, lr)
+    return out
+
+
+def learned(strict=True):
+    """Checkpoints with the lowest validation CER of the chosen complete runs."""
+    found, path, codes = {}, {}, set()
     for d in sorted((ROOT / "results").glob("*_t2_*")):
         c, m = json.loads((d / "config.json").read_text()), json.loads((d / "metrics.json").read_text())
-        if c["steps"] != steps or m["status"] != "complete": continue
-        assert m["step"] == steps and [v[0] for v in m["val"]] == [*range(0, steps, 250), steps] and (c["val_pages"], c["lr"], c["batch"]) == (40, .03, 4) and c["sign_sha"] == S.sign_set(S.SIZE[c["arm"]]).sha, f"{d.name}: not a full run"
+        if m["status"] != "complete" or SETTINGS.get(c["lr"], (0,))[0] != c["steps"]: continue
+        steps, every = SETTINGS[c["lr"]]; assert m["step"] == steps and [v[0] for v in m["val"]] == [*range(0, steps, every), steps] and (c["val_pages"], c["batch"]) == (40, 4) and c["sign_sha"] == S.sign_set(S.SIZE[c["arm"]]).sha, f"{d.name}: not a full run"
         codes.add(c["code_sha"]); assert len(codes) == 1, "arms trained with different code"
-        low = min(m["val"], key=lambda v: (v[1], v[0])); assert list(m["best"]) == low; k = f"{c['arm']}_s{c['seed']}"; assert k not in out, f"two complete runs of {k}"
-        out[k] = str((d / f"g_{low[0]:05d}.npy").relative_to(ROOT))
-    return out
+        low = min(m["val"], key=lambda v: (v[1], v[0])); assert list(m["best"]) == low; k = (c["arm"], c["seed"], c["lr"]); assert k not in found, f"two complete runs of {k}"
+        found[k], path[k] = low[1], str((d / f"g_{low[0]:05d}.npy").relative_to(ROOT))
+    return {n: path[k] for n, k in choose(found, strict).items()}
 
 
 def size_of(arm): return S.SIZE[arm.split("_")[0]]
@@ -105,11 +119,11 @@ PLAN = {"S256_s0", "S256_s1", "L_s0", "L_s1", "S512_s0"}
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("stage", choices=["clean", "robust", "fourbit", "other", "capacity", "bill"]); ap.add_argument("--without", nargs="*", default=[], help="planned arms that were not trained"); ap.add_argument("--split", default="test", choices=["test", "val"]); ap.add_argument("--pages", type=int, default=120); ap.add_argument("--first", type=int, default=0); ap.add_argument("--steps", type=int, default=3000); a = ap.parse_args()
-    both = json.loads((ROOT / "data/human_final.json").read_text()); H = both["H"]; paths = learned(a.steps); at = {k: np.load(ROOT / p) for k, p in paths.items()}
+    ap = argparse.ArgumentParser(); ap.add_argument("stage", choices=["clean", "robust", "fourbit", "other", "capacity", "bill"]); ap.add_argument("--without", nargs="*", default=[], help="planned arms that were not trained"); ap.add_argument("--split", default="test", choices=["test", "val"]); ap.add_argument("--pages", type=int, default=120); ap.add_argument("--first", type=int, default=0); a = ap.parse_args()
+    both = json.loads((ROOT / "data/human_final.json").read_text()); H = both["H"]; paths = learned(a.split == "test"); at = {k: np.load(ROOT / p) for k, p in paths.items()}
     assert a.pages > 1 and a.first >= 0 and set(a.without) <= {"S512_s0"}, "only S512 may be cut"
     if a.split == "test":  # everything that can fail is checked before the test split is opened for reading
-        assert set(at) == PLAN - set(a.without), f"arms {sorted(at)}"; assert (a.first, a.pages, a.steps) == (0, 120, 3000)
+        assert set(at) == PLAN - set(a.without), f"arms {sorted(at)}"; assert (a.first, a.pages) == (0, 120)
         if a.stage == "clean": open(ROOT / "results/test2_clean.reserved", "x").close()  # the clean test is read once
     for k, v in at.items(): assert v.shape == (size_of(k), *S.CELL[k.split("_")[0]]) and v.min() >= 0 and v.max() <= 1, k
     if a.split == "test" and a.stage in ("clean", "robust", "fourbit"):

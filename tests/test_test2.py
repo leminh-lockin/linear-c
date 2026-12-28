@@ -44,3 +44,18 @@ def test_the_clean_test_cannot_be_shortened():
     for extra in (["--first", "-1"], ["--without", "L_s0"]):
         sys.argv = ["test2", "clean", *extra]
         with pytest.raises((AssertionError, FileNotFoundError)): T.main()
+
+
+def test_learning_rate_is_chosen_on_seed_0():
+    import pytest
+    f = {("L", 0, .03): .055, ("L", 0, .01): .03, ("L", 1, .01): .04, ("S256", 0, .03): .036, ("S256", 0, .01): .05, ("S256", 1, .03): .04}
+    assert T.choose(f) == {"L_s0": ("L", 0, .01), "L_s1": ("L", 1, .01), "S256_s0": ("S256", 0, .03), "S256_s1": ("S256", 1, .03)}
+    assert "L_s1" not in T.choose({**{k: v for k, v in f.items() if k != ("L", 1, .01)}, ("L", 1, .03): .01})  # a second seed with the other rate does not count
+    with pytest.raises(AssertionError): T.choose({k: v for k, v in f.items() if k != ("L", 0, .01)})
+
+
+def test_runs_so_far():
+    import pytest
+    from lc.runs import ROOT
+    if not list((ROOT / "results").glob("*_t2_L_s0_n3000")): pytest.skip("no runs here")
+    assert {"L_s0", "S256_s0"} <= set(T.learned(strict=False))
