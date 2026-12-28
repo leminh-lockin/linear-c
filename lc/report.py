@@ -1,4 +1,4 @@
-"""Fill the report templates with numbers recomputed from raw pages.jsonl. python -m lc.report
+"""Fill the report templates with numbers recomputed from raw pages.jsonl. python -m lc.report [val: rehearse run 002 with validation runs]
 
 reports/src/*.md hold {{ expression }}; only the functions below are available in them. No number of an experiment is typed by hand.
 """
@@ -8,6 +8,7 @@ from . import pages as P
 from .confusion import table
 from .final import against_best, compare, complete, load
 from .matched import matched
+from .report2 import env2
 from .runs import ROOT
 
 
@@ -49,7 +50,8 @@ def raw_mean(run, **where):
 
 
 def env():
-    t16, t12 = newest("*_e4_test_16x16"), newest("*_e4_test_12x16"); bill, smol = newest("*_bill_16x16"), newest("*_e5_smolvlm2_16x16"); e = dict(pct=pct, raw_mean=raw_mean, ROOT=ROOT)
+    # the two test runs of night 001; later runs of the same name are repeats
+    t16, t12 = (ROOT / "results" / d for d in ("20261228_045735_e4_test_16x16", "20261228_061117_e4_test_12x16")); bill, smol = newest("*_bill_16x16"), newest("*_e5_smolvlm2_16x16"); e = dict(pct=pct, raw_mean=raw_mean, ROOT=ROOT)
     if t16: e["T"] = Test(t16, ["human", "human2"]); e["O"] = {k: off_grid(e["T"], k) for k in ("s0", "s1", "s2")}
     if t12: e["S"] = Test(t12, ["human", "human2"])
     if t16 and t12: e["M"] = matched(t12, "s0", t16, ["human", "human2"])
@@ -59,11 +61,11 @@ def env():
         rows = [json.loads(l) for l in open(bill / "pages.jsonl")]; e["bill_name"] = f"results/{bill.name}"
         e["B"] = lambda arm, key: float(np.mean([min(1, P.cer(r["ref"], r["text"])) if key == "cer" else r[key] for r in rows if r["arm"] == arm]))
     curve = json.loads((ROOT / "results/reading_curve.json").read_text()); e["curve"] = curve
-    return e
+    return e | env2(newest, sys.argv[1] if len(sys.argv) > 1 else "test")
 
 
 def main():
-    e = env(); out = {"MORNING.md": ROOT / "reports", "HOC.md": ROOT / "docs"}
+    e = env(); out = {"MORNING.md": ROOT / "reports", "MORNING-002.md": ROOT / "reports", "HOC.md": ROOT / "docs"}
     for src in sorted((ROOT / "reports/src").glob("*.md")):
         n = 0
         def fill(m):
