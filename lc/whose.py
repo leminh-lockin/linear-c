@@ -12,7 +12,7 @@ from .runs import ROOT
 FIRST, BATCH, NAME = 240, 8, "blank_tokens_of_another_page"
 
 
-def donor(i, ids): b = [j for j in ids if (j - FIRST) // BATCH == (i - FIRST) // BATCH]; return b[(b.index(i) - 1) % len(b)]
+def donor(i, ids, back=1): b = [j for j in ids if (j - FIRST) // BATCH == (i - FIRST) // BATCH]; return b[(b.index(i) - back) % len(b)]
 
 
 def counts(ref, text, other):
@@ -36,7 +36,24 @@ def table(folder):
     return out
 
 
-def main(): folder = sorted((ROOT / "results").glob("*_blankwhose"))[-1]; t = table(folder); (folder / "whose.json").write_text(json.dumps(t, indent=1)); [print(k, v) for k, v in t.items()]
+def by_row(folder, check):
+    """For the runs of `lc.blank parts`: share of wrong letters equal to the page 1, 2 or 3 places back in the batch, or to a page not involved, for each of the 8 text rows (32 letters each)."""
+    clean = lambda s: "".join(s.split()); rows = {r["page"]: r for r in map(json.loads, open(folder / "pages.jsonl")) if r["check"] == check}; ids = sorted(rows); refs = {i: clean(rows[i]["ref"]) for i in ids}; n = np.zeros(8, int); hit = np.zeros((4, 8), int)
+    for i in ids:
+        others = [refs[donor(i, ids, b)] for b in (1, 2, 3)] + [refs[ids[(ids.index(i) + 20) % len(ids)]]]; p = 0
+        for x, y in align(refs[i], clean(rows[i]["text"])):
+            if not x: continue
+            if y and x != y: n[p // 32] += 1; hit[:, p // 32] += [y == o[p] for o in others]
+            p += 1
+    return dict(wrong=n.tolist(), **{k: h.tolist() for k, h in zip(("back1", "back2", "back3", "not_involved"), hit)})
+
+
+def main():
+    if sys.argv[1:] == ["parts"]:
+        folder = sorted((ROOT / "results").glob("*_blankparts"))[-1]; t = {c: by_row(folder, c) for c in json.loads((folder / "metrics.json").read_text()) if c != "status"}; (folder / "whose.json").write_text(json.dumps(t, indent=1))
+        for c, v in t.items(): print(c); [print("  ", k, x) for k, x in v.items()]
+        return
+    folder = sorted((ROOT / "results").glob("*_blankwhose"))[-1]; t = table(folder); (folder / "whose.json").write_text(json.dumps(t, indent=1)); [print(k, v) for k, v in t.items()]
 
 
 if __name__ == "__main__": main()
