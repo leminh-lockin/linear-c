@@ -26,9 +26,10 @@ def learned(steps=3000):
 def size_of(arm): return S.SIZE[arm.split("_")[0]]
 
 
-def pictures(arm, texts, atlases, H):
+def pictures(arm, texts, atlases, H, H512=None):
     """Page images of one arm. Text that does not fit an arm is an error, never silently cut."""
     if arm == "blank": return [np.ones((128, 512), np.float32)] * len(texts)
+    if arm == "H512": return pictures("H", texts, atlases, H512)
     if arm == "other": return pictures("H", texts[1:] + texts[:1], atlases, H)
     if arm == "H":
         out = [draw(H, t)[0] for t in texts]; assert all(p is not None and p.size == 65536 for p in out); return out
@@ -74,8 +75,8 @@ def sign_errors(ids, signs, text):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("stage"); ap.add_argument("--split", default="test"); ap.add_argument("--pages", type=int, default=120); ap.add_argument("--first", type=int, default=0); ap.add_argument("--steps", type=int, default=3000); a = ap.parse_args()
-    H = json.loads((ROOT / "data/human2.json").read_text())["H"]; paths = learned(a.steps); at = {k: np.load(ROOT / p) for k, p in paths.items()}
-    run = Run(f"test2_{a.stage}_{a.split}", **vars(a), H=H, arms=paths, sha256={k: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for k, p in paths.items()}, prompt=read2.PROMPT)
+    both = json.loads((ROOT / "data/human_final.json").read_text()); H = both["H"]; paths = learned(a.steps); at = {k: np.load(ROOT / p) for k, p in paths.items()}
+    run = Run(f"test2_{a.stage}_{a.split}", **vars(a), H=H, H512=both["H512"], arms=paths, sha256={k: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for k, p in paths.items()}, prompt=read2.PROMPT)
     for k, v in at.items(): np.save(run.dir / f"arm_{k}.npy", v)
     if a.split == "test":
         with open(ROOT / "results/test_access.log", "a") as f: f.write(f"{dt.datetime.now():%F %T} {run.dir.name} arms={sorted(at)} pages={a.first}+{a.pages}\n")
@@ -83,14 +84,14 @@ def main():
     count = lambda t: len(q.tok(t, add_special_tokens=False)["input_ids"]); shared = [k for k in sorted(at) if not k.startswith("S512")]
 
     def go(check, arm, texts, cap=read2.CAP, edit=None):
-        r = read2.read(q, run, pictures(arm, texts, at, H), texts, ids[:len(texts)], cap=cap, edit=edit, check=check, arm=arm, text_tokens=None)
+        r = read2.read(q, run, pictures(arm, texts, at, H, both["H512"]), texts, ids[:len(texts)], cap=cap, edit=edit, check=check, arm=arm, text_tokens=None)
         assert len({x["visual_tokens"] for x in r}) == 1
         m[f"{check}/{arm}"] = dict(cer=P.bootstrap([x["cer"] for x in r]), cer_nospace=read2.mean(r, "cer_nospace"), gain=float(np.mean([count(t) for t in texts])) / r[0]["visual_tokens"], characters_per_token=float(np.mean([len(t) for t in texts])) / r[0]["visual_tokens"], runaways=sum(x["runaway"] for x in r), tokens=r[0]["visual_tokens"])
         print(check, arm, {k: (round(v, 4) if isinstance(v, float) else [round(x, 4) for x in v] if isinstance(v, tuple) else v) for k, v in m[f"{check}/{arm}"].items()}, flush=True); run.finish(m, "running"); return r
 
     if a.stage == "clean":
         for arm in ("H", *shared): go("clean", arm, base)
-        for arm in [k for k in at if k.startswith("S512")]: go("clean", arm, [S.passage(a.split, i, 512) for i in ids])
+        for arm in ["H512", *[k for k in at if k.startswith("S512")]]: go("clean", arm, [S.passage(a.split, i, 512) for i in ids])
         for arm in ("blank", "other"): go("clean", arm, base)
     elif a.stage == "robust":
         for c, e in (("jpeg80", jpeg80), ("resize95", resize95)):

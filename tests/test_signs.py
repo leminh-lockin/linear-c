@@ -50,3 +50,10 @@ def test_start_letters_differ_and_space_signs_have_a_bar():
 def test_score_keeps_spaces_but_not_line_breaks():
     r = read2.score("ab cd ef", "ab\ncd  ef"); assert r["cer"] == 0
     r = read2.score("ab cd", "abcd"); assert r["cer"] == .2 and r["cer_nospace"] == 0
+
+
+def test_tracking_and_snapping_keep_the_text_on_the_page():
+    t = "Quantum gjpq {codes} " * 20
+    for kw in (dict(track=.06), dict(snap=True), dict(track=.06, snap=True, by="char"), dict(H=96)):
+        p, s = render.page(t, "Verdana", **kw); assert p is not None and s > 5 and p[-1].min() == 1 or p[-1].min() > .3
+        assert p[:, 0].min() < 1 and (p[:, -2:] == 1).mean() > .9

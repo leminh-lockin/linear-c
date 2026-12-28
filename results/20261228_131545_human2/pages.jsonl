@@ -1,0 +1,256 @@
+{"stage": "faces", "config": {"font": "DejaVuSansMono", "squeeze": 1.0}, "loss": 0.04127299454557942}
+{"stage": "faces", "config": {"font": "DejaVuSansMono", "squeeze": 0.85}, "loss": 0.01885447912491145}
+{"stage": "faces", "config": {"font": "DejaVuSansMono", "squeeze": 0.7}, "loss": 0.029426888252601202}
+{"stage": "faces", "config": {"font": "DejaVuSans", "squeeze": 1.0}, "loss": 0.024418678923666448}
+{"stage": "faces", "config": {"font": "DejaVuSans", "squeeze": 0.85}, "loss": 0.023453447650581438}
+{"stage": "faces", "config": {"font": "DejaVuSans", "squeeze": 0.7}, "loss": 0.02608913756489528}
+{"stage": "faces", "config": {"font": "DejaVuSansCondensed", "squeeze": 1.0}, "loss": 0.024554241502073637}
+{"stage": "faces", "config": {"font": "DejaVuSansCondensed", "squeeze": 0.85}, "loss": 0.022912668857884455}
+{"stage": "faces", "config": {"font": "DejaVuSansCondensed", "squeeze": 0.7}, "loss": 0.02414382541019222}
+{"stage": "faces", "config": {"font": "LiberationMono", "squeeze": 1.0}, "loss": 0.07263618090655655}
+{"stage": "faces", "config": {"font": "LiberationMono", "squeeze": 0.85}, "loss": 0.031067381847606157}
+{"stage": "faces", "config": {"font": "LiberationMono", "squeeze": 0.7}, "loss": 0.0199117026784279}
+{"stage": "faces", "config": {"font": "LiberationMonoBold", "squeeze": 1.0}, "loss": 0.0817995424149558}
+{"stage": "faces", "config": {"font": "LiberationMonoBold", "squeeze": 0.85}, "loss": 0.02968315262114629}
+{"stage": "faces", "config": {"font": "LiberationMonoBold", "squeeze": 0.7}, "loss": 0.02448079164059891}
+{"stage": "faces", "config": {"font": "LiberationSansNarrow", "squeeze": 1.0}, "loss": 0.0209369857798265}
+{"stage": "faces", "config": {"font": "LiberationSansNarrow", "squeeze": 0.85}, "loss": 0.022165136309013178}
+{"stage": "faces", "config": {"font": "LiberationSansNarrow", "squeeze": 0.7}, "loss": 0.024706177660391404}
+{"stage": "faces", "config": {"font": "NotoSansMono", "squeeze": 1.0}, "loss": 0.059707910811994225}
+{"stage": "faces", "config": {"font": "NotoSansMono", "squeeze": 0.85}, "loss": 0.027117788700707024}
+{"stage": "faces", "config": {"font": "NotoSansMono", "squeeze": 0.7}, "loss": 0.01996860377403209}
+{"stage": "faces", "config": {"font": "NotoSans", "squeeze": 1.0}, "loss": 0.02306181900280535}
+{"stage": "faces", "config": {"font": "NotoSans", "squeeze": 0.85}, "loss": 0.02201074545018855}
+{"stage": "faces", "config": {"font": "NotoSans", "squeeze": 0.7}, "loss": 0.02106659246169329}
+{"stage": "faces", "config": {"font": "UbuntuMono", "squeeze": 1.0}, "loss": 0.04612956669734558}
+{"stage": "faces", "config": {"font": "UbuntuMono", "squeeze": 0.85}, "loss": 0.01859739794917914}
+{"stage": "faces", "config": {"font": "UbuntuMono", "squeeze": 0.7}, "loss": 0.026451948532667302}
+{"stage": "faces", "config": {"font": "UbuntuSansMono", "squeeze": 1.0}, "loss": 0.0459137461220962}
+{"stage": "faces", "config": {"font": "UbuntuSansMono", "squeeze": 0.85}, "loss": 0.018287307425907784}
+{"stage": "faces", "config": {"font": "UbuntuSansMono", "squeeze": 0.7}, "loss": 0.026369034555955295}
+{"stage": "faces", "config": {"font": "FreeMono", "squeeze": 1.0}, "loss": 0.10248044948093593}
+{"stage": "faces", "config": {"font": "FreeMono", "squeeze": 0.85}, "loss": 0.059131048241397366}
+{"stage": "faces", "config": {"font": "FreeMono", "squeeze": 0.7}, "loss": 0.022388830670934112}
+{"stage": "faces", "config": {"font": "NimbusMono", "squeeze": 1.0}, "loss": 0.043675427659763955}
+{"stage": "faces", "config": {"font": "NimbusMono", "squeeze": 0.85}, "loss": 0.03247586159159255}
+{"stage": "faces", "config": {"font": "NimbusMono", "squeeze": 0.7}, "loss": 0.03791506716970616}
+{"stage": "faces", "config": {"font": "NimbusSansNarrow", "squeeze": 1.0}, "loss": 0.021758866368600138}
+{"stage": "faces", "config": {"font": "NimbusSansNarrow", "squeeze": 0.85}, "loss": 0.020950670397724025}
+{"stage": "faces", "config": {"font": "NimbusSansNarrow", "squeeze": 0.7}, "loss": 0.02185471980146758}
+{"stage": "faces", "config": {"font": "RobotoCondensed", "squeeze": 1.0}, "loss": 0.019904811569176672}
+{"stage": "faces", "config": {"font": "RobotoCondensed", "squeeze": 0.85}, "loss": 0.020456179161556065}
+{"stage": "faces", "config": {"font": "RobotoCondensed", "squeeze": 0.7}, "loss": 0.021085661190227256}
+{"stage": "faces", "config": {"font": "Roboto", "squeeze": 1.0}, "loss": 0.02486563214256421}
+{"stage": "faces", "config": {"font": "Roboto", "squeeze": 0.85}, "loss": 0.02569271373204174}
+{"stage": "faces", "config": {"font": "Roboto", "squeeze": 0.7}, "loss": 0.022119313222901837}
+{"stage": "faces", "config": {"font": "AndaleMono", "squeeze": 1.0}, "loss": 0.07220736157614738}
+{"stage": "faces", "config": {"font": "AndaleMono", "squeeze": 0.85}, "loss": 0.025465618102316512}
+{"stage": "faces", "config": {"font": "AndaleMono", "squeeze": 0.7}, "loss": 0.02853680643647749}
+{"stage": "faces", "config": {"font": "CourierNewBold", "squeeze": 1.0}, "loss": 0.05448071088176221}
+{"stage": "faces", "config": {"font": "CourierNewBold", "squeeze": 0.85}, "loss": 0.03175313728661422}
+{"stage": "faces", "config": {"font": "CourierNewBold", "squeeze": 0.7}, "loss": 0.03377271547606142}
+{"stage": "faces", "config": {"font": "Verdana", "squeeze": 1.0}, "loss": 0.01825519394242292}
+{"stage": "faces", "config": {"font": "Verdana", "squeeze": 0.85}, "loss": 0.0211523897241932}
+{"stage": "faces", "config": {"font": "Verdana", "squeeze": 0.7}, "loss": 0.01991694817138523}
+{"stage": "faces", "config": {"font": "Arial", "squeeze": 1.0}, "loss": 0.027076812206360046}
+{"stage": "faces", "config": {"font": "Arial", "squeeze": 0.85}, "loss": 0.022414356546960335}
+{"stage": "faces", "config": {"font": "Arial", "squeeze": 0.7}, "loss": 0.03362001869118103}
+{"stage": "faces", "config": {"font": "TrebuchetMS", "squeeze": 1.0}, "loss": 0.02604137608250312}
+{"stage": "faces", "config": {"font": "TrebuchetMS", "squeeze": 0.85}, "loss": 0.020299226061297304}
+{"stage": "faces", "config": {"font": "TrebuchetMS", "squeeze": 0.7}, "loss": 0.02402126540300742}
+{"stage": "faces", "config": {"font": "ComicSans", "squeeze": 1.0}, "loss": 0.02633621204586234}
+{"stage": "faces", "config": {"font": "ComicSans", "squeeze": 0.85}, "loss": 0.02542186140499325}
+{"stage": "faces", "config": {"font": "ComicSans", "squeeze": 0.7}, "loss": 0.020172134111817286}
+{"stage": "faces", "config": {"font": "Lato", "squeeze": 1.0}, "loss": 0.01905863426054566}
+{"stage": "faces", "config": {"font": "Lato", "squeeze": 0.85}, "loss": 0.018050088368681827}
+{"stage": "faces", "config": {"font": "Lato", "squeeze": 0.7}, "loss": 0.022770077076984307}
+{"stage": "faces", "config": {"font": "Inter", "squeeze": 1.0}, "loss": 0.025196978857820795}
+{"stage": "faces", "config": {"font": "Inter", "squeeze": 0.85}, "loss": 0.028008186600345653}
+{"stage": "faces", "config": {"font": "Inter", "squeeze": 0.7}, "loss": 0.020295255293603987}
+{"stage": "faces", "config": {"font": "MesloLGS", "squeeze": 1.0}, "loss": 0.02941596694654436}
+{"stage": "faces", "config": {"font": "MesloLGS", "squeeze": 0.85}, "loss": 0.025062755260478298}
+{"stage": "faces", "config": {"font": "MesloLGS", "squeeze": 0.7}, "loss": 0.02837080913286627}
+{"stage": "faces", "config": {"font": "AtkinsonHyperlegible", "squeeze": 1.0}, "loss": 0.027627170499272324}
+{"stage": "faces", "config": {"font": "AtkinsonHyperlegible", "squeeze": 0.85}, "loss": 0.024973211890028324}
+{"stage": "faces", "config": {"font": "AtkinsonHyperlegible", "squeeze": 0.7}, "loss": 0.02449828528733633}
+{"stage": "faces", "config": {"font": "DejaVuSansMono-Bold", "squeeze": 1.0}, "loss": 0.04061181389442936}
+{"stage": "faces", "config": {"font": "DejaVuSansMono-Bold", "squeeze": 0.85}, "loss": 0.02809430836532556}
+{"stage": "faces", "config": {"font": "DejaVuSansMono-Bold", "squeeze": 0.7}, "loss": 0.03055441986043661}
+{"stage": "faces", "config": {"font": "DejaVuSans-Bold", "squeeze": 1.0}, "loss": 0.039201494724693475}
+{"stage": "faces", "config": {"font": "DejaVuSans-Bold", "squeeze": 0.85}, "loss": 0.023492546535862857}
+{"stage": "faces", "config": {"font": "DejaVuSans-Bold", "squeeze": 0.7}, "loss": 0.021999373938342615}
+{"stage": "faces", "config": {"font": "NotoSansMono-Bold", "squeeze": 1.0}, "loss": 0.059927332902589114}
+{"stage": "faces", "config": {"font": "NotoSansMono-Bold", "squeeze": 0.85}, "loss": 0.028837438534537796}
+{"stage": "faces", "config": {"font": "NotoSansMono-Bold", "squeeze": 0.7}, "loss": 0.030165090281116136}
+{"stage": "faces", "config": {"font": "NotoSans-Bold", "squeeze": 1.0}, "loss": 0.02330549317503028}
+{"stage": "faces", "config": {"font": "NotoSans-Bold", "squeeze": 0.85}, "loss": 0.02710239380121493}
+{"stage": "faces", "config": {"font": "NotoSans-Bold", "squeeze": 0.7}, "loss": 0.02932180000379958}
+{"stage": "faces", "config": {"font": "RobotoCondensed-Medium", "squeeze": 1.0}, "loss": 0.022585535844427795}
+{"stage": "faces", "config": {"font": "RobotoCondensed-Medium", "squeeze": 0.85}, "loss": 0.028632457795993105}
+{"stage": "faces", "config": {"font": "RobotoCondensed-Medium", "squeeze": 0.7}, "loss": 0.025584994976270536}
+{"stage": "faces", "config": {"font": "RobotoCondensed-Bold", "squeeze": 1.0}, "loss": 0.02397519602459397}
+{"stage": "faces", "config": {"font": "RobotoCondensed-Bold", "squeeze": 0.85}, "loss": 0.026597630941978423}
+{"stage": "faces", "config": {"font": "RobotoCondensed-Bold", "squeeze": 0.7}, "loss": 0.02368409146401973}
+{"stage": "faces", "config": {"font": "RobotoCondensed-Light", "squeeze": 1.0}, "loss": 0.02391899524627661}
+{"stage": "faces", "config": {"font": "RobotoCondensed-Light", "squeeze": 0.85}, "loss": 0.024775173053967592}
+{"stage": "faces", "config": {"font": "RobotoCondensed-Light", "squeeze": 0.7}, "loss": 0.023202534450319945}
+{"stage": "faces", "config": {"font": "Roboto-Medium", "squeeze": 1.0}, "loss": 0.022321892904074048}
+{"stage": "faces", "config": {"font": "Roboto-Medium", "squeeze": 0.85}, "loss": 0.03156379540223497}
+{"stage": "faces", "config": {"font": "Roboto-Medium", "squeeze": 0.7}, "loss": 0.02082523771423439}
+{"stage": "faces", "config": {"font": "Arial-Bold", "squeeze": 1.0}, "loss": 0.0238581289324884}
+{"stage": "faces", "config": {"font": "Arial-Bold", "squeeze": 0.85}, "loss": 0.02501042062453962}
+{"stage": "faces", "config": {"font": "Arial-Bold", "squeeze": 0.7}, "loss": 0.0310393938893867}
+{"stage": "faces", "config": {"font": "Verdana-Bold", "squeeze": 1.0}, "loss": 0.040708835193072446}
+{"stage": "faces", "config": {"font": "Verdana-Bold", "squeeze": 0.85}, "loss": 0.02411628128834309}
+{"stage": "faces", "config": {"font": "Verdana-Bold", "squeeze": 0.7}, "loss": 0.025241300723791937}
+{"stage": "faces", "config": {"font": "TrebuchetMS-Bold", "squeeze": 1.0}, "loss": 0.02825809718478922}
+{"stage": "faces", "config": {"font": "TrebuchetMS-Bold", "squeeze": 0.85}, "loss": 0.022329211127726012}
+{"stage": "faces", "config": {"font": "TrebuchetMS-Bold", "squeeze": 0.7}, "loss": 0.023607491152688453}
+{"stage": "faces", "config": {"font": "CourierNew", "squeeze": 1.0}, "loss": 0.0828437611926347}
+{"stage": "faces", "config": {"font": "CourierNew", "squeeze": 0.85}, "loss": 0.04531505873228525}
+{"stage": "faces", "config": {"font": "CourierNew", "squeeze": 0.7}, "loss": 0.027281288146241423}
+{"stage": "faces", "config": {"font": "Lato-Medium", "squeeze": 1.0}, "loss": 0.01899013680031203}
+{"stage": "faces", "config": {"font": "Lato-Medium", "squeeze": 0.85}, "loss": 0.02109632528754446}
+{"stage": "faces", "config": {"font": "Lato-Medium", "squeeze": 0.7}, "loss": 0.021638529187384847}
+{"stage": "faces", "config": {"font": "UbuntuMono-300", "squeeze": 1.0}, "loss": 0.04612956669734558}
+{"stage": "faces", "config": {"font": "UbuntuMono-300", "squeeze": 0.85}, "loss": 0.01859739794917914}
+{"stage": "faces", "config": {"font": "UbuntuMono-300", "squeeze": 0.7}, "loss": 0.026451948532667302}
+{"stage": "faces", "config": {"font": "UbuntuMono-600", "squeeze": 1.0}, "loss": 0.037242694863380166}
+{"stage": "faces", "config": {"font": "UbuntuMono-600", "squeeze": 0.85}, "loss": 0.024329758402018342}
+{"stage": "faces", "config": {"font": "UbuntuMono-600", "squeeze": 0.7}, "loss": 0.024561160667872173}
+{"stage": "faces", "config": {"font": "UbuntuSansMono-300", "squeeze": 1.0}, "loss": 0.04640375001326902}
+{"stage": "faces", "config": {"font": "UbuntuSansMono-300", "squeeze": 0.85}, "loss": 0.019308112787939535}
+{"stage": "faces", "config": {"font": "UbuntuSansMono-300", "squeeze": 0.7}, "loss": 0.024786351991906486}
+{"stage": "faces", "config": {"font": "UbuntuSansMono-500", "squeeze": 1.0}, "loss": 0.044245978933759034}
+{"stage": "faces", "config": {"font": "UbuntuSansMono-500", "squeeze": 0.85}, "loss": 0.020405514061621943}
+{"stage": "faces", "config": {"font": "UbuntuSansMono-500", "squeeze": 0.7}, "loss": 0.02814191411334832}
+{"stage": "faces", "config": {"font": "UbuntuSansMono-700", "squeeze": 1.0}, "loss": 0.04046315975574544}
+{"stage": "faces", "config": {"font": "UbuntuSansMono-700", "squeeze": 0.85}, "loss": 0.03069167784997262}
+{"stage": "faces", "config": {"font": "UbuntuSansMono-700", "squeeze": 0.7}, "loss": 0.029244909675981035}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.018050088368681827}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 32}, "loss": 0.01963568120754644}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.017720962846397015}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 32}, "loss": 0.038523030667420244}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.0173386318347184}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 32}, "loss": 0.025585615398767914}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.017463891994793812}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.6, "blank": 32}, "loss": 0.0319840197225858}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.02013017051922361}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 32}, "loss": 0.026885781729333758}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.02614252601415501}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.6, "blank": 32}, "loss": 0.024318224738635763}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.020982450248084206}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.0, "blank": 32}, "loss": 0.021780218600724766}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.029060543150080775}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.6, "blank": 32}, "loss": 0.025476649933125373}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.03390979193136445}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.050938248343300074}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.01868030912305585}
+{"stage": "layout", "config": {"font": "Lato", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.025450102255490492}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.01825519394242292}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 32}, "loss": 0.02423884589188674}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.0216265977473995}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 32}, "loss": 0.03234884675248395}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.04350912408290242}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 32}, "loss": 0.02981840308120809}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.047788914598640986}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.6, "blank": 32}, "loss": 0.03280742114839086}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.029532708437500332}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 32}, "loss": 0.0273841490002269}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.032512675515135925}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.6, "blank": 32}, "loss": 0.027646352858482715}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.05608707538340241}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.0, "blank": 32}, "loss": 0.0449574133817805}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.05937564193664002}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.6, "blank": 32}, "loss": 0.04687340775853954}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 1024, "H": 64, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.016659884689488536}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 1024, "H": 64, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.022176524743372283}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 1024, "H": 64, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.025260046671519376}
+{"stage": "layout", "config": {"font": "Verdana", "squeeze": 1.0, "W": 1024, "H": 64, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.03335194853843859}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.018287307425907784}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 32}, "loss": 0.0279573064840406}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.026410576761008997}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 32}, "loss": 0.032518406902454444}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.05137053744147124}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 32}, "loss": 0.03723275239008217}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.055392159280927444}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.6, "blank": 32}, "loss": 0.04253598130799219}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.03593627045302128}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 32}, "loss": 0.02791447208255704}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.04221127152686677}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.6, "blank": 32}, "loss": 0.03608694788363209}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.06247813208028674}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.0, "blank": 32}, "loss": 0.05704413729836233}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.07429428410250694}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.6, "blank": 32}, "loss": 0.06333147635450587}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.02644735937292353}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.036163338231290254}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.026742386665318918}
+{"stage": "layout", "config": {"font": "UbuntuSansMono", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.03259152550344879}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.01859739794917914}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 32}, "loss": 0.027988889245534665}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.02612195378605975}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 32}, "loss": 0.030650919401523424}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.05057506955017743}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 32}, "loss": 0.03675952364119439}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.05318269697818323}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.6, "blank": 32}, "loss": 0.044782845489862666}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.03475335498478671}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 32}, "loss": 0.02859367791461409}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.039402463344231364}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.6, "blank": 32}, "loss": 0.035907550642150454}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.06109730707248673}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.0, "blank": 32}, "loss": 0.05717608978739008}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.07393995462916791}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.6, "blank": 32}, "loss": 0.06647491781041026}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.025844918626489743}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.036611146605537215}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.026157870963061214}
+{"stage": "layout", "config": {"font": "UbuntuMono", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.032435274112685875}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.01859739794917914}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 32}, "loss": 0.027988889245534665}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.02612195378605975}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 32}, "loss": 0.030650919401523424}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.05057506955017743}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 32}, "loss": 0.03675952364119439}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.05318269697818323}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.6, "blank": 32}, "loss": 0.044782845489862666}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.03475335498478671}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 32}, "loss": 0.02859367791461409}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.039402463344231364}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.6, "blank": 32}, "loss": 0.035907550642150454}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.06109730707248673}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.0, "blank": 32}, "loss": 0.05717608978739008}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.07393995462916791}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.6, "blank": 32}, "loss": 0.06647491781041026}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.025844918626489743}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.036611146605537215}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.026157870963061214}
+{"stage": "layout", "config": {"font": "UbuntuMono-300", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.032435274112685875}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.01885447912491145}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 32}, "loss": 0.02424619344947132}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.02158346129454003}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 32}, "loss": 0.0307077291290625}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.046371538745006546}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 32}, "loss": 0.034232428556606465}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.050164453859906644}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.6, "blank": 32}, "loss": 0.039710532317258185}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.02442018392684986}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 32}, "loss": 0.02969337952163187}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.03147157791954669}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.6, "blank": 32}, "loss": 0.03185970136837568}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.06492868388886563}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.0, "blank": 32}, "loss": 0.05038753470580559}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.07981686116545461}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 256, "H": 256, "pitch": 0.85, "dark": 1.6, "blank": 32}, "loss": 0.062304435079568066}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.026493349426459645}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.028326940453553107}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.026226466165098827}
+{"stage": "layout", "config": {"font": "DejaVuSansMono", "squeeze": 0.85, "W": 1024, "H": 64, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.03475788912328426}
+{"stage": "layout", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 0}, "loss": 0.01899013680031203}
+{"stage": "layout", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.0, "blank": 32}, "loss": 0.026998900284525007}
+{"stage": "layout", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 0}, "loss": 0.021323144545021933}
+{"stage": "layout", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 1.0, "dark": 1.6, "blank": 32}, "loss": 0.038046327519623446}
+{"stage": "layout", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 0}, "loss": 0.01983248150338568}
+{"stage": "layout", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.0, "blank": 32}, "loss": 0.027616783203484374}
+{"stage": "layout", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 512, "H": 128, "pitch": 0.85, "dark": 1.6, "blank": 0}, "loss": 0.020270617978439986}

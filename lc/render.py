@@ -19,25 +19,31 @@ def extent(font):
     return -min(x[1] for x in b) / REF, max(x[3] for x in b) / REF  # above and below the baseline, in em
 
 
-def wrap(text, font, room, by):
+def wrap(text, font, room, by, track=0.0):
     """Lines no wider than room (in em, before squeezing)."""
     lines, cur, n = [], "", 0.0
     for part in (text.replace(" ", " \0").split("\0") if by == "word" else text):
-        k = sum(width(font, c) for c in part); bare = k - (width(font, " ") if part.endswith(" ") else 0)
+        k = sum(width(font, c) + track for c in part); bare = k - (width(font, " ") + track if part.endswith(" ") else 0)
         if cur and n + bare > room: lines.append(cur); cur, n = "", 0.0
         cur += part; n += k
     return lines + [cur]
 
 
-def page(text, font, W=512, H=128, squeeze=1.0, pitch=1.0, by="word", dark=1.0, dx=0, dy=0):
-    """The passage at the largest size that fits a W x H page. squeeze: letter width factor. pitch: line distance over the font's own height."""
-    up, down = extent(font); tall = up + down; best = None
+def page(text, font, W=512, H=128, squeeze=1.0, pitch=1.0, by="word", dark=1.0, dx=0, dy=0, track=0.0, snap=False):
+    """The passage at the largest size that fits a W x H page. squeeze: letter width factor. pitch: line distance over the font's own height.
+    track: extra space after every letter, in em. snap: baselines on whole pixels."""
+    up, down = extent(font); tall = up + down; best = None; wide = lambda l: sum(width(font, c) + track for c in l.rstrip())
     for s in np.arange(40, 5, -0.25):  # px per em
-        lines = wrap(text, font, (W - dx) / (s * squeeze), by)
-        if max(sum(width(font, c) for c in l.rstrip()) for l in lines) * s * squeeze <= W - dx and dy + s * tall * (1 + pitch * (len(lines) - 1)) <= H: best = s; break
+        lines = wrap(text, font, (W - dx) / (s * squeeze), by, track); step = s * pitch * tall
+        if snap: step = np.floor(step)
+        if step > 0 and max(map(wide, lines)) * s * squeeze <= W - dx and dy + s * tall + step * (len(lines) - 1) <= H: best = s; break
     if best is None: return None, None
-    s = best; f = _face(font, round(s * K)); im = Image.new("L", (round((W - dx) / squeeze * K) + 8 * K, H * K), 0); d = ImageDraw.Draw(im)
-    for i, l in enumerate(lines): d.text((0, (dy + s * (up + i * pitch * tall)) * K), l, font=f, fill=255, anchor="ls")
+    f = _face(font, round(s * K)); im = Image.new("L", (round((W - dx) / squeeze * K) + 8 * K, H * K), 0); d = ImageDraw.Draw(im)
+    for i, l in enumerate(lines):
+        y = dy + s * up + i * step; y = round(y) if snap else y
+        if not track: d.text((0, y * K), l, font=f, fill=255, anchor="ls"); continue
+        x = 0.0
+        for c in l: d.text((x * s * K, y * K), c, font=f, fill=255, anchor="ls"); x += width(font, c) + track
     ink = im.resize((W - dx, H), Image.Resampling.BOX, box=(0, 0, (W - dx) / squeeze * K, H * K))
     out = np.ones((H, W), np.float32); out[:, dx:] = 1 - np.clip(np.asarray(ink, np.float32) / 255 * dark, 0, 1)
     return np.round(out * 255) / 255, s
