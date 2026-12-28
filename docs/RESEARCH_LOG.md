@@ -48,3 +48,6 @@
 - 06:11 test 16x16 done (`results/20261228_045735_e4_test_16x16`, 120 pages, read once). Clean: human 0.199, seeds 0.075/0.071/0.076, style 0.184, noise and shuffle 1.000. JPEG, resize and UUID keep the gain. Shift by (4,4): human 0.122, seeds 0.41 to 0.54. Shift by (9,6): human 0.139, seeds about 1.00. The learned letters are codes for one alignment with the patch grid.
 - Shift-trained s20: small gain on shifted pages (0.106/0.122 and 0.118/0.139, intervals exclude zero), no gain on clean pages, worse on English.
 - Not planned, found on test: the human font reads better off the grid (0.122 at shift 4) than on it (0.199), at 85 tokens instead of 64 because of padding. The report also compares the learned letters on clean pages with this stronger number. It is a post-hoc comparison and is labeled so.
+- 12x16 test (`results/20261228_061117_e4_test_12x16`): human 0.236, learned 0.142; shift4 0.171/0.150. Matched CER met against the frozen 16x16 baseline (0.199), not against the post-hoc off-grid human number (0.122).
+- Final audit (Codex 2): PASS, PROMISING by the literal rule, no disagreement with the stored numbers.
+- SmolVLM2: the learned 16x16 letters do not transfer: 0.999/1.000/0.970 against 0.216 for its best human font (CourierNewBold stretch), 60 test pages.

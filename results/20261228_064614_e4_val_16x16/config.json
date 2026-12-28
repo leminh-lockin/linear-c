@@ -1,0 +1,34 @@
+{
+ "plan": {
+  "split": "val",
+  "pages": 40,
+  "cell": "16x16",
+  "arms": {
+   "human": [
+    "UbuntuSansMono-300",
+    "stretch2",
+    "plain"
+   ],
+   "learned": "results/20261228_021737_e3_shapes_16x16_UbuntuSansMono-300_s0_n1200/g_01000.npy",
+   "mixed": "plans/mix.npy"
+  },
+  "checks": [
+   "clean"
+  ]
+ },
+ "name": "e4_val_16x16",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/e4.py",
+  "plans/mix.json"
+ ],
+ "commit": "23c15d7134086a9b87c90f5a3c992d5697506d7f",
+ "dirty": false,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}

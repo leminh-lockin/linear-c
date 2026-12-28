@@ -1,4 +1,4 @@
-# Handoff (updated 2026-12-28 06:45)
+# Handoff (updated 2026-12-28 06:50)
 
 **Verdict: PROMISING by the frozen rule, with a serious limit.** See `reports/MORNING.md`.
 
@@ -7,7 +7,7 @@
 - 12x16 `results/20261228_061117_e4_test_12x16`: human 23.6%, learned 14.2%; moved by (4,4) 17.1% against 15.0%.
 - Matched CER: learned 12x16 14.2% against human 16x16 19.9%, 25% fewer pixels. It does not beat the human font off the grid (12.2%, post hoc, more padding tokens).
 - Trained on moved pages (s20): 10.6 against 12.2% and 11.8 against 13.9% on moved pages; no gain on the normal layout.
-- Cost table `results/20261228_062922_bill_16x16`. Second model: newest `results/*_e5_smolvlm2_16x16`.
+- Cost table `results/20261228_062922_bill_16x16`. Second model `results/20261228_063522_e5_smolvlm2_16x16`: human 21.6%, learned 97 to 100%.
 
 **Rebuild the reports**: edit `reports/src/*.md`, then `.venv/bin/python -m lc.report` (fills every number from raw pages.jsonl). Figures: `lc.plot_curve`, `lc.picture`.
 

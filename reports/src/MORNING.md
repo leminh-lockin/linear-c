@@ -1,4 +1,4 @@
-**PROMISING** by the rule fixed before the first result: at equal token cost the learned letters cut the best human font's error by {{T.rel('s0')}} on new pages, but the 16x16 letters stop working when the page moves by a few pixels.
+**PROMISING** by the rule fixed before the first result: at equal token cost the learned letters cut the best human font's error by {{T.rel('s0')}} on new pages, but the 16x16 letters fail when the page moves by a few pixels, and a second model cannot read them.
 
 # Morning report, 2026-12-28
 
@@ -32,11 +32,11 @@ The example is the page with the median gain, not a picked one. Green is correct
 
 ## What this does not show
 
-- **Not a better alphabet.** Letters trained on randomly moved pages beat the human font by only {{T.gain('s20','shift4')}} and {{T.gain('s20','shift9x6')}} points on moved pages, and are no better on the normal layout. That run was still improving when it stopped.
-- **Not general.** SMOL_SENTENCE
+- **Not a better alphabet.** Letters trained on randomly moved pages gain only {{T.gain('s20','shift4')}} and {{T.gain('s20','shift9x6')}} points over the human font on moved pages, and are no better on the normal layout. That run was still improving when it stopped.
+- **Not general.** SmolVLM2-2.2B, which took no part in training, scores {{V.cer('s0')}}, {{V.cer('s1')}} and {{V.cer('s2')}} on the three 16x16 alphabets, against {{V.human()}} for its own best human font (60 pages, `{{V.name}}`).
 - **The human font was at a disadvantage.** It reads better off the patch grid ({{T.human('shift4')}}) than on it ({{T.human()}}). Against that stronger number, the 16x16 letters still win, by {{round(100*O['s0']['relative'])}}% instead of {{T.rel('s0')}}, but the 12x16 letters lose ({{pct(MO['arm'])}} against {{pct(MO['base'])}}), so the pixel saving is gone. I made this comparison after seeing the test. It ignores the padding a moved page needs (85 tokens instead of 64).
 - **No saving on English.** As plain text, English packs {{round(curve['text']['English as text'],1)}} characters into a token; the 16x16 page packs 4.0.
-- **A small gap in the controls.** The human-font control had four settings for the whole font, not four per letter.
+- **A gap in the controls.** The human-font control had four settings for the whole font, not four per letter.
 
 ## The bill
 
@@ -52,19 +52,14 @@ For random strings the image needs a third of the tokens but saves no time, beca
 
 ## What failed, and what the audits found
 
-- **Before training:** the baseline audit found the human font too weak, so a search over 52 faces replaced it. The gradient audit failed twice because I could not prove that a memory-saving option was harmless. I removed the option and asked for a second verdict. The rules allow one recheck, so this is a deviation.
+- **Before training:** one audit found the human font too weak, so a search over 52 faces replaced it. The gradient audit failed twice: first over a bug in resuming runs (fixed) and a memory-saving option I could not prove harmless, then over that option alone. I removed it and asked for one more verdict than the rules allow.
 - **Before the test:** a code review found five real problems. The worst could have compared against the weaker human font.
-- **After the test:** Codex 2 recomputed every number with its own code, without seeing my conclusions: no differences, PASS, PROMISING (`docs/agent_reports/AUDIT3_codex.md`).
-- **My errors:** an easy-page test at 16x32 missed its 2% error target (2.5% to 4.1%) because of lookalikes such as o and 0. I first called the learned texture faint; it changes 96% of the pixels.
+- **After the test:** Codex 2 recomputed both Qwen tests with its own code, without seeing my conclusions: no differences, PASS, PROMISING (`docs/agent_reports/AUDIT3_codex.md`). It did not cover SmolVLM2 or the cost table.
+- **Missed target:** at 16x32 the human fonts make 2.5% to 4.1% errors, not under 2%, mostly from lookalikes such as o and 0.
 
 ## Agents
 
-| Agent | Used for | Worth it? |
-|---|---|---|
-| Codex 1 and 2, gpt-6.2-sol, high effort | code reviews, three audits | Yes, the best value of the night |
-| Muse, web | two literature searches, paper notes, one test review | Yes; every paper title was checked by script |
-| Kiro, default | edge cases | Little: 1 of 8 ideas used |
-| Gemini | nothing | The old command has been retired |
+Codex 1 and 2 (gpt-6.2-sol, high effort) did the code reviews and audits: the best value of the night. Muse (web) did two literature searches, paper notes and a test review: useful, and a script checked the paper titles. Kiro (default) suggested edge cases: 1 of 8 used. The Gemini command has been retired.
 
 Muse found no paper that learns one reusable picture per letter for such a model, but the search was short. Helpful pixel changes for a frozen model are not new: see "Unadversarial Examples" (arXiv 2012.12235).
 
