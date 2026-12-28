@@ -1,20 +1,22 @@
-# Handoff (updated 2026-12-28 03:20)
+# Handoff (updated 2026-12-28 06:45)
 
-**Verified**
-- E0 ruler `results/20261228_001008_e0`; E1 curve, best human font: 16x16 20.3%, 12x16 25.3%, 10x16 32.6%, 8x16 44.4%, 8x12 96.2%, smaller cells about 100%. Knee = 16x16.
-- E2 gradient `results/20261228_004241_e2_16x16`. G1 CONDITIONAL (met), G2 CONDITIONAL (met, second verdict on the design without checkpointing).
-- Validation only: seed 0 at 16x16 0.194 -> 0.077; style control (lr 0.03) 0.194 -> 0.168.
+**Verdict: PROMISING by the frozen rule, with a serious limit.** See `reports/MORNING.md`.
 
-**Queue** (tmux `lc-queue`, name order): 120 s1, 121 dry run of the test code on validation, 122 diagnosis on validation, 130 s2, 140 12x16 s0, 150/151 style lr 0.01/0.003, 160 writes test plans by rule, 161 test 16x16, 162 test 12x16, 163 SmolVLM2.
+**Verified** (test sets read once; Codex 2 recomputed them: `docs/agent_reports/AUDIT3_codex.md`)
+- 16x16 `results/20261228_045735_e4_test_16x16`: human 19.9%, learned 7.5 / 7.1 / 7.6%. Moved by (4,4): 12.2% against 41 to 54%. Moved by (9,6): 13.9% against about 100%.
+- 12x16 `results/20261228_061117_e4_test_12x16`: human 23.6%, learned 14.2%; moved by (4,4) 17.1% against 15.0%.
+- Matched CER: learned 12x16 14.2% against human 16x16 19.9%, 25% fewer pixels. It does not beat the human font off the grid (12.2%, post hoc, more padding tokens).
+- Trained on moved pages (s20): 10.6 against 12.2% and 11.8 against 13.9% on moved pages; no gain on the normal layout.
+- Cost table `results/20261228_062922_bill_16x16`. Second model: newest `results/*_e5_smolvlm2_16x16`.
 
-**Next**
-1. After 121: check that all six checks ran and `python -m lc.final RUN human s0 style` works. If not, remove 161-163 before they start.
-2. After 161: `python -m lc.final RUN human,human2 s0 s1 s2 style noise0 shuffle0`; after 162: same with `s0 noise0 shuffle0`, then `python -m lc.matched RUN12 s0 RUN16 human,human2`.
-3. `lc.bill`, confusion table, optional exploratory training at 8x16. No new GPU job after about 07:03.
-4. Codex 2 audits the final claim from raw data. Then MORNING.md, HOC.md, number check script.
+**Rebuild the reports**: edit `reports/src/*.md`, then `.venv/bin/python -m lc.report` (fills every number from raw pages.jsonl). Figures: `lc.plot_curve`, `lc.picture`.
+
+**Next action**: train longer on moved pages (command at the end of `reports/MORNING.md`).
 
 **Open doubts**
-- The learned letters look like the start font plus faint texture. Shape or texture? Job 122, shuffle0, JPEG and SmolVLM2 answer this.
-- Style control has four global knobs, not one set per letter.
+- Is anything left of the gain for a reader that never sees aligned letters? s20 stopped while still improving.
+- 12x16 has one seed. The style control has four global settings, not four per letter.
+- Why does the human font read worse when it sits exactly on the patch grid?
+- The test pages 0 to 119 have now been seen. A new claim needs new test pages.
 
-**At the end**: `lc/muse_bridge/up.sh stop`, remind Loc to turn off Muse's schedule, commit, then `.night/DONE.json`.
+**Other machines and accounts**: the Muse connection is closed with `lc/muse_bridge/up.sh stop`; Loc must turn off the schedule `muse-inbox-worker`.

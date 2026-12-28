@@ -1,0 +1,14 @@
+{
+ "pages": 120,
+ "human": "human",
+ "base": 0.19866536458333334,
+ "arm": 0.14176432291666666,
+ "gain": 0.05690104166666668,
+ "lo": 0.028417968749999994,
+ "hi": 0.07766927083333333,
+ "relative": 0.2864165164673112,
+ "nominal_fewer_pixels": 0.25,
+ "learned_is_at_least_as_good": true,
+ "pixels_saved_at_matched_cer": 0.25,
+ "large": "results/20261228_045735_e4_test_16x16"
+}

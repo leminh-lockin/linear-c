@@ -53,6 +53,7 @@ def env():
     if t16: e["T"] = Test(t16, ["human", "human2"]); e["O"] = {k: off_grid(e["T"], k) for k in ("s0", "s1", "s2")}
     if t12: e["S"] = Test(t12, ["human", "human2"])
     if t16 and t12: e["M"] = matched(t12, "s0", t16, ["human", "human2"])
+    if t16 and t12: e["MO"] = against_best({f"{c}/{k}": e["T"].data[c, k] for c in ("clean", "shift4", "shift9x6") for k in ("human", "human2")}, e["S"].data["clean", "s0"], tokens=False)
     if smol: e["V"] = Test.__new__(Test); v = e["V"]; v.dir, v.name = smol, f"results/{smol.name}"; d = load(smol); v.data = {k: x for k, x in d.items() if k[0] == "clean"}; v.c = compare(v.data, ["human"], sorted({a for _, a in v.data} - {"human"})); v.best = json.loads((smol / "metrics.json").read_text())["best_human"]
     if bill:
         rows = [json.loads(l) for l in open(bill / "pages.jsonl")]; e["bill_name"] = f"results/{bill.name}"

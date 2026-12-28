@@ -1,0 +1,30 @@
+{
+ "status": "complete",
+ "pages": 24,
+ "arms": {
+  "human": {
+   "input_tokens": 100,
+   "visual_tokens": 64,
+   "out_tokens": 205.1667,
+   "prefill_s": 0.0459,
+   "total_s": 4.6622,
+   "cer": 0.1938
+  },
+  "learned": {
+   "input_tokens": 100,
+   "visual_tokens": 64,
+   "out_tokens": 190.5,
+   "prefill_s": 0.046,
+   "total_s": 4.3307,
+   "cer": 0.0744
+  },
+  "text": {
+   "input_tokens": 221.2917,
+   "visual_tokens": 0,
+   "out_tokens": 192.2917,
+   "prefill_s": 0.0391,
+   "total_s": 4.349,
+   "cer": 0.0
+  }
+ }
+}

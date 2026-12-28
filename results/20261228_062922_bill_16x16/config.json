@@ -1,0 +1,32 @@
+{
+ "argv_arms": [
+  "16x16",
+  "UbuntuSansMono-300",
+  "stretch2",
+  "plain",
+  "results/20261228_021737_e3_shapes_16x16_UbuntuSansMono-300_s0_n1200/g_01000.npy",
+  "24"
+ ],
+ "text_prompt": "Copy the following rows of random lowercase letters and digits exactly, one line per row. Output only the characters.\n\n",
+ "prompt": "The image shows rows of random lowercase letters and digits. Transcribe them exactly, one line per row. Output only the characters.",
+ "name": "bill_16x16",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/bill.py",
+  "16x16",
+  "UbuntuSansMono-300",
+  "stretch2",
+  "plain",
+  "results/20261228_021737_e3_shapes_16x16_UbuntuSansMono-300_s0_n1200/g_01000.npy",
+  "24"
+ ],
+ "commit": "525e6eb36c377180a1c53b5abee015b6a5a6626a",
+ "dirty": false,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}
