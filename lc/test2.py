@@ -1,0 +1,133 @@
+"""Run 002, section 5.3. python -m lc.test2 clean|robust|fourbit|other|capacity|bill [--split test|val] [--pages 120]
+
+Arms: H and the checkpoints with the lowest validation CER of every complete main run (3000 steps). Test runs are logged in results/test_access.log.
+"""
+import argparse, ast, datetime as dt, glob, hashlib, io, json, sysconfig, time, uuid
+from pathlib import Path
+import numpy as np
+import torch
+from . import pages as P, read2, signs as S
+from .e4 import jpeg80, resize95
+from .human2 import draw
+from .runs import ROOT, Run
+from .vlm import Qwen, to_png_image
+
+
+def learned(steps=3000):
+    out = {}
+    for d in sorted((ROOT / "results").glob("*_t2_*")):
+        c, m = json.loads((d / "config.json").read_text()), json.loads((d / "metrics.json").read_text())
+        if c["steps"] != steps or m["status"] != "complete": continue
+        low = min(m["val"], key=lambda v: (v[1], v[0])); assert list(m["best"]) == low; k = f"{c['arm']}_s{c['seed']}"; assert k not in out, f"two complete runs of {k}"
+        out[k] = str((d / f"g_{low[0]:05d}.npy").relative_to(ROOT))
+    return out
+
+
+def size_of(arm): return S.SIZE[arm.split("_")[0]]
+
+
+def pictures(arm, texts, atlases, H):
+    """Page images of one arm. Text that does not fit an arm is an error, never silently cut."""
+    if arm == "blank": return [np.ones((128, 512), np.float32)] * len(texts)
+    if arm == "other": return pictures("H", texts[1:] + texts[:1], atlases, H)
+    if arm == "H":
+        out = [draw(H, t)[0] for t in texts]; assert all(p is not None and p.size == 65536 for p in out); return out
+    s = S.sign_set(size_of(arm)); return list(S.compose(torch.tensor(atlases[arm]), [s.encode(t) for t in texts]).numpy())
+
+
+def code_passages(n):
+    """Python source of the standard library, white space collapsed; the start of n functions with at least 700 characters."""
+    out = []
+    for f in sorted(glob.glob(sysconfig.get_paths()["stdlib"] + "/*.py")):
+        src = Path(f).read_text(errors="replace")
+        for node in ast.walk(ast.parse(src)):
+            if isinstance(node, ast.FunctionDef):
+                t = S.tidy(ast.get_source_segment(src, node) or "")
+                if len(t) >= 700 and t.isascii() and t.isprintable(): out.append(t)
+    S.rng("code").shuffle(out); return [S.cut(t) for t in out[:n]]
+
+
+def uuid_passages(n): return [S.cut(" ".join(str(uuid.UUID(int=S.rng("uuid", i, k).getrandbits(128), version=4)) for k in range(16))) for i in range(n)]
+
+
+def four_bit(q):
+    from transformers import AutoModelForImageTextToText
+    from .ladder import bnb
+    from .vlm import MODEL, REV
+    del q.model; torch.cuda.empty_cache()
+    q.model = AutoModelForImageTextToText.from_pretrained(MODEL, revision=REV, dtype=torch.bfloat16, attn_implementation="sdpa", device_map={"": 0}, quantization_config=bnb(["lm_head"])).eval(); return q
+
+
+def fano(share_wrong, n):
+    e = min(max(share_wrong, 1e-12), 1 - 1 / n); return max(0.0, np.log2(n) + e * np.log2(e / (n - 1)) + (1 - e) * np.log2(1 - e))
+
+
+def sign_errors(ids, signs, text):
+    """How many signs of a page have at least one wrong or missing character (extra characters count for the sign before them)."""
+    from .confusion import align
+    owner = [k for k, i in enumerate(ids) for _ in signs[i]]; bad, k = set(), -1
+    for x, y in align("".join(signs[i] for i in ids), text):
+        k += bool(x)
+        if x != y: bad.add(owner[max(k, 0)])
+    return len(bad)
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("stage"); ap.add_argument("--split", default="test"); ap.add_argument("--pages", type=int, default=120); ap.add_argument("--first", type=int, default=0); ap.add_argument("--steps", type=int, default=3000); a = ap.parse_args()
+    H = json.loads((ROOT / "data/human2.json").read_text())["H"]; paths = learned(a.steps); at = {k: np.load(ROOT / p) for k, p in paths.items()}
+    run = Run(f"test2_{a.stage}_{a.split}", **vars(a), H=H, arms=paths, sha256={k: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for k, p in paths.items()}, prompt=read2.PROMPT)
+    for k, v in at.items(): np.save(run.dir / f"arm_{k}.npy", v)
+    if a.split == "test":
+        with open(ROOT / "results/test_access.log", "a") as f: f.write(f"{dt.datetime.now():%F %T} {run.dir.name} arms={sorted(at)} pages={a.first}+{a.pages}\n")
+    q, m = read2.set_prompt(Qwen()), {}; ids = list(range(a.first, a.first + a.pages)); base = [S.passage(a.split, i) for i in ids]
+    count = lambda t: len(q.tok(t, add_special_tokens=False)["input_ids"]); shared = [k for k in sorted(at) if not k.startswith("S512")]
+
+    def go(check, arm, texts, cap=read2.CAP, edit=None):
+        r = read2.read(q, run, pictures(arm, texts, at, H), texts, ids[:len(texts)], cap=cap, edit=edit, check=check, arm=arm, text_tokens=None)
+        assert len({x["visual_tokens"] for x in r}) == 1
+        m[f"{check}/{arm}"] = dict(cer=P.bootstrap([x["cer"] for x in r]), cer_nospace=read2.mean(r, "cer_nospace"), gain=float(np.mean([count(t) for t in texts])) / r[0]["visual_tokens"], characters_per_token=float(np.mean([len(t) for t in texts])) / r[0]["visual_tokens"], runaways=sum(x["runaway"] for x in r), tokens=r[0]["visual_tokens"])
+        print(check, arm, {k: (round(v, 4) if isinstance(v, float) else [round(x, 4) for x in v] if isinstance(v, tuple) else v) for k, v in m[f"{check}/{arm}"].items()}, flush=True); run.finish(m, "running"); return r
+
+    if a.stage == "clean":
+        for arm in ("H", *shared): go("clean", arm, base)
+        for arm in [k for k in at if k.startswith("S512")]: go("clean", arm, [S.passage(a.split, i, 512) for i in ids])
+        for arm in ("blank", "other"): go("clean", arm, base)
+    elif a.stage == "robust":
+        for c, e in (("jpeg80", jpeg80), ("resize95", resize95)):
+            for arm in ("H", *shared): go(c, arm, base, edit=e)
+    elif a.stage == "fourbit":
+        q = four_bit(q)
+        for arm in ("H", *shared): go("fourbit", arm, base)
+    elif a.stage == "other":
+        for c, t in (("code", code_passages(min(60, a.pages))), ("uuid", uuid_passages(min(60, a.pages)))):
+            for arm in ("H", *[k for k in shared if k.endswith("s0")]): go(c, arm, t)
+    elif a.stage == "capacity":
+        from .errors import bits
+        from .confusion import align
+        from collections import Counter
+        for arm in sorted(at):
+            n = size_of(arm); s = S.sign_set(n); ps = [S.random_page(n, a.split, i, 512 if arm[0] == "L" else 256) for i in ids]; ts = [s.decode(p) for p in ps]
+            r = go("random", arm, ts, cap=read2.CAP_RANDOM); cells = sum(map(len, ps)); wrong = sum(sign_errors(p, s.signs, S.tidy(x["text"])) for p, x in zip(ps, r)); per = len(ps[0]) / 64
+            d = m[f"random/{arm}"] | dict(signs_wrong=wrong / cells, bits_per_token_fano=float(fano(wrong / cells, n) * per), bits_needed=float(np.log2(n) * per))
+            if arm[0] == "L": d["bits_per_token_confusion"] = bits(Counter(z for t, x in zip(ts, r) for z in align(t, S.tidy(x["text"])) if z[0])) * per
+            m[f"random/{arm}"] = d; print(arm, {k: round(v, 4) for k, v in d.items() if k.startswith(("signs", "bits"))}, flush=True)
+    elif a.stage == "bill":
+        from .read import png
+        best = lambda x: min((k for k in at if k.startswith(x)), key=lambda k: json.loads((ROOT / paths[k]).parent.joinpath("metrics.json").read_text())["best"][1]); text_prompt = "Copy the following passage exactly on one line. Output only the text.\n\n"
+        @torch.no_grad()
+        def clock(f): torch.cuda.synchronize(); t = time.perf_counter(); y = f(); torch.cuda.synchronize(); return time.perf_counter() - t, y
+        gen = lambda x, n: q.model.generate(**x, max_new_tokens=n, do_sample=False, repetition_penalty=1.0, temperature=None, top_p=None, top_k=None)[0, x["input_ids"].shape[1]:].tolist()
+        rows = {}
+        for i in range(-2, 24):  # two warm-up pages are not recorded; validation passages
+            t = S.passage("val", 300 + i)
+            for arm in ("H", best("L"), best("S256"), "text"):
+                run.check_stop()
+                if arm == "text": x = q.tok(q.proc.apply_chat_template([{"role": "user", "content": [{"type": "text", "text": text_prompt + t}]}], add_generation_prompt=True, tokenize=False), return_tensors="pt", add_special_tokens=False).to("cuda"); enc = 0.0
+                else: x, _ = q.inputs([png(to_png_image(pictures(arm, [t], at, H)[0]))]); enc, _ = clock(lambda: q.model.model.get_image_features(x["pixel_values"], x["image_grid_thw"]))
+                first, _ = clock(lambda: gen(x, 1)); total, y = clock(lambda: gen(x, read2.CAP)); out = q.tok.decode(y, skip_special_tokens=True)
+                if i >= 0: rec = dict(page=i, arm=arm, input_tokens=x["input_ids"].shape[1], content_tokens=count(t) if arm == "text" else 64, out_tokens=len(y), encoder_s=enc, prefill_s=first, total_s=total, **read2.score(t, out)); run.row(ref=t, text=out, check="bill", **rec); rows.setdefault(arm, []).append(rec)
+        m = {k: {c: float(np.mean([r[c] for r in v])) for c in v[0] if c not in ("page", "arm")} for k, v in rows.items()}; print(m)
+    run.finish(m)
+
+
+if __name__ == "__main__": main()

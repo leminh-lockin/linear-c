@@ -1,0 +1,17 @@
+{
+ "prompt": "The image shows a passage of English text. Transcribe it exactly on one line. Output only the text.",
+ "name": "human2",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/human2.py"
+ ],
+ "commit": "93d7ea6f028c2c6a8dafb7e71b6aba5d56f711fe",
+ "dirty": true,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}
