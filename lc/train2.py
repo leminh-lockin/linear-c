@@ -72,6 +72,7 @@ def main():
 
     def train():
         nonlocal step, spent
+        if a.arm == "S256" and step == a.steps // 4 and vals[-1][1] > .6: save("early check"); raise SystemExit("EARLY CHECK: S256 above 60% CER at a quarter of the steps; decide before going on")
         t = time.time()
         for gr in opt.param_groups: gr["lr"] = a.lr * min(1, (step + 1) / 20) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * step / a.steps)))
         opt.zero_grad(); by = {"text": [], "random": []}

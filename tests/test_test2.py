@@ -29,4 +29,18 @@ def test_unknown_stage_is_refused():
 
 def test_shuffled_words_keep_the_words():
     from lc import signs as S
-    p = [S.passage("val", i) for i in range(30)]; q = T.shuffled(p); assert all(a != b and len(b) > .93 * len(a) and not set(b.split(" ")) - set(a.split(" ")) for a, b in zip(p, q))
+    p = [S.passage("val", i) for i in range(120)]; q = T.shuffled(p); assert all(a != b and sorted(a.split(" ")) == sorted(b.split(" ")) for a, b in zip(p, q))
+
+
+def test_random_signs_are_drawn_as_they_are():
+    """Audit 1: decoding and encoding again drew other signs."""
+    import torch
+    from lc import signs as S
+    p = [S.random_page(256, "val", i) for i in range(2)]; a = np.random.rand(256, 16, 16).astype("float32"); assert np.array_equal(T.pictures("S256_s0", p, {"S256_s0": a}, None)[0][:16, 16:32], a[p[0][1]])
+
+
+def test_the_clean_test_cannot_be_shortened():
+    import pytest, sys
+    for extra in (["--first", "-1"], ["--without", "L_s0"]):
+        sys.argv = ["test2", "clean", *extra]
+        with pytest.raises((AssertionError, FileNotFoundError)): T.main()

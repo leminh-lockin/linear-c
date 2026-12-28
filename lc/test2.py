@@ -14,10 +14,12 @@ from .vlm import Qwen, to_png_image
 
 
 def learned(steps=3000):
-    out = {}
+    out, codes = {}, set()
     for d in sorted((ROOT / "results").glob("*_t2_*")):
         c, m = json.loads((d / "config.json").read_text()), json.loads((d / "metrics.json").read_text())
         if c["steps"] != steps or m["status"] != "complete": continue
+        assert m["step"] == steps and [v[0] for v in m["val"]] == [*range(0, steps, 250), steps] and (c["val_pages"], c["lr"], c["batch"]) == (40, .03, 4) and c["sign_sha"] == S.sign_set(S.SIZE[c["arm"]]).sha, f"{d.name}: not a full run"
+        codes.add(c["code_sha"]); assert len(codes) == 1, "arms trained with different code"
         low = min(m["val"], key=lambda v: (v[1], v[0])); assert list(m["best"]) == low; k = f"{c['arm']}_s{c['seed']}"; assert k not in out, f"two complete runs of {k}"
         out[k] = str((d / f"g_{low[0]:05d}.npy").relative_to(ROOT))
     return out
@@ -28,6 +30,7 @@ def size_of(arm): return S.SIZE[arm.split("_")[0]]
 
 def pictures(arm, texts, atlases, H, H512=None):
     """Page images of one arm. Text that does not fit an arm is an error, never silently cut."""
+    if isinstance(texts[0], (list, tuple)): return list(S.compose(torch.tensor(atlases[arm]), texts).numpy())  # sign numbers, drawn as they are
     if arm == "blank": return [np.ones((128, 512), np.float32)] * len(texts)
     if arm == "H512": return pictures("H", texts, atlases, H512)
     if arm == "other": return pictures("H", texts[1:] + texts[:1], atlases, H)
@@ -54,7 +57,12 @@ def uuid_passages(n): return [S.cut(" ".join(str(uuid.UUID(int=S.rng("uuid", i, 
 def shuffled(texts):
     """The same words in random order: as dense as the passage, but nothing to guess from context."""
     out = []
-    for i, t in enumerate(texts): w = t.split(" "); S.rng("words", i).shuffle(w); out.append(S.cut(" ".join(w)))
+    for i, t in enumerate(texts):
+        for k in range(2000):  # another order when the merges no longer fit the page
+            w = t.split(" "); S.rng("words", i, k).shuffle(w)
+            if S.cut(" ".join(w)) == " ".join(w): break
+        else: raise AssertionError(f"passage {i}: no order fits")
+        out.append(" ".join(w))
     return out
 
 
@@ -97,11 +105,12 @@ PLAN = {"S256_s0", "S256_s1", "L_s0", "L_s1", "S512_s0"}
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("stage", choices=["clean", "robust", "fourbit", "other", "capacity", "bill"]); ap.add_argument("--without", nargs="*", default=[], help="planned arms that were not trained"); ap.add_argument("--split", default="test"); ap.add_argument("--pages", type=int, default=120); ap.add_argument("--first", type=int, default=0); ap.add_argument("--steps", type=int, default=3000); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("stage", choices=["clean", "robust", "fourbit", "other", "capacity", "bill"]); ap.add_argument("--without", nargs="*", default=[], help="planned arms that were not trained"); ap.add_argument("--split", default="test", choices=["test", "val"]); ap.add_argument("--pages", type=int, default=120); ap.add_argument("--first", type=int, default=0); ap.add_argument("--steps", type=int, default=3000); a = ap.parse_args()
     both = json.loads((ROOT / "data/human_final.json").read_text()); H = both["H"]; paths = learned(a.steps); at = {k: np.load(ROOT / p) for k, p in paths.items()}
-    assert a.pages > 1
+    assert a.pages > 1 and a.first >= 0 and set(a.without) <= {"S512_s0"}, "only S512 may be cut"
     if a.split == "test":  # everything that can fail is checked before the test split is opened for reading
-        assert set(at) == PLAN - set(a.without), f"arms {sorted(at)}"; assert a.stage != "clean" or not list((ROOT / "results").glob("*_test2_clean_test")), "the clean test has been read"
+        assert set(at) == PLAN - set(a.without), f"arms {sorted(at)}"; assert (a.first, a.pages) == (0, 120)
+        if a.stage == "clean": open(ROOT / "results/test2_clean.reserved", "x").close()  # the clean test is read once
     for k, v in at.items(): assert v.shape == (size_of(k), *S.CELL[k.split("_")[0]]) and v.min() >= 0 and v.max() <= 1, k
     if a.split == "test" and a.stage in ("clean", "robust", "fourbit"):
         for arm in ("H", "H512", *at): pictures(arm, [S.passage(a.split, i, 512 if "512" in arm else 256) for i in range(a.first, a.first + a.pages)], at, H, both["H512"])
@@ -112,8 +121,8 @@ def main():
     q, m = read2.set_prompt(Qwen()), {}; ids = list(range(a.first, a.first + a.pages)); base = [S.passage(a.split, i) for i in ids]
     count = lambda t: len(q.tok(t, add_special_tokens=False)["input_ids"]); shared = [k for k in sorted(at) if not k.startswith("S512")]
 
-    def go(check, arm, texts, cap=read2.CAP, edit=None):
-        r = read2.read(q, run, pictures(arm, texts, at, H, both["H512"]), texts, ids[:len(texts)], cap=cap, edit=edit, check=check, arm=arm, text_tokens=None)
+    def go(check, arm, texts, cap=read2.CAP, edit=None, cells=None):
+        r = read2.read(q, run, pictures(arm, cells or texts, at, H, both["H512"]), texts, ids[:len(texts)], cap=cap, edit=edit, check=check, arm=arm, text_tokens=None)
         assert len({x["visual_tokens"] for x in r}) == 1
         m[f"{check}/{arm}"] = dict(cer=P.bootstrap([x["cer"] for x in r]), cer_nospace=read2.mean(r, "cer_nospace"), gain=float(np.mean([count(t) for t in texts])) / r[0]["visual_tokens"], characters_per_token=float(np.mean([len(t) for t in texts])) / r[0]["visual_tokens"], runaways=sum(x["runaway"] for x in r), tokens=r[0]["visual_tokens"])
         print(check, arm, {k: (round(v, 4) if isinstance(v, float) else [round(x, 4) for x in v] if isinstance(v, tuple) else v) for k, v in m[f"{check}/{arm}"].items()}, flush=True); run.finish(m, "running"); return r
@@ -137,7 +146,7 @@ def main():
         from collections import Counter
         for arm in sorted(at):
             n = size_of(arm); s = S.sign_set(n); ps = [S.random_page(n, a.split, i, 512 if arm[0] == "L" else 256) for i in ids]; ts = [s.decode(p) for p in ps]
-            r = go("random", arm, ts, cap=read2.CAP_RANDOM); cells = sum(map(len, ps)); wrong = sum(sign_errors(p, s.signs, S.tidy(x["text"])) for p, x in zip(ps, r)); per = len(ps[0]) / 64
+            r = go("random", arm, ts, cap=read2.CAP_RANDOM, cells=ps); cells = sum(map(len, ps)); wrong = sum(sign_errors(p, s.signs, S.tidy(x["text"])) for p, x in zip(ps, r)); per = len(ps[0]) / 64
             d = m[f"random/{arm}"] | dict(signs_wrong=wrong / cells, bits_per_token_fano=fano_page(ps, s.signs, wrong / cells), bits_needed=float(np.mean([entropy(p, s.signs) for p in ps])) / 64)
             other = r[1:] + r[:1]; e = sum(sign_errors(p, s.signs, S.tidy(x["text"])) for p, x in zip(ps, other)) / cells; d["fano_of_unrelated_answers"] = fano_page(ps, s.signs, e)  # what the alignment alone invents
             if arm[0] == "L": d["bits_per_token_confusion"] = bits(Counter(z for t, x in zip(ts, r) for z in align(t, S.tidy(x["text"])) if z[0])) * per; d["bits_confusion_of_unrelated_answers"] = bits(Counter(z for t, x in zip(ts, other) for z in align(t, S.tidy(x["text"])) if z[0])) * per
