@@ -25,3 +25,8 @@ def test_unknown_stage_is_refused():
     import pytest, sys
     sys.argv = ["test2", "cleen"]
     with pytest.raises(SystemExit): T.main()
+
+
+def test_shuffled_words_keep_the_words():
+    from lc import signs as S
+    p = [S.passage("val", i) for i in range(30)]; q = T.shuffled(p); assert all(a != b and len(b) > .93 * len(a) and not set(b.split(" ")) - set(a.split(" ")) for a, b in zip(p, q))

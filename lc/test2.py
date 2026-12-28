@@ -51,6 +51,13 @@ def code_passages(n):
 def uuid_passages(n): return [S.cut(" ".join(str(uuid.UUID(int=S.rng("uuid", i, k).getrandbits(128), version=4)) for k in range(16))) for i in range(n)]
 
 
+def shuffled(texts):
+    """The same words in random order: as dense as the passage, but nothing to guess from context."""
+    out = []
+    for i, t in enumerate(texts): w = t.split(" "); S.rng("words", i).shuffle(w); out.append(S.cut(" ".join(w)))
+    return out
+
+
 def four_bit(q):
     from transformers import AutoModelForImageTextToText
     from .ladder import bnb
@@ -122,7 +129,7 @@ def main():
         q = four_bit(q)
         for arm in ("H", *shared): go("fourbit", arm, base)
     elif a.stage == "other":
-        for c, t in (("code", code_passages(min(60, a.pages))), ("uuid", uuid_passages(min(60, a.pages)))):
+        for c, t in (("words", shuffled(base)), ("code", code_passages(min(60, a.pages))), ("uuid", uuid_passages(min(60, a.pages)))):
             for arm in ("H", *[k for k in shared if k.endswith("s0")]): go(c, arm, t)
     elif a.stage == "capacity":
         from .errors import bits
