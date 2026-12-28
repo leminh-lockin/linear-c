@@ -1,0 +1,68 @@
+{
+ "status": "complete",
+ "choose_A_grid_64": {
+  "UbuntuSansMono-300/stretch2/plain": 0.13020833333333334,
+  "UbuntuSansMono/stretch/plain": 0.13948567708333334,
+  "CourierNewBold/stretch/plain": 0.12027994791666667,
+  "NotoSans/native/plain": 0.3473307291666667,
+  "Verdana/native/plain": 0.22054036458333334,
+  "MesloLGS/stretch2/plain": 0.11897786458333333
+ },
+ "choose_C_moved4_85": {
+  "UbuntuSansMono-300/stretch2/plain": 0.09033203125,
+  "UbuntuSansMono/stretch/plain": 0.083984375,
+  "CourierNewBold/stretch/plain": 0.09602864583333333,
+  "NotoSans/native/plain": 0.06575520833333333,
+  "Verdana/native/plain": 0.05712890625,
+  "MesloLGS/stretch2/plain": 0.0693359375
+ },
+ "human": {
+  "cer": [
+   0.10266927083333334,
+   0.09485677083333334,
+   0.11080729166666667
+  ],
+  "runaways": 0,
+  "tokens": 64
+ },
+ "human_moved": {
+  "cer": [
+   0.0576171875,
+   0.051171875,
+   0.06451822916666666
+  ],
+  "runaways": 0,
+  "tokens": 85
+ },
+ "s0": {
+  "cer": [
+   0.0796875,
+   0.0724609375,
+   0.087890625
+  ],
+  "runaways": 0,
+  "tokens": 64
+ },
+ "s1": {
+  "cer": [
+   0.086328125,
+   0.07630208333333334,
+   0.09986979166666667
+  ],
+  "runaways": 0,
+  "tokens": 64
+ },
+ "s2": {
+  "cer": [
+   0.08658854166666667,
+   0.0791650390625,
+   0.09518229166666667
+  ],
+  "runaways": 0,
+  "tokens": 64
+ },
+ "best": {
+  "A_grid_64": "MesloLGS/stretch2/plain",
+  "C_moved4_85": "Verdana/native/plain"
+ }
+}

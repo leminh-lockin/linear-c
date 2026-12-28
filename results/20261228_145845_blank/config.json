@@ -1,0 +1,113 @@
+{
+ "conditions": {
+  "tight": [
+   [
+    512,
+    128
+   ],
+   [
+    512,
+    128
+   ],
+   null
+  ],
+  "strip": [
+   [
+    544,
+    160
+   ],
+   [
+    544,
+    160
+   ],
+   null
+  ],
+  "strip_in_encoder_only": [
+   [
+    512,
+    128
+   ],
+   [
+    544,
+    160
+   ],
+   null
+  ],
+  "strip_in_language_model_only": [
+   [
+    544,
+    160
+   ],
+   [
+    512,
+    128
+   ],
+   null
+  ],
+  "tight_with_strip_positions": [
+   [
+    512,
+    128
+   ],
+   [
+    512,
+    128
+   ],
+   [
+    544,
+    160
+   ]
+  ],
+  "strip_with_tight_positions": [
+   [
+    544,
+    160
+   ],
+   [
+    544,
+    160
+   ],
+   [
+    512,
+    128
+   ]
+  ],
+  "right_only": [
+   [
+    640,
+    128
+   ],
+   [
+    640,
+    128
+   ],
+   null
+  ],
+  "below_only": [
+   [
+    512,
+    160
+   ],
+   [
+    512,
+    160
+   ],
+   null
+  ]
+ },
+ "pages": 60,
+ "name": "blank",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/blank.py"
+ ],
+ "commit": "d04dd62657e0e5224104061f5a2cd4cce978b2dc",
+ "dirty": false,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}

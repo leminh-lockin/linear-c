@@ -1,0 +1,91 @@
+{
+ "audit": [
+  {
+   "font": "Lato-Medium",
+   "squeeze": 0.97,
+   "W": 256,
+   "H": 256,
+   "pitch": 0.98,
+   "by": "word",
+   "dark": 1,
+   "blank": 0,
+   "track": 0,
+   "snap": false
+  },
+  {
+   "font": "Verdana",
+   "squeeze": 0.95,
+   "W": 1024,
+   "H": 64,
+   "pitch": 0.95,
+   "by": "word",
+   "dark": 1,
+   "blank": 0,
+   "track": 0,
+   "snap": false
+  },
+  {
+   "font": "Verdana",
+   "squeeze": 0.9,
+   "W": 512,
+   "H": 128,
+   "pitch": 0.9,
+   "by": "word",
+   "dark": 1,
+   "blank": 0,
+   "track": 0,
+   "snap": false
+  },
+  {
+   "font": "Lato",
+   "squeeze": 0.85,
+   "W": 512,
+   "H": 128,
+   "pitch": 0.9,
+   "by": "word",
+   "dark": 1.1,
+   "blank": 0,
+   "track": 0,
+   "snap": false
+  },
+  {
+   "font": "Lato",
+   "squeeze": 0.85,
+   "W": 512,
+   "H": 128,
+   "pitch": 0.9,
+   "by": "word",
+   "dark": 1,
+   "blank": 0,
+   "track": 0.02,
+   "snap": false
+  },
+  {
+   "font": "Lato",
+   "squeeze": 0.85,
+   "W": 512,
+   "H": 128,
+   "pitch": 0.93,
+   "by": "word",
+   "dark": 1,
+   "blank": 0,
+   "track": 0.04,
+   "snap": false
+  }
+ ],
+ "prompt": "The image shows a passage of English text. Transcribe it exactly on one line. Output only the text.",
+ "name": "human4",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/human4.py"
+ ],
+ "commit": "d04dd62657e0e5224104061f5a2cd4cce978b2dc",
+ "dirty": false,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}
