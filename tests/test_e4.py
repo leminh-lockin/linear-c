@@ -24,3 +24,9 @@ def test_edits_keep_the_page_size():
 def test_merged_score_ignores_lookalikes_only():
     f = lambda a, b: P.cer(a.translate(P.MERGE), b.translate(P.MERGE))
     assert f("li10oz", "11l00z") == 0 and f("ab", "ac") == 0.5
+
+
+def test_shuffle_keeps_values_and_size_but_not_the_pattern():
+    h = glyphs.atlas("UbuntuSansMono", 16, 16, "stretch"); l = np.clip(h + np.random.default_rng(1).normal(0, .1, h.shape), 0, 1).astype(np.float32)
+    s = e4.shuffle_like(h, l, 0); d = lambda a: ((a - h) ** 2).sum((1, 2))
+    assert np.allclose(d(s), d(l), rtol=1e-4) and np.allclose(np.sort(s.reshape(36, -1)), np.sort(l.reshape(36, -1))) and (s != l).mean() > .5

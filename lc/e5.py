@@ -41,7 +41,7 @@ def read(q, run, atlas, split, idx, batch=4, **tags):
         run.check_stop(); refs = [P.page_rows(split, i) for i in idx[k:k + batch]]
         for i, r, g in zip(idx[k:k + batch], refs, q.generate([png(to_png_image(p)) for p in P.compose(torch.as_tensor(atlas), refs)])):
             rec = dict(split=split, page=i, **tags, ref="\n".join(r), **g, cer=P.cer("".join(r), g["text"])); run.row(**rec); out.append(rec)
-    return out
+    assert len(out) == len(idx); return out
 
 
 def main():
@@ -55,6 +55,8 @@ def main():
     arms = {"human": glyphs.atlas(f[0], h, w, *f[1:])} | {k: np.load(ROOT / p) for k, p in plan["learned"].items()}
     with open(ROOT / "results/test_access.log", "a") as log: log.write(f"{dt.datetime.now():%F %T} {run.dir.name} {sorted(arms)} second model pages={plan['pages']}\n")
     m = dict(choose=score, best_human=best)
+    assert all(a.shape == (36, h, w) for a in arms.values())
+    run.finish(m, "running")
     for k, a in arms.items():
         r = read(q, run, a, "test", range(plan["pages"]), check="clean", arm=k)
         m[k] = dict(cer=P.bootstrap([x["cer"] for x in r]), tokens=r[0]["visual_tokens"], runaways=sum(x["runaway"] for x in r)); print(k, m[k], flush=True)

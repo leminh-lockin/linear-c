@@ -30,4 +30,4 @@ class Run:
     def check_stop(self, metrics=None):
         if STOP.exists():
             old = json.loads((self.dir / "metrics.json").read_text()); old.pop("status")
-            self.finish(old | (metrics or {}), "stopped"); sys.exit(0)
+            self.finish(old | (metrics or {}), "stopped"); sys.exit(3)  # not 0: the queue must not file an unfinished job as done

@@ -37,3 +37,11 @@
   2. Human baseline 12x16: UbuntuSansMono-500, stretch, plain (0.232 on val 100-179); second human arm TrebuchetMS tall2 plain, same rule.
   3. Training: 1,200 steps, 4 pages of 8 rows per step, Adam, learning rate 0.03 (200-step trials: 0.01 gives val CER 0.096, 0.03 gives 0.109, but 0.03 has the lower training loss at every stage), validation every 100 steps on val 300-339; the lowest validation CER picks the checkpoint.
   4. Seeds 0 and 1 start from the baseline; seed 2 starts from MesloLGS stretch2 plain. 12x16: seed 0 from its baseline. Style control: seed 0, same start, steps, pages and schedule, at both cells.
+- **2026-12-28 03:15, before any test page was read** (review of the test code: `docs/agent_reports/REV_E4_codex.md`; seed 0 and style results on validation were known).
+  1. The better of the two human fonts on test is the base in every comparison, and the bootstrap repeats that choice in each resample (`lc/final.py`). Secondary scores keep the same font.
+  2. New control `shuffle0`: the learned pixel values of seed 0, shuffled within each letter among pixels of equal original gray. Same size and histogram, no pattern. It and `noise0` are read on clean pages only.
+  3. Style control: also trained with learning rates 0.01 and 0.003, because 0.03 was tuned on shapes. The lowest validation CER of the three goes to test. To pay for this, the 12x16 style control is dropped; the primary comparison is at 16x16.
+  4. The 30% threshold is judged on seed 0; seeds 1 and 2 must agree in sign. Matched CER: learned 12x16 seed 0 against the better human font at 16x16, clean test pages. At 12x16 the checks are clean, shift4, jpeg80.
+  5. `shift4` adds padding, so the page costs more tokens (85 instead of 64), equally in all arms.
+  6. SmolVLM2: six human fonts are frozen in `lc/plans.py`; batch 4 in both phases.
+  7. The cost table (`lc/bill.py`) uses validation pages at batch 1 and never enters the verdict.

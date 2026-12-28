@@ -16,5 +16,19 @@
  },
  "checks": [
   "clean"
- ]
+ ],
+ "noise_like": {
+  "noise0": [
+   "human",
+   "s0",
+   0
+  ]
+ },
+ "shuffle_like": {
+  "shuffle0": [
+   "human",
+   "s0",
+   0
+  ]
+ }
 }

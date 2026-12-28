@@ -25,5 +25,20 @@
   "uuid",
   "jpeg80",
   "resize95"
- ]
+ ],
+ "shuffle_like": {
+  "shuffle0": [
+   "human",
+   "s0",
+   0
+  ]
+ },
+ "only": {
+  "noise0": [
+   "clean"
+  ],
+  "shuffle0": [
+   "clean"
+  ]
+ }
 }

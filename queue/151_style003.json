@@ -1,0 +1,1 @@
+{"cmd": ["python", "-m", "lc.e3", "--steps", "1200", "--lr", "0.003", "--cell", "16x16", "--font", "UbuntuSansMono-300", "--fit", "stretch2", "--seed", "0", "--mode", "style"], "timeout_min": 60}
