@@ -30,3 +30,5 @@
 - Decision: training uses no gradient checkpointing and no training mode, one page per backward pass (peak 5.72 GiB, 0.17 s per page in E2). The disputed code path is no longer in the experiment.
 - Deviation from NIGHT.md section 8 (one recheck): a second verdict is requested because the design changed. Asked from the other Codex account. No training before it is at least CONDITIONAL.
 - G2 on the checkpoint-free design (Codex 2): CONDITIONAL (`docs/agent_reports/G2b_codex.md`). Conditions met: fresh runs with micro 1, batch 4, 8 rows; resume needs identical code, versions and start letters; checkpoints and baselines frozen on validation before test; final result also without runaway pages.
+- Gap search: no wider gap beats UbuntuSansMono-300 stretch2 at 16x16; 12x16 stays UbuntuSansMono-500 stretch on the choice pages.
+- Learning-rate trials (seed 9, 200 steps, val 300-339): 0.194 -> 0.096 (lr 0.01) and 0.194 -> 0.109 (lr 0.03). First sign of an effect; no controls yet. Main runs queued as jobs 100 to 150.

@@ -1,3 +1,93 @@
 {
- "status": "running"
+ "status": "complete",
+ "cell": [
+  16,
+  16
+ ],
+ "best": [
+  "UbuntuSansMono-300",
+  "stretch2",
+  "plain"
+ ],
+ "choose_cer": 0.169775390625,
+ "cer": 0.21552734375,
+ "lo": 0.174852294921875,
+ "hi": 0.264503173828125,
+ "visual_tokens": 64,
+ "chars_per_token": 4.0,
+ "runaways": 5,
+ "top": [
+  {
+   "v": [
+    "UbuntuSansMono-300",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.5038217738270759,
+   "cer": 0.169775390625
+  },
+  {
+   "v": [
+    "UbuntuSansMono-300",
+    "stretch4",
+    "plain"
+   ],
+   "loss": 0.5104642510414124,
+   "cer": 0.194775390625
+  },
+  {
+   "v": [
+    "MesloLGS",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.5111636266112327,
+   "cer": 0.173828125
+  },
+  {
+   "v": [
+    "MesloLGS",
+    "stretch3",
+    "plain"
+   ],
+   "loss": 0.5160452723503113,
+   "cer": 0.207080078125
+  },
+  {
+   "v": [
+    "LiberationMonoBold",
+    "stretch4",
+    "plain"
+   ],
+   "loss": 0.5176526486873627,
+   "cer": 0.1912109375
+  },
+  {
+   "v": [
+    "AndaleMono",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.5180007889866829,
+   "cer": 0.172802734375
+  },
+  {
+   "v": [
+    "UbuntuMono",
+    "stretch5",
+    "plain"
+   ],
+   "loss": 0.5181970655918121,
+   "cer": 0.17744140625
+  },
+  {
+   "v": [
+    "RobotoCondensed",
+    "stretch4",
+    "plain"
+   ],
+   "loss": 0.5186475872993469,
+   "cer": 0.21591796875
+  }
+ ]
 }

@@ -1,0 +1,93 @@
+{
+ "status": "complete",
+ "cell": [
+  12,
+  16
+ ],
+ "best": [
+  "TrebuchetMS",
+  "tall2",
+  "plain"
+ ],
+ "choose_cer": 0.248486328125,
+ "cer": 0.257373046875,
+ "lo": 0.235302734375,
+ "hi": 0.28725708007812495,
+ "visual_tokens": 48,
+ "chars_per_token": 5.333333333333333,
+ "runaways": 2,
+ "top": [
+  {
+   "v": [
+    "DejaVuSansMono-Bold",
+    "stretch3",
+    "plain"
+   ],
+   "loss": 0.722533905506134,
+   "cer": 0.261865234375
+  },
+  {
+   "v": [
+    "LiberationMonoBold",
+    "stretch3",
+    "plain"
+   ],
+   "loss": 0.7240369439125061,
+   "cer": 0.252587890625
+  },
+  {
+   "v": [
+    "LiberationMonoBold",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.7255224764347077,
+   "cer": 0.263427734375
+  },
+  {
+   "v": [
+    "AndaleMono",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.7258069097995759,
+   "cer": 0.2564453125
+  },
+  {
+   "v": [
+    "UbuntuSansMono-500",
+    "stretch3",
+    "plain"
+   ],
+   "loss": 0.7258248269557953,
+   "cer": 0.252587890625
+  },
+  {
+   "v": [
+    "TrebuchetMS",
+    "tall2",
+    "plain"
+   ],
+   "loss": 0.7292602479457855,
+   "cer": 0.248486328125
+  },
+  {
+   "v": [
+    "UbuntuMono-600",
+    "stretch3",
+    "plain"
+   ],
+   "loss": 0.7318935453891754,
+   "cer": 0.254833984375
+  },
+  {
+   "v": [
+    "UbuntuSansMono-300",
+    "stretch2",
+    "plain"
+   ],
+   "loss": 0.7326317012310029,
+   "cer": 0.252490234375
+  }
+ ]
+}

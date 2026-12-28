@@ -32,3 +32,8 @@
   2. The output cap is a constant 410 tokens for every page and arm (before: twice the longest reference of the batch, 392 to 410).
   3. Runaways weigh heavily at small cells, so final comparisons also report the result without pages where either arm ran away.
   4. Training cells: 16x16 (knee) and 12x16 as "the next smaller cell", because 12x16 reading like 16x16 would mean 25% fewer pixels.
+- **2026-12-28 02:00, before the main training runs.** Frozen now:
+  1. Human baseline 16x16: UbuntuSansMono-300, stretch2, plain (lowest CER on val 100-179 over the deep and gap searches, 0.170). Because its fresh measurement (0.216 on val 200-279) is not better than the first choice (UbuntuSansMono stretch plain, 0.203), both go to test and **the better of the two on test counts as the human font**. That favors the human side.
+  2. Human baseline 12x16: UbuntuSansMono-500, stretch, plain (0.232 on val 100-179); second human arm TrebuchetMS tall2 plain, same rule.
+  3. Training: 1,200 steps, 4 pages of 8 rows per step, Adam, learning rate 0.03 (200-step trials: 0.01 gives val CER 0.096, 0.03 gives 0.109, but 0.03 has the lower training loss at every stage), validation every 100 steps on val 300-339; the lowest validation CER picks the checkpoint.
+  4. Seeds 0 and 1 start from the baseline; seed 2 starts from MesloLGS stretch2 plain. 12x16: seed 0 from its baseline. Style control: seed 0, same start, steps, pages and schedule, at both cells.
