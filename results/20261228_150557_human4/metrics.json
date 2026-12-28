@@ -1,5 +1,5 @@
 {
- "status": "running",
+ "status": "complete",
  "H": [
   [
    0.017822680199457874,
@@ -93,6 +93,143 @@
   ],
   [
    0.050061976610963774,
+   {
+    "font": "Verdana",
+    "squeeze": 0.9,
+    "W": 512,
+    "H": 128,
+    "pitch": 0.9,
+    "by": "word",
+    "dark": 1,
+    "blank": 0,
+    "track": 0,
+    "snap": false
+   }
+  ]
+ ],
+ "H512": [
+  [
+   0.04475609106438265,
+   {
+    "font": "Lato",
+    "squeeze": 0.85,
+    "W": 512,
+    "H": 128,
+    "pitch": 1.0,
+    "by": "word",
+    "dark": 1.0,
+    "blank": 0,
+    "track": 0.04,
+    "snap": false
+   }
+  ],
+  [
+   0.061880279917753675,
+   {
+    "font": "Lato",
+    "squeeze": 0.85,
+    "W": 512,
+    "H": 128,
+    "pitch": 1.0,
+    "by": "word",
+    "dark": 1.0,
+    "blank": 0,
+    "track": 0.04,
+    "snap": true
+   }
+  ],
+  [
+   0.06375614332026985,
+   {
+    "font": "Lato",
+    "squeeze": 0.85,
+    "W": 512,
+    "H": 128,
+    "pitch": 0.9,
+    "by": "word",
+    "dark": 1,
+    "blank": 0,
+    "track": 0.02,
+    "snap": false
+   }
+  ],
+  [
+   0.06614831960929571,
+   {
+    "font": "Lato-Medium",
+    "squeeze": 0.97,
+    "W": 256,
+    "H": 256,
+    "pitch": 0.98,
+    "by": "word",
+    "dark": 1,
+    "blank": 0,
+    "track": 0,
+    "snap": false
+   }
+  ],
+  [
+   0.06720470674274552,
+   {
+    "font": "Lato",
+    "squeeze": 0.85,
+    "W": 512,
+    "H": 128,
+    "pitch": 0.93,
+    "by": "word",
+    "dark": 1,
+    "blank": 0,
+    "track": 0.04,
+    "snap": false
+   }
+  ],
+  [
+   0.06725510324170375,
+   {
+    "font": "Verdana",
+    "squeeze": 0.95,
+    "W": 1024,
+    "H": 64,
+    "pitch": 0.95,
+    "by": "word",
+    "dark": 1,
+    "blank": 0,
+    "track": 0,
+    "snap": false
+   }
+  ],
+  [
+   0.06921553958420537,
+   {
+    "font": "Verdana",
+    "squeeze": 1.0,
+    "W": 1024,
+    "H": 64,
+    "pitch": 1.0,
+    "by": "word",
+    "dark": 1.0,
+    "blank": 0,
+    "track": 0.0,
+    "snap": false
+   }
+  ],
+  [
+   0.07755812370897942,
+   {
+    "font": "Lato",
+    "squeeze": 0.85,
+    "W": 512,
+    "H": 128,
+    "pitch": 0.9,
+    "by": "word",
+    "dark": 1.1,
+    "blank": 0,
+    "track": 0,
+    "snap": false
+   }
+  ],
+  [
+   0.09350510506421832,
    {
     "font": "Verdana",
     "squeeze": 0.9,

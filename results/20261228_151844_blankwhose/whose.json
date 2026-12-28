@@ -1,0 +1,50 @@
+{
+ "strip/page_the_blank_tokens_came_from": {
+  "share": 0.02178649237472767,
+  "interval": [
+   0.0121008776701846,
+   0.032858836112696625
+  ],
+  "wrong": 918
+ },
+ "strip/page_not_involved": {
+  "share": 0.027233115468409588,
+  "interval": [
+   0.0187018701870187,
+   0.03662597114317425
+  ],
+  "wrong": 918
+ },
+ "blank_tokens_of_another_page/page_the_blank_tokens_came_from": {
+  "share": 0.1757202551132615,
+  "interval": [
+   0.14070621965043212,
+   0.21506473183896635
+  ],
+  "wrong": 4547
+ },
+ "blank_tokens_of_another_page/page_not_involved": {
+  "share": 0.02463162524741588,
+  "interval": [
+   0.019806074347208488,
+   0.02966530129022202
+  ],
+  "wrong": 4547
+ },
+ "blank_tokens_of_an_empty_page/page_the_blank_tokens_came_from": {
+  "share": 0.024875621890547265,
+  "interval": [
+   0.020238501629172043,
+   0.02945473177548327
+  ],
+  "wrong": 2613
+ },
+ "blank_tokens_of_an_empty_page/page_not_involved": {
+  "share": 0.023727516264829697,
+  "interval": [
+   0.018668805340819553,
+   0.028551510665843646
+  ],
+  "wrong": 2613
+ }
+}

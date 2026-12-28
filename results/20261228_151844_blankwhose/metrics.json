@@ -1,0 +1,36 @@
+{
+ "status": "complete",
+ "strip": {
+  "cer": 0.11145833333333334,
+  "minus_strip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "runaways": 0,
+  "median": 0.109375,
+  "tokens": 85
+ },
+ "blank_tokens_of_another_page": {
+  "cer": 0.46490885416666666,
+  "minus_strip": [
+   0.35345052083333334,
+   0.28938639322916665,
+   0.42408854166666665
+  ],
+  "runaways": 12,
+  "median": 0.341796875,
+  "tokens": 85
+ },
+ "blank_tokens_of_an_empty_page": {
+  "cer": 0.7331380208333333,
+  "minus_strip": [
+   0.6216796875,
+   0.5428369140625,
+   0.6979166666666666
+  ],
+  "runaways": 34,
+  "median": 1.0,
+  "tokens": 85
+ }
+}
