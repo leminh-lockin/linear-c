@@ -1,0 +1,1 @@
+{"cmd":["python","-m","lc.e5","plans/e5.json"],"timeout_min":60}
