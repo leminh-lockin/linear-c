@@ -1,0 +1,93 @@
+"""E3: learn the letters. Resumable: the same command continues from the last save.
+
+python -m lc.e3 --cell 16x16 --font UbuntuSansMono --fit stretch --seed 0 --steps 800 [--mode shapes|style]
+style = same-budget human font (E4.1): only contrast, offset, blur and stroke weight are trained.
+"""
+import argparse, json, statistics as st, time
+from pathlib import Path
+import numpy as np
+import torch
+import torch.nn.functional as F
+from . import glyphs, pages as P
+from .learn import Glyphs, checkpointing, jitter, quantize
+from .read import read_pages
+from .runs import ROOT, Run
+
+
+class Style(torch.nn.Module):
+    """Human letters with 4 global knobs, starting as the unchanged font."""
+    def __init__(self, atlas):
+        super().__init__()
+        self.register_buffer("ink", 1 - torch.as_tensor(atlas, dtype=torch.float32))
+        self.g = torch.nn.Parameter(torch.zeros(4))
+
+    def soft(self):
+        contrast, offset, blur, weight = self.g
+        x = F.pad(self.ink[:, None], (1, 1, 1, 1))
+        k = lambda d: torch.stack([d, 1 - 2 * d, d])
+        b = blur / 4  # negative values sharpen
+        x = F.conv2d(F.conv2d(x, k(b).view(1, 1, 3, 1), padding=(1, 0)), k(b).view(1, 1, 1, 3), padding=(0, 1))
+        near = F.max_pool2d(F.pad(x, (1, 1, 1, 1)), 3, 1); thin = -F.max_pool2d(-F.pad(x, (1, 1, 1, 1)), 3, 1)
+        x = x + F.relu(weight) * (near - x) - F.relu(-weight) * (x - thin)
+        x = x[:, 0, 1:-1, 1:-1] * torch.exp(contrast) + offset * 0.5
+        return 1 - x + (x - x.clamp(0, 1)).detach()
+
+    def forward(self): return quantize(self.soft())
+    def clamp(self): pass
+
+    @torch.no_grad()
+    def final(self): return (torch.round(self.soft().clamp(0, 1) * 255) / 255).cpu().numpy()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    for k, d in dict(cell="16x16", font="UbuntuSansMono", fit="stretch", contrast="plain", mode="shapes").items(): ap.add_argument("--" + k, default=d)
+    for k, d in dict(seed=0, steps=800, batch=4, micro=1, rows=8, val_every=100, val_pages=40).items(): ap.add_argument("--" + k, type=int, default=d)
+    ap.add_argument("--lr", type=float, default=0.01)
+    a = ap.parse_args(); w, h = map(int, a.cell.split("x"))
+    start = glyphs.atlas(a.font, h, w, a.fit, a.contrast)
+    tag = f"e3_{a.mode}_{a.cell}_{a.font}_s{a.seed}_n{a.steps}"
+    old = [d for d in sorted((ROOT / "results").glob(f"*_{tag}")) if (d / "last.pt").exists() and json.loads((d / "metrics.json").read_text())["status"] != "complete"]
+    from .vlm import Qwen
+    q = Qwen(); net = (Glyphs if a.mode == "shapes" else Style)(start).cuda()
+    opt = torch.optim.Adam(net.parameters(), lr=a.lr); gen = torch.Generator("cuda").manual_seed(a.seed)
+    run = Run(tag, **vars(a), resumed_from=old[-1].name if old else None)
+    step, vals = 0, []
+    if old:
+        s = torch.load(old[-1] / "last.pt", weights_only=True)
+        net.g.data.copy_(s["g"]); opt.load_state_dict(s["opt"]); gen.set_state(s["gen"].cpu()); step, vals = s["step"], s["vals"]
+        for f in old[-1].glob("g_*.npy"): (run.dir / f.name).write_bytes(f.read_bytes())
+
+    def save(status="running"):
+        tmp = run.dir / "last.tmp"
+        torch.save(dict(g=net.g.data, opt=opt.state_dict(), gen=gen.get_state(), step=step, vals=vals), tmp); tmp.replace(run.dir / "last.pt")
+        run.finish(dict(step=step, val=vals, best=min(vals, key=lambda v: v[1]) if vals else None), status)
+
+    def validate():
+        checkpointing(q.model, False); torch.cuda.empty_cache()
+        g = net.final(); np.save(run.dir / f"g_{step:05d}.npy", g)
+        r = read_pages(q, run, g, "val", range(300, 300 + a.val_pages), kind="val", step=step)
+        vals.append([step, st.mean(min(x["cer"], 1) for x in r)]); print("VAL", step, round(vals[-1][1], 4), flush=True)
+        checkpointing(q.model); torch.cuda.empty_cache()
+
+    if not vals: validate()
+    checkpointing(q.model); t, skipped = time.time(), 0
+    while step < a.steps:
+        for gr in opt.param_groups: gr["lr"] = a.lr * min(1, (step + 1) / 20) * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * step / a.steps)))
+        opt.zero_grad(); tot = 0.0
+        for k in range(0, a.batch, a.micro):
+            refs = [P.page_rows("train", (a.seed + 1) * 10_000_000 + step * a.batch + k + j, rows=a.rows) for j in range(a.micro)]
+            loss = q.forced(jitter(P.compose(net(), refs), gen), refs)[0].sum() / a.batch
+            loss.backward(); tot += loss.item()
+        if torch.isfinite(net.g.grad).all(): opt.step(); net.clamp()
+        else: skipped += 1
+        step += 1
+        run.row(kind="train", step=step, loss=tot, grad=net.g.grad.norm().item(), moved=float(np.abs(net.final() - start).mean()), skipped=skipped, s=round(time.time() - t, 1))
+        if step % 25 == 0: print(step, round(tot, 4), round(time.time() - t), "s", flush=True)
+        if step % a.val_every == 0 or step == a.steps: validate()
+        if step % 50 == 0 or step == a.steps: save("complete" if step == a.steps else "running")
+        if (ROOT / ".night/STOP").exists(): save("stopped"); return
+    print("DONE", vals, flush=True)
+
+
+if __name__ == "__main__": main()

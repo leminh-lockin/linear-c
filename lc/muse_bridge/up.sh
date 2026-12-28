@@ -1,7 +1,7 @@
 #!/bin/bash
 # Muse inbox plus a free Cloudflare quick tunnel (closes itself after 9 h). Stop with: lc/muse_bridge/up.sh stop
 cd "$(dirname "$(readlink -f "$0")")/../.."; D=.night/muse; umask 077; mkdir -p $D/db
-tmux kill-session -t =lc-muse-inbox 2>/dev/null; tmux kill-session -t =lc-muse-tunnel 2>/dev/null
+tmux kill-session -t =lc-muse-inbox 2>/dev/null; tmux kill-session -t =lc-muse-tunnel 2>/dev/null; tmux kill-session -t =lc-muse-tunnel2 2>/dev/null
 [ "$1" = stop ] && { rm -f $D/url; echo stopped; exit; }
 echo "claude:$(openssl rand -hex 24),muse:$(openssl rand -hex 24)" > $D/tokens   # new keys on every start
 sed 's/.*muse://' $D/tokens > $D/API_KEY.txt
