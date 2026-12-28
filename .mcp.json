@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "muse": {
+      "type": "stdio",
+      "command": "/home/leminhloc/projects/linear-c/.venv/bin/python",
+      "args": [
+        "/home/leminhloc/projects/linear-c/lc/muse_mcp.py"
+      ],
+      "env": {}
+    }
+  }
+}

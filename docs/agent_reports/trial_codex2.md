@@ -1,0 +1,1 @@
+36 symbols in the alphabet, 256 characters per page.

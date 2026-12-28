@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.night/
+*.pt
+*.safetensors
+*.npy
+results/**/images/
+results/**/*.png
+!results/reading_curve.png
