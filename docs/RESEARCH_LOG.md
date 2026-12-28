@@ -11,3 +11,10 @@
 - Codex review of the queue found that workers could survive a timeout and that quick jobs could be marked as timeouts. Fixed, with tests.
 - Qwen3-VL-2B-Instruct @ 89644892e4d85e24eaac8bacfd4f463576704203: 512x128 page, 64 visual tokens, not resized, CER 0.047 on 128 characters, peak 4.0 GiB. Its generation_config turns sampling on, so greedy must be forced.
 - Muse: Loc asked for the web-account bridge. Copied from ACADEMIC-FORGE to `lc/muse_bridge/` (port 8791, sessions `lc-muse-*`, state in `.night/muse`). This replaces the CLI bridge. Loc explicitly allowed the tunnel. Close it at the end with `lc/muse_bridge/up.sh stop`.
+
+## 2026-12-28
+- E0 `results/20261228_001008_e0`: tokens exact on 5 page sizes, deterministic, blank 0.915 and wrong page 0.926 CER, ceiling 2.5% (see protocol addition).
+- The processor's default minimum upscales pages under 65,536 px (8 tokens become 72). `SIZE` in `lc/vlm.py` sets the limits; `Qwen.inputs` asserts the size.
+- Literature delta (3 web searches, no agent): no paper found that optimizes glyph shapes for a VLM reader. This is a short search, not proof of absence.
+- Muse answers pings but its schedule refuses `research_text`. Not worked around. It needs new rules pasted by Loc (`.night/muse/PASTE_RULES.txt`). Test job 89ece947d32c stays queued.
+- A speech worker of another project holds about 2.2 GB of VRAM. Not ours, left alone; training must fit in about 5.3 GB.

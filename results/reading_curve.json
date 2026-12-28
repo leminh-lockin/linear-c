@@ -1,0 +1,24 @@
+{
+ "text": {
+  "random strings as text": 1.344608435316981,
+  "English as text": 4.8604651162790695
+ },
+ "cells": [
+  {
+   "cell": [
+    16,
+    16
+   ],
+   "best": [
+    "UbuntuSansMono",
+    "stretch",
+    "plain"
+   ],
+   "cer": 0.202783203125,
+   "lo": 0.172021484375,
+   "hi": 0.24116333007812496,
+   "chars_per_token": 4.0,
+   "run": "20261228_001244_e1_16x16"
+  }
+ ]
+}
