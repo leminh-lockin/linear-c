@@ -36,13 +36,14 @@ def page(text, font, W=512, H=128, squeeze=1.0, pitch=1.0, by="word", dark=1.0, 
     for s in np.arange(40, 5, -0.25):  # px per em
         lines = wrap(text, font, (W - dx) / (s * squeeze), by, track); step = s * pitch * tall
         if snap: step = np.floor(step)
-        if step > 0 and max(map(wide, lines)) * s * squeeze <= W - dx and dy + s * tall + step * (len(lines) - 1) <= H: best = s; break
+        top = np.ceil(dy + s * up) if snap else dy + s * up  # first baseline; rounding up never cuts the first line
+        if step > 0 and max(map(wide, lines)) * s * squeeze <= W - dx and top + s * down + step * (len(lines) - 1) <= H: best = s; break
     if best is None: return None, None
     f = _face(font, round(s * K)); im = Image.new("L", (round((W - dx) / squeeze * K) + 8 * K, H * K), 0); d = ImageDraw.Draw(im)
     for i, l in enumerate(lines):
-        y = dy + s * up + i * step; y = round(y) if snap else y
-        if not track: d.text((0, y * K), l, font=f, fill=255, anchor="ls"); continue
-        x = 0.0
+        y = top + i * step; left = max(0, -d.textbbox((0, 0), l, font=f, anchor="ls")[0])  # a line that starts with j keeps its hook
+        if not track: d.text((left, y * K), l, font=f, fill=255, anchor="ls"); continue
+        x = left / (s * K)
         for c in l: d.text((x * s * K, y * K), c, font=f, fill=255, anchor="ls"); x += width(font, c) + track
     ink = im.resize((W - dx, H), Image.Resampling.BOX, box=(0, 0, (W - dx) / squeeze * K, H * K))
     out = np.ones((H, W), np.float32); out[:, dx:] = 1 - np.clip(np.asarray(ink, np.float32) / 255 * dark, 0, 1)

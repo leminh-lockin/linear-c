@@ -16,14 +16,21 @@ FILES = ("train2.py", "signs.py", "render.py", "read2.py", "learn.py", "vlm.py",
 
 
 def start(arm):
-    best = json.loads((ROOT / "data/human2.json").read_text()); h, w = S.CELL[arm]; font, dark = best["L" if arm == "L" else "S"]
-    s = S.sign_set(S.SIZE[arm]); a = render.atlas(s.signs, font, h, w, dark)
+    """Best human cell font in which no two signs look the same (Inter draws I and l alike)."""
+    best = json.loads((ROOT / "data/human2.json").read_text()); ranked = json.loads((ROOT / "results" / best["run"] / "metrics.json").read_text())["cells" + arm[0]]
+    for _, (font, dark) in ranked:
+        a = _start(arm, font, dark)
+        if a is not None: print("start", arm, font, dark, flush=True); return a
+    raise AssertionError(f"every font has identical signs for {arm}")
+
+
+def _start(arm, font, dark):
+    h, w = S.CELL[arm]; s = S.sign_set(S.SIZE[arm]); a = render.atlas(s.signs, font, h, w, dark)
     if arm != "L":  # single letters and digits start from night 001
         from .pages import ALPHABET
         for i, c in enumerate(ALPHABET): a[s.index[c]] = np.load(ROOT / S0)[i]
     flat = a.reshape(len(a), -1); d = ((flat[:, None] - flat[None]) ** 2).mean(-1) ** .5; d[np.arange(len(a)), np.arange(len(a))] = 9
-    assert d.min() > 0, f"identical start: {[s.signs[i] for i in np.argwhere(d == 0)[:6].ravel()]}"
-    return a
+    return a if d.min() > 0 else None
 
 
 def item(arm, seed, step, j):
@@ -36,7 +43,7 @@ def item(arm, seed, step, j):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--arm", required=True)
-    for k, d in dict(seed=0, steps=3000, batch=4, val_every=300, val_pages=40).items(): ap.add_argument("--" + k, type=int, default=d)
+    for k, d in dict(seed=0, steps=3000, batch=4, val_every=250, val_pages=40).items(): ap.add_argument("--" + k, type=int, default=d)
     ap.add_argument("--lr", type=float, default=0.03); a = ap.parse_args()
     s = S.sign_set(S.SIZE[a.arm]); init = start(a.arm)
     a.start_sha = hashlib.sha256(init.tobytes()).hexdigest(); a.sign_sha = s.sha; a.code_sha = hashlib.sha256(b"".join((ROOT / "lc" / f).read_bytes() for f in FILES)).hexdigest()

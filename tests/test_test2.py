@@ -13,3 +13,15 @@ def test_code_and_uuid_passages_fit_every_arm():
     from lc import signs as S
     for p in (T.code_passages(20), T.uuid_passages(5)):
         assert len(set(p)) == len(p) and all(len(t) <= 512 and len(S.sign_set(256).encode(t)) <= 256 and S.tidy(t) == t for t in p)
+
+
+def test_entropy_counts_the_allowed_signs():
+    from lc import signs as S
+    s = S.sign_set(256).signs; lead = sum(g[0] == " " for g in s); ids = S.random_page(256, "val", 0); e = T.entropy(ids, s)
+    assert T.entropy(ids[:1], s) <= np.log2(256 - lead) + 1e-9 and 255 * 7 < e < 256 * 8 and np.isclose(T.fano_page([ids], s, 0), e / 64)
+
+
+def test_unknown_stage_is_refused():
+    import pytest, sys
+    sys.argv = ["test2", "cleen"]
+    with pytest.raises(SystemExit): T.main()

@@ -57,3 +57,11 @@ def test_tracking_and_snapping_keep_the_text_on_the_page():
     for kw in (dict(track=.06), dict(snap=True), dict(track=.06, snap=True, by="char"), dict(H=96)):
         p, s = render.page(t, "Verdana", **kw); assert p is not None and s > 5 and p[-1].min() == 1 or p[-1].min() > .3
         assert p[:, 0].min() < 1 and (p[:, -2:] == 1).mean() > .9
+
+
+def test_no_ink_is_cut_at_the_top_or_left():
+    from lc.signs import passage
+    for font, kw in (("Lato-Medium", dict(W=1024, H=64, pitch=.85, snap=True)), ("Verdana", {})):
+        for i in (2, 16, 58, 65):
+            t = passage("val", i); p, s = render.page(t, font, **kw); q, z = render.page(t, font, **{**kw, "H": kw.get("H", 128) + 8, "dy": 8, "dx": 0}); assert p is not None
+            if s == z: assert abs((1 - p).sum() - (1 - q).sum()) / (1 - p).sum() < .01, (font, i)

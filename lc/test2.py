@@ -73,9 +73,31 @@ def sign_errors(ids, signs, text):
     return len(bad)
 
 
+def entropy(ids, signs):
+    """Bits of one uniformly random page: log2 of the number of allowed signs at every place (see signs.random_page)."""
+    lead, total = sum(g[0] == " " for g in signs), 0.0
+    for k in range(len(ids)):
+        after_space = k == 0 or signs[ids[k - 1]][-1] == " "; total += np.log2(len(signs) - (lead if after_space else (k == len(ids) - 1)))
+    return float(total)
+
+
+def fano_page(ids_pages, signs, share_wrong):
+    """Bits per visual token that must have arrived, from the share of wrong signs: source entropy minus the Fano term."""
+    n, per = len(signs), len(ids_pages[0]) / 64; return max(0.0, float(np.mean([entropy(p, signs) for p in ids_pages])) / 64 - per * (np.log2(n) - fano(share_wrong, n)))
+
+
+PLAN = {"S256_s0", "S256_s1", "L_s0", "L_s1", "S512_s0"}
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("stage"); ap.add_argument("--split", default="test"); ap.add_argument("--pages", type=int, default=120); ap.add_argument("--first", type=int, default=0); ap.add_argument("--steps", type=int, default=3000); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("stage", choices=["clean", "robust", "fourbit", "other", "capacity", "bill"]); ap.add_argument("--without", nargs="*", default=[], help="planned arms that were not trained"); ap.add_argument("--split", default="test"); ap.add_argument("--pages", type=int, default=120); ap.add_argument("--first", type=int, default=0); ap.add_argument("--steps", type=int, default=3000); a = ap.parse_args()
     both = json.loads((ROOT / "data/human_final.json").read_text()); H = both["H"]; paths = learned(a.steps); at = {k: np.load(ROOT / p) for k, p in paths.items()}
+    assert a.pages > 1
+    if a.split == "test":  # everything that can fail is checked before the test split is opened for reading
+        assert set(at) == PLAN - set(a.without), f"arms {sorted(at)}"; assert a.stage != "clean" or not list((ROOT / "results").glob("*_test2_clean_test")), "the clean test has been read"
+    for k, v in at.items(): assert v.shape == (size_of(k), *S.CELL[k.split("_")[0]]) and v.min() >= 0 and v.max() <= 1, k
+    if a.split == "test" and a.stage in ("clean", "robust", "fourbit"):
+        for arm in ("H", "H512", *at): pictures(arm, [S.passage(a.split, i, 512 if "512" in arm else 256) for i in range(a.first, a.first + a.pages)], at, H, both["H512"])
     run = Run(f"test2_{a.stage}_{a.split}", **vars(a), H=H, H512=both["H512"], arms=paths, sha256={k: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for k, p in paths.items()}, prompt=read2.PROMPT)
     for k, v in at.items(): np.save(run.dir / f"arm_{k}.npy", v)
     if a.split == "test":
@@ -109,9 +131,10 @@ def main():
         for arm in sorted(at):
             n = size_of(arm); s = S.sign_set(n); ps = [S.random_page(n, a.split, i, 512 if arm[0] == "L" else 256) for i in ids]; ts = [s.decode(p) for p in ps]
             r = go("random", arm, ts, cap=read2.CAP_RANDOM); cells = sum(map(len, ps)); wrong = sum(sign_errors(p, s.signs, S.tidy(x["text"])) for p, x in zip(ps, r)); per = len(ps[0]) / 64
-            d = m[f"random/{arm}"] | dict(signs_wrong=wrong / cells, bits_per_token_fano=float(fano(wrong / cells, n) * per), bits_needed=float(np.log2(n) * per))
-            if arm[0] == "L": d["bits_per_token_confusion"] = bits(Counter(z for t, x in zip(ts, r) for z in align(t, S.tidy(x["text"])) if z[0])) * per
-            m[f"random/{arm}"] = d; print(arm, {k: round(v, 4) for k, v in d.items() if k.startswith(("signs", "bits"))}, flush=True)
+            d = m[f"random/{arm}"] | dict(signs_wrong=wrong / cells, bits_per_token_fano=fano_page(ps, s.signs, wrong / cells), bits_needed=float(np.mean([entropy(p, s.signs) for p in ps])) / 64)
+            other = r[1:] + r[:1]; e = sum(sign_errors(p, s.signs, S.tidy(x["text"])) for p, x in zip(ps, other)) / cells; d["fano_of_unrelated_answers"] = fano_page(ps, s.signs, e)  # what the alignment alone invents
+            if arm[0] == "L": d["bits_per_token_confusion"] = bits(Counter(z for t, x in zip(ts, r) for z in align(t, S.tidy(x["text"])) if z[0])) * per; d["bits_confusion_of_unrelated_answers"] = bits(Counter(z for t, x in zip(ts, other) for z in align(t, S.tidy(x["text"])) if z[0])) * per
+            m[f"random/{arm}"] = d; print(arm, {k: round(v, 4) for k, v in d.items() if k.startswith(("signs", "bits", "fano"))}, flush=True)
     elif a.stage == "bill":
         from .read import png
         best = lambda x: min((k for k in at if k.startswith(x)), key=lambda k: json.loads((ROOT / paths[k]).parent.joinpath("metrics.json").read_text())["best"][1]); text_prompt = "Copy the following passage exactly on one line. Output only the text.\n\n"
