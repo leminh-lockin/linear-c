@@ -61,7 +61,8 @@ def tokenizer():
 
 def env2(newest, split="test"):
     e = dict(num=num, span=span); run = lambda name, english=True: (lambda d: Rows(d, english) if d else None)(newest(name))
-    e["PC"], e["PM"], e["BL"] = run("*_phase_conditions", False), run("*_phase_map", False), run("*_blank", False); e["LA"] = {k: run(f"*_ladder_{k}", False) for k in ("2b4bit", "thinking", "4b")}
+    e["PC"], e["PM"], e["BL"] = run("*_phase_conditions", False), run("*_phase_map", False), run("*_blank", False); e["WH"] = run("*_blankwhose", False); e["LA"] = {k: run(f"*_ladder_{k}", False) for k in ("2b4bit", "thinking", "4b")}
+    if e["WH"]: from .whose import table; t = table(e["WH"].dir); e["whose"], e["whose_control"] = (t["blank_tokens_of_another_page/" + k] for k in ("page_the_blank_tokens_came_from", "page_not_involved"))
     for k, stage in dict(C="clean", RO="robust", FB="fourbit", OT="other", K="capacity").items(): e[k] = run(f"*_test2_{stage}_{split}")
     b = newest(f"*_test2_bill_{split}"); e["BI"] = Bill(b) if b else None
     if e["PM"]: e["best_offset"] = lambda arm: min((e["PM"].mean(c, a), c) for c, a in e["PM"].data if a == arm)
