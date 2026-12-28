@@ -1,0 +1,10 @@
+{"stage": "screen", "arm": "H", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 0, "track": 0.0, "snap": false, "by": "word"}, "loss": 0.018568085166862147}
+{"stage": "screen", "arm": "H", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.3, "blank": 0, "track": 0.0, "snap": false, "by": "word"}, "loss": 0.022248978832067223}
+{"stage": "screen", "arm": "H", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 0, "track": 0.0, "snap": false, "by": "char"}, "loss": 0.03786224531359039}
+{"stage": "screen", "arm": "H", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 0, "track": 0.0, "snap": true, "by": "word"}, "loss": 0.02287624946939104}
+{"stage": "screen", "arm": "H", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.3, "blank": 0, "track": 0.0, "snap": true, "by": "word"}, "loss": 0.0268037071755316}
+{"stage": "screen", "arm": "H", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 0, "track": 0.0, "snap": true, "by": "char"}, "loss": 0.04617108675302006}
+{"stage": "screen", "arm": "H", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 0, "track": 0.04, "snap": false, "by": "word"}, "loss": 0.024873559176512572}
+{"stage": "screen", "arm": "H", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.3, "blank": 0, "track": 0.04, "snap": false, "by": "word"}, "loss": 0.025504396086262204}
+{"stage": "screen", "arm": "H", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 0, "track": 0.04, "snap": false, "by": "char"}, "loss": 0.038831533878692426}
+{"stage": "screen", "arm": "H", "config": {"font": "Lato-Medium", "squeeze": 1.0, "W": 256, "H": 256, "pitch": 1.0, "dark": 1.0, "blank": 0, "track": 0.04, "snap": true, "by": "word"}, "loss": 0.03195593581040157}
