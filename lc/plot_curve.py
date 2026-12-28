@@ -20,11 +20,14 @@ pts = sorted(((m["chars_per_token"], m, d) for m, d in runs.values()), key=lambd
 fig, ax = plt.subplots(figsize=(9, 5.2))
 x = [p[0] for p in pts]; y = [100 * p[1]["cer"] for p in pts]
 ax.errorbar(x, y, yerr=[[100 * (p[1]["cer"] - p[1]["lo"]) for p in pts], [100 * (p[1]["hi"] - p[1]["cer"]) for p in pts]], fmt="o-", color="#2a6fbb", capsize=3)
-for i, (a, m, _) in enumerate(pts):
-    ax.annotate(f"{m['cell'][0]}x{m['cell'][1]}  {m['best'][0]}", (a, 100 * m["cer"]), xytext=(8, -14 if i % 2 else 8), textcoords="offset points", fontsize=8)
+for a, m, _ in pts:
+    low = m["cer"] < 0.9  # unreadable cells sit together at the top: slanted labels under the points
+    twin = low is False and [p[0] for p in pts].count(a) > 1 and m["cell"] == [4, 6]
+    ax.annotate(f"{m['cell'][0]}x{m['cell'][1]} {m['best'][0]}", (a, 100 * m["cer"]), xytext=(9, -11) if low else (14 if twin else 0, -9), textcoords="offset points",
+                fontsize=8, rotation=0 if low else 60, ha="left" if low else "right", va="center" if low else "top", rotation_mode="default")
 for (n, v), s in zip(text.items(), (":", "--")): ax.axvline(v, color="#777", ls=s, label=f"{n}: {v:.2f}")
-ax.set(xscale="log", xlabel="characters per visual token (log scale)", ylabel="character error rate, %", ylim=(0, 100), title="Qwen3-VL-2B reading random strings: best human font per cell")
-ax.set_xticks([1, 2, 4, 8, 16, 32], ["1", "2", "4", "8", "16", "32"]); ax.legend(fontsize=8, loc="lower right"); ax.grid(alpha=0.25)
+ax.set(xscale="log", xlabel="characters per visual token (log scale)", ylabel="character error rate, %", ylim=(0, 103), xlim=(1, 40), title="Qwen3-VL-2B reading random strings: best human font per cell")
+ax.set_xticks([1, 2, 4, 8, 16, 32], ["1", "2", "4", "8", "16", "32"]); ax.legend(fontsize=8, loc="upper left"); ax.grid(alpha=0.25)
 fig.tight_layout(); fig.savefig(ROOT / "results/reading_curve.png", dpi=150)
 json.dump(dict(text=text, cells=[dict(cell=m["cell"], best=m["best"], cer=m["cer"], lo=m["lo"], hi=m["hi"], chars_per_token=a, run=d) for a, m, d in pts]), open(ROOT / "results/reading_curve.json", "w"), indent=1)
 print(text); [print(m["cell"], m["best"], round(m["cer"], 4), d) for _, m, d in pts]

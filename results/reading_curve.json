@@ -10,15 +10,159 @@
     16
    ],
    "best": [
-    "UbuntuSansMono",
+    "UbuntuSansMono-300",
+    "stretch2",
+    "plain"
+   ],
+   "cer": 0.21552734375,
+   "lo": 0.174852294921875,
+   "hi": 0.264503173828125,
+   "chars_per_token": 4.0,
+   "run": "20261228_005141_e1deep_16x16"
+  },
+  {
+   "cell": [
+    12,
+    16
+   ],
+   "best": [
+    "UbuntuSansMono-500",
     "stretch",
     "plain"
    ],
-   "cer": 0.202783203125,
-   "lo": 0.172021484375,
-   "hi": 0.24116333007812496,
-   "chars_per_token": 4.0,
-   "run": "20261228_001244_e1_16x16"
+   "cer": 0.27763671875,
+   "lo": 0.239990234375,
+   "hi": 0.322315673828125,
+   "chars_per_token": 5.333333333333333,
+   "run": "20261228_010813_e1deep_12x16"
+  },
+  {
+   "cell": [
+    10,
+    16
+   ],
+   "best": [
+    "UbuntuMono",
+    "stretch",
+    "plain"
+   ],
+   "cer": 0.325537109375,
+   "lo": 0.298826904296875,
+   "hi": 0.3590356445312499,
+   "chars_per_token": 6.4,
+   "run": "20261228_003739_e1_10x16"
+  },
+  {
+   "cell": [
+    8,
+    16
+   ],
+   "best": [
+    "CourierNewBold",
+    "stretch",
+    "plain"
+   ],
+   "cer": 0.443994140625,
+   "lo": 0.41157104492187496,
+   "hi": 0.481884765625,
+   "chars_per_token": 8.0,
+   "run": "20261228_001821_e1_8x16"
+  },
+  {
+   "cell": [
+    8,
+    12
+   ],
+   "best": [
+    "NotoSans",
+    "stretch",
+    "plain"
+   ],
+   "cer": 0.9623046875,
+   "lo": 0.933836669921875,
+   "hi": 0.985302734375,
+   "chars_per_token": 10.666666666666666,
+   "run": "20261228_002355_e1_8x12"
+  },
+  {
+   "cell": [
+    6,
+    10
+   ],
+   "best": [
+    "NotoSans",
+    "tall",
+    "plain"
+   ],
+   "cer": 0.987451171875,
+   "lo": 0.971240234375,
+   "hi": 1.0,
+   "chars_per_token": 14.222222222222221,
+   "run": "20261228_020116_e1_6x10"
+  },
+  {
+   "cell": [
+    8,
+    8
+   ],
+   "best": [
+    "Verdana",
+    "native",
+    "plain"
+   ],
+   "cer": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "chars_per_token": 16.0,
+   "run": "20261228_015704_e1_8x8"
+  },
+  {
+   "cell": [
+    5,
+    8
+   ],
+   "best": [
+    "LiberationMono",
+    "native",
+    "plain"
+   ],
+   "cer": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "chars_per_token": 25.6,
+   "run": "20261228_020527_e1_5x8"
+  },
+  {
+   "cell": [
+    4,
+    8
+   ],
+   "best": [
+    "UbuntuMono",
+    "stretch",
+    "plain"
+   ],
+   "cer": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "chars_per_token": 32.0,
+   "run": "20261228_020930_e1_4x8"
+  },
+  {
+   "cell": [
+    4,
+    6
+   ],
+   "best": [
+    "UbuntuMono",
+    "native",
+    "plain"
+   ],
+   "cer": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "chars_per_token": 32.0,
+   "run": "20261228_021331_e1_4x6"
   }
  ]
 }
