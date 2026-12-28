@@ -1,0 +1,38 @@
+{
+ "arm": "S256",
+ "seed": 9,
+ "steps": 40,
+ "batch": 4,
+ "val_every": 20,
+ "val_pages": 8,
+ "lr": 0.03,
+ "start_sha": "7bd65fe3767fa9ec885a8dd5dd249c987fc65171fe94fe527ab5717fee21ac5a",
+ "sign_sha": "3ab33167c850e809b18ee6d47f87681bbafd5160eb47a9fa3ee6958c23dc819f",
+ "code_sha": "16476d429dd129b2d7ffadb67ad9541b44c28a9193896dcf5968557f62bc8a9d",
+ "prompt": "The image shows a passage of English text. Transcribe it exactly on one line. Output only the text.",
+ "resumed_from": null,
+ "name": "t2_S256_s9_n40",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/train2.py",
+  "--arm",
+  "S256",
+  "--seed",
+  "9",
+  "--steps",
+  "40",
+  "--val_every",
+  "20",
+  "--val_pages",
+  "8"
+ ],
+ "commit": "c4b709e539097b36f5a6c0b09ea10042f6297c48",
+ "dirty": false,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}
