@@ -1,0 +1,1 @@
+{"cmd":["python","-m","lc.e1","8x8","6x10","5x8","4x8","4x6","--quick"],"timeout_min":40}

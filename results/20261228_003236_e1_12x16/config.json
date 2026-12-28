@@ -1,0 +1,26 @@
+{
+ "w": 12,
+ "h": 16,
+ "prompt": "The image shows rows of random lowercase letters and digits. Transcribe them exactly, one line per row. Output only the characters.",
+ "batch": 8,
+ "quick": false,
+ "screen": "val 0-19",
+ "choose": "val 100-139",
+ "measure": "val 200-279",
+ "name": "e1_12x16",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/e1.py",
+  "12x16",
+  "10x16"
+ ],
+ "commit": "479445a861998bffc6144c8d14190e6f311f00b9",
+ "dirty": false,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}
