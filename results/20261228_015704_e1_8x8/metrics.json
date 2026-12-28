@@ -1,3 +1,42 @@
 {
- "status": "running"
+ "status": "complete",
+ "cell": [
+  8,
+  8
+ ],
+ "best": [
+  "Verdana",
+  "native",
+  "plain"
+ ],
+ "cer": 1.0,
+ "lo": 1.0,
+ "hi": 1.0,
+ "visual_tokens": 16,
+ "chars_per_token": 16.0,
+ "chars_per_token_unpadded": 16.0,
+ "runaways": 80,
+ "variants": 198,
+ "fonts": 34,
+ "top5": [
+  {
+   "v": [
+    "FreeMono",
+    "stretch",
+    "plain"
+   ],
+   "loss": 2.9718828082084654,
+   "cer": 1
+  },
+  {
+   "v": [
+    "Verdana",
+    "native",
+    "plain"
+   ],
+   "loss": 3.078818666934967,
+   "cer": 0.997265625
+  }
+ ],
+ "minutes": 4.2
 }

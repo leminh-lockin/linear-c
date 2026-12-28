@@ -1,0 +1,1 @@
+{"cmd": ["python", "-m", "lc.e4", "plans/dry.json"], "timeout_min": 20}

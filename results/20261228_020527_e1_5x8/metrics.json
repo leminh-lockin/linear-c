@@ -1,0 +1,42 @@
+{
+ "status": "complete",
+ "cell": [
+  5,
+  8
+ ],
+ "best": [
+  "LiberationMono",
+  "native",
+  "plain"
+ ],
+ "cer": 1.0,
+ "lo": 1.0,
+ "hi": 1.0,
+ "visual_tokens": 10,
+ "chars_per_token": 25.6,
+ "chars_per_token_unpadded": 25.6,
+ "runaways": 80,
+ "variants": 196,
+ "fonts": 34,
+ "top5": [
+  {
+   "v": [
+    "LiberationMono",
+    "native",
+    "plain"
+   ],
+   "loss": 3.485943377017975,
+   "cer": 1
+  },
+  {
+   "v": [
+    "Verdana",
+    "tall",
+    "plain"
+   ],
+   "loss": 3.5154889464378356,
+   "cer": 1
+  }
+ ],
+ "minutes": 4.0
+}

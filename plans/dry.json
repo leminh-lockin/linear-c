@@ -1,0 +1,29 @@
+{
+ "split": "val",
+ "pages": 16,
+ "cell": "16x16",
+ "arms": {
+  "human": [
+   "UbuntuSansMono-300",
+   "stretch2",
+   "plain"
+  ],
+  "style": "results/20261228_023837_e3_style_16x16_UbuntuSansMono-300_s0_n1200/g_00500.npy",
+  "s0": "results/20261228_021737_e3_shapes_16x16_UbuntuSansMono-300_s0_n1200/g_01000.npy"
+ },
+ "noise_like": {
+  "noise0": [
+   "human",
+   "s0",
+   0
+  ]
+ },
+ "checks": [
+  "clean",
+  "shift4",
+  "english",
+  "uuid",
+  "jpeg80",
+  "resize95"
+ ]
+}

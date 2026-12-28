@@ -1,0 +1,42 @@
+{
+ "status": "complete",
+ "cell": [
+  6,
+  10
+ ],
+ "best": [
+  "NotoSans",
+  "tall",
+  "plain"
+ ],
+ "cer": 0.987451171875,
+ "lo": 0.971240234375,
+ "hi": 1.0,
+ "visual_tokens": 18,
+ "chars_per_token": 14.222222222222221,
+ "chars_per_token_unpadded": 17.066666666666666,
+ "runaways": 77,
+ "variants": 198,
+ "fonts": 34,
+ "top5": [
+  {
+   "v": [
+    "LiberationMono",
+    "tall",
+    "plain"
+   ],
+   "loss": 2.5449948787689207,
+   "cer": 0.99326171875
+  },
+  {
+   "v": [
+    "NotoSans",
+    "tall",
+    "plain"
+   ],
+   "loss": 2.579004442691803,
+   "cer": 0.97529296875
+  }
+ ],
+ "minutes": 4.2
+}

@@ -1,0 +1,20 @@
+{
+ "split": "val",
+ "pages": 48,
+ "cell": "16x16",
+ "arms": {
+  "human": [
+   "UbuntuSansMono-300",
+   "stretch2",
+   "plain"
+  ],
+  "s0": "results/20261228_021737_e3_shapes_16x16_UbuntuSansMono-300_s0_n1200/g_01000.npy",
+  "ink_only": "plans/diag_ink_only.npy",
+  "paper_only": "plans/diag_paper_only.npy",
+  "learned_bw": "plans/diag_learned_bw.npy",
+  "human_bw": "plans/diag_human_bw.npy"
+ },
+ "checks": [
+  "clean"
+ ]
+}

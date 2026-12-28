@@ -32,3 +32,7 @@
 - G2 on the checkpoint-free design (Codex 2): CONDITIONAL (`docs/agent_reports/G2b_codex.md`). Conditions met: fresh runs with micro 1, batch 4, 8 rows; resume needs identical code, versions and start letters; checkpoints and baselines frozen on validation before test; final result also without runaway pages.
 - Gap search: no wider gap beats UbuntuSansMono-300 stretch2 at 16x16; 12x16 stays UbuntuSansMono-500 stretch on the choice pages.
 - Learning-rate trials (seed 9, 200 steps, val 300-339): 0.194 -> 0.096 (lr 0.01) and 0.194 -> 0.109 (lr 0.03). First sign of an effect; no controls yet. Main runs queued as jobs 100 to 150.
+- E1 small cells (`--quick`): 8x8, 5x8, 4x8 and 4x6 are all at 100% CER, 6x10 at 98.8% (`results/20261228_015704_e1_8x8` to `_021331_e1_4x6`). Below 8x16 no human font is read.
+- Seed 0 at 16x16 (`results/20261228_021737_e3_*`): val CER 0.194 -> 0.077 (step 1000). Same-budget style control (`results/20261228_023837_e3_style_*`): 0.194 -> 0.168 (step 500), noisy. Both are validation, 40 pages, best of 12 looks.
+- The learned letters look like the start font plus faint texture. Diagnosis on validation only (job 122): change kept only in the strokes, only in the paper around them, and black-and-white letters.
+- `lc/plans.py` writes the test plans from the frozen rules; `lc/matched.py` compares cells. Codex 1 reviews the test code before the single test run. Muse searches for earlier work on helpful pixel changes.

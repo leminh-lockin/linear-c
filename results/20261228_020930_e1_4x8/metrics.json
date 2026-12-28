@@ -1,0 +1,42 @@
+{
+ "status": "complete",
+ "cell": [
+  4,
+  8
+ ],
+ "best": [
+  "UbuntuMono",
+  "stretch",
+  "plain"
+ ],
+ "cer": 1.0,
+ "lo": 1.0,
+ "hi": 1.0,
+ "visual_tokens": 8,
+ "chars_per_token": 32.0,
+ "chars_per_token_unpadded": 32.0,
+ "runaways": 80,
+ "variants": 192,
+ "fonts": 34,
+ "top5": [
+  {
+   "v": [
+    "UbuntuMono",
+    "stretch",
+    "plain"
+   ],
+   "loss": 3.675649905204773,
+   "cer": 1
+  },
+  {
+   "v": [
+    "UbuntuSansMono",
+    "stretch",
+    "plain"
+   ],
+   "loss": 3.6774832367897035,
+   "cer": 1
+  }
+ ],
+ "minutes": 4.0
+}
