@@ -2,6 +2,8 @@
 
 # Morning report, 2026-12-28
 
+> **Correction, 28 December, 15:06 (run 002, validation pages).** This report says the human font "reads better off the patch grid". That is wrong. It reads better because a moved page had 21 more, blank visual tokens. With the same blank strip and no move at all, its error falls from 20.6% to 11.6%; the move adds nothing (12.1%). Leaving one column of the page empty costs no token and already gives 14.4%. Against that fairer font, the learned letters (7.6%) about halve the error instead of cutting it by 62%. See `reports/MORNING-002.md`.
+
 **Question.** With the same number of image tokens, can a frozen Qwen3-VL-2B read learned letter pictures better than the best human font?
 
 **Answer.** Yes, but at 16x16 only when each letter sits exactly where it sat in training. There, one letter fills one 16-pixel patch of the model, and error fell from 19.9% to 7.5%. Move the page 6 px right and 9 px down, and the learned letters score 100.0% against 13.9% for the human font. The training mostly found a code for this model's patch grid, not a better alphabet.
