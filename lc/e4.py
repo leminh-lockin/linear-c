@@ -42,7 +42,7 @@ def resize95(im):
     return im.resize((round(im.width * 0.95), round(im.height * 0.95)), Image.Resampling.BICUBIC).resize(im.size, Image.Resampling.BICUBIC)
 
 
-CHECKS = {"clean": {}, "shift4": dict(shift=(4, 4)), "english": dict(kind_of_text="english"), "uuid": dict(kind_of_text="uuid"),
+CHECKS = {"clean": {}, "shift4": dict(shift=(4, 4)), "shift9x6": dict(shift=(9, 6)), "english": dict(kind_of_text="english"), "uuid": dict(kind_of_text="uuid"),
           "jpeg80": dict(edit=jpeg80), "resize95": dict(edit=resize95)}
 
 

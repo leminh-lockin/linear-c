@@ -45,3 +45,8 @@
   5. `shift4` adds padding, so the page costs more tokens (85 instead of 64), equally in all arms.
   6. SmolVLM2: six human fonts are frozen in `lc/plans.py`; batch 4 in both phases.
   7. The cost table (`lc/bill.py`) uses validation pages at batch 1 and never enters the verdict.
+- **2026-12-28 03:40, before any test page was read** (after a rehearsal and a diagnosis on validation, `results/20261228_032131_e4_val_16x16`, `results/20261228_032527_e4_val_16x16`).
+  1. On validation the learned letters of seed 0 lose to the human font when the page moves by 4 px (0.418 against 0.133) and on English (0.080 against 0.031). At 16x16 every letter fills exactly one 16 px patch, so they may be codes for one alignment.
+  2. New secondary arm `s20`: same settings, but trained and validated on pages with a random offset of 1 to 15 px (`lc/e3_shift.py`). New check `shift9x6` for all 16x16 arms. Neither enters the PROMISING rule; both decide how the result may be worded.
+  3. The style run with learning rate 0.003 is dropped to pay for this. Style is chosen from 0.03 and 0.01.
+  4. The decision table is unchanged. Whatever its outcome, a failure under shift goes in the first lines of the report.

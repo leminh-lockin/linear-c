@@ -1,0 +1,51 @@
+{
+ "plan": {
+  "split": "val",
+  "pages": 48,
+  "cell": "16x16",
+  "arms": {
+   "human": [
+    "UbuntuSansMono-300",
+    "stretch2",
+    "plain"
+   ],
+   "s0": "results/20261228_021737_e3_shapes_16x16_UbuntuSansMono-300_s0_n1200/g_01000.npy",
+   "ink_only": "plans/diag_ink_only.npy",
+   "paper_only": "plans/diag_paper_only.npy",
+   "learned_bw": "plans/diag_learned_bw.npy",
+   "human_bw": "plans/diag_human_bw.npy"
+  },
+  "checks": [
+   "clean"
+  ],
+  "noise_like": {
+   "noise0": [
+    "human",
+    "s0",
+    0
+   ]
+  },
+  "shuffle_like": {
+   "shuffle0": [
+    "human",
+    "s0",
+    0
+   ]
+  }
+ },
+ "name": "e4_val_16x16",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/e4.py",
+  "plans/diag.json"
+ ],
+ "commit": "4d24cafeb20031d77d51c23bb9942403e0eac8b9",
+ "dirty": false,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}

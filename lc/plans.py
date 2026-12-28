@@ -9,11 +9,11 @@ from .runs import ROOT
 
 HUMAN = {"16x16": (["UbuntuSansMono-300", "stretch2", "plain"], ["UbuntuSansMono", "stretch", "plain"]),
          "12x16": (["UbuntuSansMono-500", "stretch", "plain"], ["TrebuchetMS", "tall2", "plain"])}
-ALL = ["clean", "shift4", "english", "uuid", "jpeg80", "resize95"]
+ALL = ["clean", "shift4", "shift9x6", "english", "uuid", "jpeg80", "resize95"]
 
 
 def runs(cell, steps=1200):
-    """{arm: checkpoint} for complete main runs. shapes: lr 0.03 only, and two runs of one seed is an error, not a choice.
+    """{arm: checkpoint} (s20 = trained on randomly shifted pages, lc/e3_shift.py) for complete main runs. shapes: lr 0.03 only, and two runs of one seed is an error, not a choice.
     style: the learning rate (0.03, 0.01, 0.003) with the lowest validation CER, which can only help the control."""
     out, low_style = {}, None
     for d in sorted((ROOT / "results").glob("*_e3_*")):
@@ -54,7 +54,7 @@ def diagnosis(cell="16x16", pages=48):
 
 if __name__ == "__main__":
     (ROOT / "plans").mkdir(exist_ok=True)
-    make = {"diag": diagnosis, "e5": smol_plan, "test16": lambda: test_plan("16x16", ["style", "s0", "s1", "s2"]),
+    make = {"diag": diagnosis, "e5": smol_plan, "test16": lambda: test_plan("16x16", ["style", "s0", "s1", "s2", "s20"]),
             "test12": lambda: test_plan("12x16", ["s0"], ["clean", "shift4", "jpeg80"])}
     for name in sys.argv[1:] or make:
         (ROOT / f"plans/{name}.json").write_text(json.dumps(make[name](), indent=1)); print("wrote", name)
