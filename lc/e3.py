@@ -3,7 +3,7 @@
 python -m lc.e3 --cell 16x16 --font UbuntuSansMono --fit stretch --seed 0 --steps 800 [--mode shapes|style]
 style = same-budget human font (E4.1): only contrast, offset, blur and stroke weight are trained.
 """
-import argparse, json, math, statistics as st, time
+import argparse, hashlib, json, math, statistics as st, time
 from pathlib import Path
 import numpy as np
 import torch
@@ -39,6 +39,18 @@ class Style(torch.nn.Module):
     def final(self): return (torch.round(self.soft().clamp(0, 1) * 255) / 255).cpu().numpy()
 
 
+def drive(at, steps, val_every, vals, train, validate, save, stopped=lambda: False):
+    """The whole schedule, the same for fresh and resumed runs: a due validation that is missing is always done first."""
+    while True:
+        step = at()
+        if (step % val_every == 0 or step == steps) and (not vals or vals[-1][0] != step):
+            save("running"); validate(); save("running")
+        if step >= steps: save("complete"); return True
+        if stopped(): save("stopped"); return False
+        train()
+        if at() % 50 == 0: save("running")
+
+
 def main():
     ap = argparse.ArgumentParser()
     for k, d in dict(cell="16x16", font="UbuntuSansMono", fit="stretch", contrast="plain", mode="shapes").items(): ap.add_argument("--" + k, default=d)
@@ -46,6 +58,7 @@ def main():
     ap.add_argument("--lr", type=float, default=0.01)
     a = ap.parse_args(); w, h = map(int, a.cell.split("x"))
     start = glyphs.atlas(a.font, h, w, a.fit, a.contrast)
+    a.start_sha = hashlib.sha256(start.tobytes()).hexdigest()  # the letters themselves are part of the settings
     tag = f"e3_{a.mode}_{a.cell}_{a.font}_s{a.seed}_n{a.steps}"
     def matches(d):  # resume only an unfinished run with exactly the same settings
         c = json.loads((d / "config.json").read_text())
@@ -55,15 +68,15 @@ def main():
     q = Qwen(); net = (Glyphs if a.mode == "shapes" else Style)(start).cuda()
     opt = torch.optim.Adam(net.parameters(), lr=a.lr); gen = torch.Generator("cuda").manual_seed(a.seed)
     run = Run(tag, **vars(a), resumed_from=old[-1].name if old else None)
-    step, vals = 0, []
+    step, vals, skipped = 0, [], 0
     if old:
         s = torch.load(old[-1] / "last.pt", weights_only=True)
-        net.g.data.copy_(s["g"]); opt.load_state_dict(s["opt"]); gen.set_state(s["gen"].cpu()); step, vals = s["step"], s["vals"]
+        net.g.data.copy_(s["g"]); opt.load_state_dict(s["opt"]); gen.set_state(s["gen"].cpu()); step, vals, skipped = s["step"], s["vals"], s["skipped"]
         for f in old[-1].glob("g_*.npy"): (run.dir / f.name).write_bytes(f.read_bytes())
 
     def save(status="running"):
         tmp = run.dir / "last.tmp"
-        torch.save(dict(g=net.g.data, opt=opt.state_dict(), gen=gen.get_state(), step=step, vals=vals), tmp); tmp.replace(run.dir / "last.pt")
+        torch.save(dict(g=net.g.data, opt=opt.state_dict(), gen=gen.get_state(), step=step, vals=vals, skipped=skipped), tmp); tmp.replace(run.dir / "last.pt")
         run.finish(dict(step=step, val=vals, best=min(vals, key=lambda v: v[1]) if vals else None), status)
 
     def validate():
@@ -73,9 +86,10 @@ def main():
         vals.append([step, st.mean(min(x["cer"], 1) for x in r)]); print("VAL", step, round(vals[-1][1], 4), flush=True)
         checkpointing(q.model); torch.cuda.empty_cache()
 
-    if step % a.val_every == 0 and (not vals or vals[-1][0] != step): validate(); save()  # start, or a validation cut short
-    checkpointing(q.model); t, skipped = time.time(), 0
-    while step < a.steps:
+    checkpointing(q.model); t = time.time()
+
+    def train():
+        nonlocal step, skipped
         for gr in opt.param_groups: gr["lr"] = a.lr * min(1, (step + 1) / 20) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * step / a.steps)))
         opt.zero_grad(); tot = 0.0
         for k in range(0, a.batch, a.micro):
@@ -83,14 +97,14 @@ def main():
             loss = q.forced(jitter(P.compose(net(), refs), gen), refs)[0].sum() / a.batch
             loss.backward(); tot += loss.item()
         if torch.isfinite(net.g.grad).all(): opt.step(); net.clamp()
-        else: skipped += 1
+        else:
+            skipped += 1
+            if skipped > 5: raise RuntimeError("more than 5 steps without a finite gradient")
         step += 1
         run.row(kind="train", step=step, loss=tot, grad=net.g.grad.norm().item(), moved=float(np.abs(net.final() - start).mean()), skipped=skipped, s=round(time.time() - t, 1))
         if step % 25 == 0: print(step, round(tot, 4), round(time.time() - t), "s", flush=True)
-        due = step % a.val_every == 0 or step == a.steps
-        if due or step % 50 == 0: save()
-        if due: validate(); save("complete" if step == a.steps else "running")
-        if (ROOT / ".night/STOP").exists(): save("stopped"); return
+
+    if not drive(lambda: step, a.steps, a.val_every, vals, train, validate, save, lambda: (ROOT / ".night/STOP").exists()): return
     print("DONE", vals, flush=True)
 
 

@@ -36,3 +36,26 @@ def test_optimizer_state_reloads_safely(tmp_path):
     for g in o.param_groups: g["lr"] = 0.01 * 0.5 * (1 + math.cos(math.pi * 3 / 8))
     n().sum().backward(); o.step(); torch.save(o.state_dict(), tmp_path / "o.pt")
     o.load_state_dict(torch.load(tmp_path / "o.pt", weights_only=True))
+
+
+def run_schedule(steps, val_every, step=0, vals=(), cut=None):
+    """Fake training. cut = (step) at which a STOP kills the validation. Returns the state a resume would see."""
+    from lc import e3
+    s = dict(step=step, vals=[list(v) for v in vals], disk=None, status=[])
+    def save(x): s["disk"] = (s["step"], [list(v) for v in s["vals"]]); s["status"].append(x)
+    def validate():
+        if s["step"] == cut: raise SystemExit
+        s["vals"].append([s["step"], 0.5])
+    def train(): s["step"] += 1
+    try: e3.drive(lambda: s["step"], steps, val_every, s["vals"], train, validate, save)
+    except SystemExit: pass
+    return s
+
+
+def test_resume_never_loses_or_repeats_a_validation():
+    """Audit G2: a STOP during the last validation used to lose it."""
+    for steps, cut in ((800, 800), (825, 825), (800, 300), (800, 0)):
+        full = run_schedule(steps, 100); a = run_schedule(steps, 100, cut=cut)
+        assert a["status"][-1] == "running"
+        b = run_schedule(steps, 100, *a["disk"])
+        assert b["vals"] == full["vals"] and b["step"] == steps and b["status"][-1] == "complete"

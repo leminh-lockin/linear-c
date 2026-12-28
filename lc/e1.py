@@ -1,9 +1,9 @@
 """E1: reading curve with human fonts. python -m lc.e1 WxH [WxH ...]; one run folder per cell."""
-import statistics as st, sys, time
+import json, statistics as st, sys, time
 import torch
 from . import glyphs, pages as P
 from .read import read_pages
-from .runs import Run
+from .runs import ROOT, Run
 from .vlm import PROMPT, Qwen
 
 
@@ -43,8 +43,34 @@ def cell(q, w, h, quick=False, deep=False):
     print("BEST", w, h, best, round(m, 4), round(lo, 4), round(hi, 4), "min", round((time.time() - t0) / 60, 1), flush=True)
 
 
+def gap(q, w, h, source):
+    """Wider side gaps for the 12 best faces of a deep run, on the same choice pages, so that spacing alone cannot be a learned win."""
+    run = Run(f"e1gap_{w}x{h}", w=w, h=h, source=source, prompt=PROMPT)
+    rows = [json.loads(l) for l in open(ROOT / source / "pages.jsonl")]
+    rank = sorted((r for r in rows if r["kind"] == "loss" and len(r["loss"]) == 20), key=lambda r: st.mean(r["loss"]))
+    faces, L = list(dict.fromkeys(r["font"] for r in rank))[:12], {}
+    for f in faces:
+        for fit in ("stretch2", "stretch3", "stretch4", "stretch5", "tall2", "tall3", "tall4"):
+            for c in glyphs.CONTRASTS:
+                run.check_stop(); L[f, fit, c] = losses(q, glyphs.atlas(f, h, w, fit, c), list(range(20)))
+                run.row(kind="loss", font=f, fit=fit, contrast=c, loss=L[f, fit, c])
+    score = {}
+    for v in sorted(L, key=lambda v: st.mean(L[v]))[:8]:
+        r = read_pages(q, run, glyphs.atlas(v[0], h, w, *v[1:]), "val", range(100, 180), kind="choose", font=v[0], fit=v[1], contrast=v[2])
+        score[v] = st.mean(min(x["cer"], 1) for x in r); print(w, h, v, round(st.mean(L[v]), 4), round(score[v], 4), flush=True)
+    best = min(score, key=score.get)
+    r = read_pages(q, run, glyphs.atlas(best[0], h, w, *best[1:]), "val", range(200, 280), kind="measure", font=best[0], fit=best[1], contrast=best[2])
+    m, lo, hi = P.bootstrap([x["cer"] for x in r])
+    run.finish(dict(cell=[w, h], best=best, choose_cer=score[best], cer=m, lo=lo, hi=hi, visual_tokens=r[0]["visual_tokens"], chars_per_token=256 / r[0]["visual_tokens"],
+                    runaways=sum(x["runaway"] for x in r), top=[dict(v=v, loss=st.mean(L[v]), cer=score[v]) for v in score]))
+    print("BEST", w, h, best, round(m, 4), round(lo, 4), round(hi, 4), flush=True)
+
+
 if __name__ == "__main__":
     q = Qwen()
     quick, deep = "--quick" in sys.argv, "--deep" in sys.argv  # for cells expected to be unreadable: 2 fonts are generated instead of 5
+    if sys.argv[1] == "--gap":
+        for c in sys.argv[2:]: gap(q, *map(int, c.split("x")), sorted(p.parent.relative_to(ROOT).as_posix() for p in (ROOT / "results").glob(f"*_e1deep_{c}/metrics.json"))[-1])
+        sys.exit()
     for c in sys.argv[1:]:
         if c[0] != "-": cell(q, *map(int, c.split("x")), quick=quick, deep=deep)
