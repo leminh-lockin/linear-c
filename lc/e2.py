@@ -56,7 +56,7 @@ for on in (False, True):
 checkpointing(q.model, False); torch.cuda.empty_cache(); save(); print(m["checkpointing"], flush=True)
 
 # 3 finite differences on the CPU (float32 does not fit on the GPU) on a 1-row page, so that rounding noise does not hide the change
-q.model.cpu().float(); q.device = "cpu"; torch.cuda.empty_cache(); r1 = [[refs[0][0]]]
+del q.model; torch.cuda.empty_cache(); q = Qwen("cpu", torch.float32); r1 = [[refs[0][0]]]
 base = (A.cpu() * 0.8 + 0.1)
 f = lambda a: q.forced(P.compose(a, r1), r1)[0].sum()
 g = base.clone().requires_grad_(); f(g).backward(); G = g.grad
@@ -96,13 +96,13 @@ m["model_grads_none"] = all(p.grad is None and not p.requires_grad for p in q.mo
 
 # 6 memory and time of a training step
 m["step"] = {}
-for rows, b in ((8, 1), (8, 2), (8, 4), (4, 4)):
+for rows, b, ck in ((8, 1, True), (8, 2, True), (8, 4, True), (8, 1, False), (4, 2, False), (4, 1, False), (8, 2, False)):
     try:
-        checkpointing(q.model); torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
+        checkpointing(q.model, ck); torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
         rs = [P.page_rows("train", 200 + i, rows=rows) for i in range(b)]
         for i in range(3):
             if i == 1: torch.cuda.synchronize(); t = time.time()
             q.forced(P.compose(net(), rs), rs)[0].mean().backward()
-        torch.cuda.synchronize(); m["step"][f"{rows}rows_x{b}"] = dict(s=round((time.time() - t) / 2, 2), peak_gib=round(torch.cuda.max_memory_allocated() / 2**30, 2))
-    except torch.OutOfMemoryError: m["step"][f"{rows}rows_x{b}"] = "out of memory"
+        torch.cuda.synchronize(); m["step"][f"{rows}rows_x{b}_ckpt{int(ck)}"] = dict(s=round((time.time() - t) / 2, 2), peak_gib=round(torch.cuda.max_memory_allocated() / 2**30, 2))
+    except torch.OutOfMemoryError: m["step"][f"{rows}rows_x{b}_ckpt{int(ck)}"] = "out of memory"
 run.finish(m); print({k: v for k, v in m.items() if k not in ("finite_difference", "checkpointing")})
