@@ -1,0 +1,27 @@
+"""Generation on whole pages through 8-bit images and the official processor."""
+import io
+import torch
+from PIL import Image
+from . import pages as P
+from .vlm import to_png_image
+
+
+def png(im):
+    b = io.BytesIO(); im.save(b, "PNG"); b.seek(0)
+    return Image.open(b).convert("RGB")
+
+
+def read_pages(q, run, atlas, split, idx, batch=8, rows=P.ROWS, edit=None, shift=(0, 0), **tags):
+    """Transcribe pages idx of a split. edit: optional image -> image (JPEG, resize ...). Returns per-page rows."""
+    atlas, out = torch.as_tensor(atlas).cpu(), []
+    idx = list(idx)
+    for k in range(0, len(idx), batch):
+        run.check_stop()
+        refs = [P.page_rows(split, i, rows) for i in idx[k:k + batch]]
+        ims = [png(to_png_image(p)) for p in P.compose(atlas, refs, shift)]
+        if edit: ims = [edit(im) for im in ims]
+        cap = 2 * max(len(q.answer_ids(r)) for r in refs)
+        for i, r, g in zip(idx[k:k + batch], refs, q.generate(ims, cap)):
+            rec = dict(split=split, page=i, **tags, ref="\n".join(r), **g, cap=cap, cer=P.cer("".join(r), g["text"]))
+            run.row(**rec); out.append(rec)
+    return out

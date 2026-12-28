@@ -1,0 +1,88 @@
+{
+ "status": "complete",
+ "tokens": {
+  "16x16": {
+   "page": [
+    512,
+    128
+   ],
+   "processor": 64,
+   "vision_tower": 64,
+   "chars_per_token": 4.0
+  },
+  "8x16": {
+   "page": [
+    256,
+    128
+   ],
+   "processor": 32,
+   "vision_tower": 32,
+   "chars_per_token": 8.0
+  },
+  "8x8": {
+   "page": [
+    256,
+    64
+   ],
+   "processor": 16,
+   "vision_tower": 16,
+   "chars_per_token": 16.0
+  },
+  "5x8": {
+   "page": [
+    160,
+    64
+   ],
+   "processor": 10,
+   "vision_tower": 10,
+   "chars_per_token": 25.6
+  },
+  "4x6": {
+   "page": [
+    128,
+    64
+   ],
+   "processor": 8,
+   "vision_tower": 8,
+   "chars_per_token": 32.0
+  }
+ },
+ "ceiling_fonts": {
+  "DejaVuSansMono": 0.0249,
+  "AndaleMono": 0.0342,
+  "UbuntuMono": 0.0259,
+  "Verdana": 0.0342,
+  "AtkinsonHyperlegible": 0.0259,
+  "Spleen-8x16": 0.0405
+ },
+ "ceiling": {
+  "8": 0.0249,
+  "4": 0.0283,
+  "2": 0.0273
+ },
+ "blank": 0.915,
+ "wrong_page": 0.9263,
+ "determinism": 1.0,
+ "batch_agreement": 0.0,
+ "timing": {
+  "8": {
+   "pages_per_min": 86.7,
+   "peak_gib": 4.27,
+   "cer": 0.4058
+  },
+  "16": {
+   "pages_per_min": 104.5,
+   "peak_gib": 4.82,
+   "cer": 0.4458
+  }
+ },
+ "batch1_cer": 0.3906,
+ "batch8_cer": 0.3994,
+ "max_logit_diff": 0.0,
+ "forced_8_pages_s": 0.38,
+ "forced_loss": [
+  1.1699522733688354,
+  1.243161916732788
+ ],
+ "plain_text_chars_per_token": 1.344608435316981
+}

@@ -22,4 +22,7 @@
 | `INCONCLUSIVE` | Anything else, naming the measurement that would settle it |
 
 ## Dated additions
-(none)
+- **2026-12-28 00:20, after E0, before E1** (`results/20261228_001008_e0`).
+  1. The ceiling at 16x32 is 2.5% to 4.1% CER for six fonts, not under 2%, and shorter pages (4, 2 rows) do not lower it. Most residual errors are `o/0` and `l/1/i`. The page stays at 8 rows and the alphabet stays. Because learned glyphs could win only by separating these lookalikes, a secondary CER with `o=0` and `l=1=i` merged is reported next to the primary one.
+  2. Batch size changes the greedy text of a page (0/8 identical, mean CER 0.391 vs 0.399 for batch 1 and 8) although equal-sized pages need no padding. Every arm therefore uses batch 8 and the same page order.
+  3. Validation pages: 0-19 rank fonts by loss, 100-139 choose the best font by generation, 200-279 measure the reported curve, so the curve does not carry the selection bias.

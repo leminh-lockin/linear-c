@@ -1,0 +1,47 @@
+"""E1: reading curve with human fonts. python -m lc.e1 WxH [WxH ...]; one run folder per cell."""
+import statistics as st, sys, time
+import torch
+from . import glyphs, pages as P
+from .read import read_pages
+from .runs import Run
+from .vlm import PROMPT, Qwen
+
+
+def losses(q, a, idx, batch=10):
+    a, out = torch.tensor(a, device="cuda"), []
+    for k in range(0, len(idx), batch):
+        refs = [P.page_rows("val", i) for i in idx[k:k + batch]]
+        with torch.no_grad(): out += q.forced(P.compose(a, refs), refs)[0].tolist()
+    return out
+
+
+def cell(q, w, h):
+    t0, run = time.time(), Run(f"e1_{w}x{h}", w=w, h=h, prompt=PROMPT, batch=8, screen="val 0-19", choose="val 100-139", measure="val 200-279")
+    get = lambda v: glyphs.atlas(v[0], h, w, *v[1:])
+    vs = glyphs.variants(h, w)
+    L = {}
+    for v in vs:
+        run.check_stop(); L[v] = losses(q, get(v), list(range(5)))
+    for v in sorted(vs, key=lambda v: st.mean(L[v]))[:50]:
+        run.check_stop(); L[v] += losses(q, get(v), list(range(5, 20)))
+    full = sorted((v for v in vs if len(L[v]) == 20), key=lambda v: st.mean(L[v]))
+    for v in vs: run.row(kind="loss", font=v[0], fit=v[1], contrast=v[2], loss=L[v])
+    top, seen = [], set()
+    for v in full:  # five different fonts, each with its best fit and contrast
+        if v[0] not in seen and len(top) < 5: seen.add(v[0]); top.append(v)
+    score = {}
+    for v in top:
+        r = read_pages(q, run, get(v), "val", range(100, 140), kind="choose", font=v[0], fit=v[1], contrast=v[2])
+        score[v] = st.mean(min(x["cer"], 1) for x in r); print(w, h, v, round(st.mean(L[v]), 4), round(score[v], 4), flush=True)
+    best = min(top, key=score.get)
+    r = read_pages(q, run, get(best), "val", range(200, 280), kind="measure", font=best[0], fit=best[1], contrast=best[2])
+    m, lo, hi = P.bootstrap([x["cer"] for x in r])
+    run.finish(dict(cell=[w, h], best=best, cer=m, lo=lo, hi=hi, visual_tokens=r[0]["visual_tokens"], chars_per_token=256 / r[0]["visual_tokens"],
+                    chars_per_token_unpadded=1024 / (w * h), runaways=sum(x["runaway"] for x in r), variants=len(vs), fonts=len({v[0] for v in vs}),
+                    top5=[dict(v=v, loss=st.mean(L[v]), cer=score[v]) for v in top], minutes=round((time.time() - t0) / 60, 1)))
+    print("BEST", w, h, best, round(m, 4), round(lo, 4), round(hi, 4), "min", round((time.time() - t0) / 60, 1), flush=True)
+
+
+if __name__ == "__main__":
+    q = Qwen()
+    for c in sys.argv[1:]: cell(q, *map(int, c.split("x")))
