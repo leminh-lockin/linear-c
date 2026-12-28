@@ -8,3 +8,4 @@ __pycache__/
 results/**/images/
 results/**/*.png
 !results/reading_curve.png
+data/

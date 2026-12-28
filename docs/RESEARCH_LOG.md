@@ -51,3 +51,10 @@
 - 12x16 test (`results/20261228_061117_e4_test_12x16`): human 0.236, learned 0.142; shift4 0.171/0.150. Matched CER met against the frozen 16x16 baseline (0.199), not against the post-hoc off-grid human number (0.122).
 - Final audit (Codex 2): PASS, PROMISING by the literal rule, no disagreement with the stored numbers.
 - SmolVLM2: the learned 16x16 letters do not transfer: 0.999/1.000/0.970 against 0.216 for its best human font (CourierNewBold stretch), 60 test pages.
+
+## 2026-12-28, Run 002 (contract: NIGHT-002.md), Phase 0
+- Loc writes Vietnamese again and NIGHT-002 asks for it: messages and `reports/MORNING-002.md` in Vietnamese; code, protocol and log stay in English.
+- Loc: do not suspend. `.night/KEEP_AWAKE` (the guard's own switch) is set. Deadline 20:59 stays as the work limit.
+- No tunnel, inbox or MCP bridge to Muse runs. muse.ai answered a one-line test in the browser. NIGHT-002 does not need it.
+- Reproduction: learned seed 0 on 40 old test pages 0.073 (`results/20261228_130303_e4_test_16x16`), Night 001 0.075 on 120. From now on those pages count as validation.
+- Thinking 2B @ 33e0ad94c327808ebc7d3bbc97e78e600f1eeecd, 4B @ ebb281ec70b05090aa6165b016eac8ec08e71b17, both Apache-2.0. bitsandbytes 0.51.0 added.

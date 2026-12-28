@@ -1,3 +1,4 @@
 2026-12-28 04:57:37 20261228_045735_e4_test_16x16 ['human', 'human2', 'noise0', 's0', 's1', 's2', 's20', 'shuffle0', 'style'] ['clean', 'shift4', 'shift9x6', 'english', 'uuid', 'jpeg80', 'resize95'] pages=120
 2026-12-28 06:11:19 20261228_061117_e4_test_12x16 ['human', 'human2', 'noise0', 's0', 'shuffle0'] ['clean', 'shift4', 'jpeg80'] pages=120
 2026-12-28 06:38:47 20261228_063522_e5_smolvlm2_16x16 ['human', 's0', 's1', 's2'] second model pages=60
+2026-12-28 13:03:05 20261228_130303_e4_test_16x16 ['human', 's0'] ['clean'] pages=40

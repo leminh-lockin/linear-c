@@ -1,0 +1,1 @@
+{"split": "test", "pages": 40, "cell": "16x16", "arms": {"human": ["UbuntuSansMono-300", "stretch2", "plain"], "s0": "results/20261228_021737_e3_shapes_16x16_UbuntuSansMono-300_s0_n1200/g_01000.npy"}, "checks": ["clean"]}
