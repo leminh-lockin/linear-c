@@ -109,7 +109,7 @@ def main():
     both = json.loads((ROOT / "data/human_final.json").read_text()); H = both["H"]; paths = learned(a.steps); at = {k: np.load(ROOT / p) for k, p in paths.items()}
     assert a.pages > 1 and a.first >= 0 and set(a.without) <= {"S512_s0"}, "only S512 may be cut"
     if a.split == "test":  # everything that can fail is checked before the test split is opened for reading
-        assert set(at) == PLAN - set(a.without), f"arms {sorted(at)}"; assert (a.first, a.pages) == (0, 120)
+        assert set(at) == PLAN - set(a.without), f"arms {sorted(at)}"; assert (a.first, a.pages, a.steps) == (0, 120, 3000)
         if a.stage == "clean": open(ROOT / "results/test2_clean.reserved", "x").close()  # the clean test is read once
     for k, v in at.items(): assert v.shape == (size_of(k), *S.CELL[k.split("_")[0]]) and v.min() >= 0 and v.max() <= 1, k
     if a.split == "test" and a.stage in ("clean", "robust", "fourbit"):

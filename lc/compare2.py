@@ -47,7 +47,7 @@ def main():
     for a in cer: assert abs(cer[a] - m[f"clean/{a}"]["cer"][0]) < 1e-9
     pairs = [(s, x) for s in rows if s.startswith("S256") for x in ("H", "L" + s[4:])] + [(l, "H") for l in rows if l.startswith("L_")] + [(s, "H512") for s in rows if s.startswith("S512")]
     diff = {(x, y): paired(rows[x], rows[y]) for x, y in pairs}; v, settle = verdict(cer, gain, diff)
-    out = dict(cer=cer, gain=gain, differences={f"{x} - {y}": d for (x, y), d in diff.items()}, verdict=v, settled_by=settle); (folder / "compare.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
+    out = dict(split=cfg["split"], cer=cer, gain=gain, differences={f"{x} - {y}": d for (x, y), d in diff.items()}, **{"verdict" if cfg["split"] == "test" else "rehearsal_not_a_verdict": v}, settled_by=settle); (folder / "compare.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__": main()
