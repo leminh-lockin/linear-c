@@ -1,8 +1,16 @@
 {
  "status": "running",
  "step": 0,
- "val": [],
- "best": null,
+ "val": [
+  [
+   0,
+   0.08059800122634408
+  ]
+ ],
+ "best": [
+  0,
+  0.08059800122634408
+ ],
  "train_seconds": 0,
  "least_seen": 0,
  "median_seen": 0.0,

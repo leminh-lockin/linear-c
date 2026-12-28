@@ -1,0 +1,13 @@
+{{TITLE}}
+
+# Báo cáo Run 002: chữ cái hay ký hiệu (28/12/2026)
+
+**Câu hỏi.** Cùng 64 visual token, cách nào đưa tiếng Anh vào Qwen3-VL-2B (đóng băng) tốt nhất: chữ thường cỡ nhỏ (H), chữ cái học được (L), hay ít ký hiệu hơn nhưng to hơn, mỗi ký hiệu một đến bốn chữ (S)?
+
+## 1. Bốn nhánh, cùng 120 trang test, đọc một lần
+
+CER = tỉ lệ lỗi ký tự, trung bình và khoảng 95%. Gain = số token nếu gửi dạng text / 64. "Trang hỏng" = trang sai trên 50%.
+
+| Nhánh | CER | Trung vị | Trang hỏng | Gain | Ký tự / visual token |
+|---|---|---|---|---|---|
+{{TABLE}}
