@@ -45,3 +45,6 @@
 - The human font itself reads better at shift4 (0.133 against 0.177), at more tokens (85 against 64).
 - Validation CER at the chosen checkpoint (40 pages, best of 13 looks): seed 2 0.182 -> 0.076; 12x16 seed 0 0.252 -> 0.146; style lr 0.01 0.194 -> 0.168; shift-trained s20 0.141 -> 0.107 (validated on shifted pages, lowest at the last step, so it may not have finished). No training step was skipped in any main run.
 - 04:57: the single 16x16 test run started (`plans/test16.json`, checkpoint hashes inside).
+- 06:11 test 16x16 done (`results/20261228_045735_e4_test_16x16`, 120 pages, read once). Clean: human 0.199, seeds 0.075/0.071/0.076, style 0.184, noise and shuffle 1.000. JPEG, resize and UUID keep the gain. Shift by (4,4): human 0.122, seeds 0.41 to 0.54. Shift by (9,6): human 0.139, seeds about 1.00. The learned letters are codes for one alignment with the patch grid.
+- Shift-trained s20: small gain on shifted pages (0.106/0.122 and 0.118/0.139, intervals exclude zero), no gain on clean pages, worse on English.
+- Not planned, found on test: the human font reads better off the grid (0.122 at shift 4) than on it (0.199), at 85 tokens instead of 64 because of padding. The report also compares the learned letters on clean pages with this stronger number. It is a post-hoc comparison and is labeled so.

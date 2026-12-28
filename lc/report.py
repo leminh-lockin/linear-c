@@ -6,7 +6,7 @@ import json, re, sys
 import numpy as np
 from . import pages as P
 from .confusion import table
-from .final import capped, compare, complete, load
+from .final import against_best, compare, complete, load
 from .matched import matched
 from .runs import ROOT
 
@@ -33,6 +33,12 @@ class Test:
     def wrong(self, arm, a, b): return next((n for x, y, n in table(self.data["clean", arm].values())["top"] if (x, y) == (a, b)), 0)
 
 
+def off_grid(t, arm):
+    """Post hoc: learned letters on the grid against the best human reading of the same strings on the grid or at either offset, ignoring the extra padding tokens."""
+    h = {f"{c}/{k}": t.data[c, k] for c in ("clean", "shift4", "shift9x6") for k in ("human", "human2")}
+    return against_best(h, t.data["clean", arm], tokens=False)
+
+
 def pct(x): return f"{100 * x:.1f}%"
 
 
@@ -44,7 +50,7 @@ def raw_mean(run, **where):
 
 def env():
     t16, t12 = newest("*_e4_test_16x16"), newest("*_e4_test_12x16"); bill, smol = newest("*_bill_16x16"), newest("*_e5_smolvlm2_16x16"); e = dict(pct=pct, raw_mean=raw_mean, ROOT=ROOT)
-    if t16: e["T"] = Test(t16, ["human", "human2"])
+    if t16: e["T"] = Test(t16, ["human", "human2"]); e["O"] = {k: off_grid(e["T"], k) for k in ("s0", "s1", "s2")}
     if t12: e["S"] = Test(t12, ["human", "human2"])
     if t16 and t12: e["M"] = matched(t12, "s0", t16, ["human", "human2"])
     if smol: e["V"] = Test.__new__(Test); v = e["V"]; v.dir, v.name = smol, f"results/{smol.name}"; d = load(smol); v.data = {k: x for k, x in d.items() if k[0] == "clean"}; v.c = compare(v.data, ["human"], sorted({a for _, a in v.data} - {"human"})); v.best = json.loads((smol / "metrics.json").read_text())["best_human"]
