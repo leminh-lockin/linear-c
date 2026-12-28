@@ -14,3 +14,9 @@ def test_mixed_positions():
     i, w = B.mixed_taps(B.STRIP, B.TIGHT)(g(B.STRIP), **kw); i1, w1 = B.taps(g(B.TIGHT), **kw); i0, w0 = B.taps(g(B.STRIP), **kw); c, t = B.corner(B.STRIP, 4), B.corner(B.TIGHT, 4)
     assert torch.equal(i[340 + c], i1[t]) and torch.equal(w[c], w1[t]) and not torch.equal(w[c], w0[c])
     rest = torch.tensor([k for k in range(340) if k not in set(c.tolist())]); assert torch.equal(w[rest], w0[rest])
+
+
+def test_rolled_parts():
+    b = 5; x = torch.arange(b).repeat_interleave(85).float()[:, None]; y = B.rolled(x, b, (1, 2, 3)).view(b, 5, 17)
+    for i in range(b): assert (y[i, :4, :16] == i).all() and (y[i, :4, 16] == (i - 1) % b).all() and (y[i, 4, :16] == (i - 2) % b).all() and y[i, 4, 16] == (i - 3) % b
+    assert torch.equal(B.rolled(x, b, (0, 0, 0)), x)

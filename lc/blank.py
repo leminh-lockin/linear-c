@@ -4,6 +4,7 @@ Same glyph pixels in every condition. T: tight 512x128 page (64 visual tokens). 
 2 x 2: the letters' features come from T or S (does the vision encoder profit from blank patches?) x the language model sees the 21 blank tokens or not.
 Then: the learned position embeddings of the other grid, and a strip on one side only. Fresh validation pages 240 on.
 python -m lc.blank 60 whose: the strip page as it is, but its 21 blank tokens come from another page or from an empty page. Do they carry something about this page?
+python -m lc.blank 60 parts: right column, bottom row and corner of the strip from three different pages, or only one of them from another page.
 """
 import sys
 import numpy as np
@@ -22,7 +23,13 @@ TIGHT, STRIP = (512, 128), (544, 160)
 COND = {"tight": (TIGHT, TIGHT, None), "strip": (STRIP, STRIP, None), "strip_in_encoder_only": (TIGHT, STRIP, None), "strip_in_language_model_only": (STRIP, TIGHT, None),
         "tight_with_strip_positions": (TIGHT, TIGHT, STRIP), "strip_with_tight_positions": (STRIP, STRIP, TIGHT), "right_only": ((640, 128), (640, 128), None), "below_only": ((512, 160), (512, 160), None)}
 WHOSE = {"strip": None, "blank_tokens_of_another_page": "other", "blank_tokens_of_an_empty_page": "empty"}
+PARTS = {"three_donors": (1, 2, 3), "right_from_another": (1, 0, 0), "bottom_from_another": (0, 1, 0), "corner_from_another": (0, 0, 1)}  # how many pages back in the batch
 taps = M.get_vision_interpolation_indices_and_weights
+
+
+def rolled(x, b, back):
+    """Tokens of b strip pages (17 x 5 tokens each), with the right column, bottom row and corner taken from pages `back` places earlier in the batch."""
+    z = x.clone().view(b, 5, 17, -1); y = z.clone(); y[:, :4, 16] = z.roll(back[0], 0)[:, :4, 16]; y[:, 4, :16] = z.roll(back[1], 0)[:, 4, :16]; y[:, 4, 16] = z.roll(back[2], 0)[:, 4, 16]; return y.view(x.shape)
 
 
 def corner(size, unit):
@@ -59,7 +66,9 @@ class Swap:
     def __exit__(self, *a): M.get_vision_interpolation_indices_and_weights = taps; self.v.__dict__.pop("forward", None)
 
     def forward(self, hidden_states, grid_thw=None, **kw):
-        b = len(self.p); src = self.encode(self.p, self.source); full = self.encode({None: self.p, "other": self.p.roll(1, 0), "empty": torch.ones_like(self.p)}[self.whose], self.told); n = self.told[0] * self.told[1] // 1024
+        b = len(self.p)
+        if isinstance(self.whose, tuple): full = self.encode(self.p, STRIP); full.pooler_output = rolled(full.pooler_output, b, self.whose); full.deepstack_features = [rolled(x, b, self.whose) for x in full.deepstack_features]; return full
+        src = self.encode(self.p, self.source); full = self.encode({None: self.p, "other": self.p.roll(1, 0), "empty": torch.ones_like(self.p)}[self.whose], self.told); n = self.told[0] * self.told[1] // 1024
         s, t = corner(self.source, 1).cuda(), corner(self.told, 1).cuda(); per = self.source[0] * self.source[1] // 1024
 
         def mix(a, z):
@@ -69,8 +78,8 @@ class Swap:
 
 def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60; ids = list(range(240, 240 + n)); h = HUMAN["16x16"][0]; atlas = torch.tensor(glyphs.atlas(h[0], 16, 16, *h[1:]))
-    whose = sys.argv[2:] == ["whose"]; cond = {k: (STRIP, STRIP, None, w) for k, w in WHOSE.items()} if whose else {k: (*v, None) for k, v in COND.items()}
-    run, q, m, got = Run("blankwhose" if whose else "blank", conditions=cond, pages=n), Qwen(), {}, {}; first = next(iter(cond))
+    mode = sys.argv[2] if len(sys.argv) > 2 else ""; table = {"": None, "whose": WHOSE, "parts": PARTS}[mode]; cond = {k: (STRIP, STRIP, None, w) for k, w in table.items()} if table else {k: (*v, None) for k, v in COND.items()}
+    run, q, m, got = Run("blank" + mode, conditions=cond, pages=n), Qwen(), {}, {}; first = next(iter(cond))
     for name, (told, source, positions, w) in cond.items():
         rows = []
         for k in range(0, n, 8):
