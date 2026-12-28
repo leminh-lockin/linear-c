@@ -58,3 +58,5 @@
 - No tunnel, inbox or MCP bridge to Muse runs. muse.ai answered a one-line test in the browser. NIGHT-002 does not need it.
 - Reproduction: learned seed 0 on 40 old test pages 0.073 (`results/20261228_130303_e4_test_16x16`), Night 001 0.075 on 120. From now on those pages count as validation.
 - Thinking 2B @ 33e0ad94c327808ebc7d3bbc97e78e600f1eeecd, 4B @ ebb281ec70b05090aa6165b016eac8ec08e71b17, both Apache-2.0. bitsandbytes 0.51.0 added.
+- 4.1, first part (`results/20261228_130540_phase_conditions`, 40 validation pages): on the grid with 64 tokens the human font has CER 0.206; the same pixels on a page with a blank strip (85 tokens) 0.116; moved 4 px as well 0.121. **The gain of the human font comes from blank tokens, not from phase.** Night 001's report said it "reads better off the patch grid"; that explanation was wrong.
+- 4.3 (`results/20261228_130642_errors`), bits per visual token from the confusion matrix: human 16x16 15.8 (moved 13.3, because the page has more tokens), learned 16x16 18.6 to 18.8, human 12x16 19.8, learned 12x16 22.6.

@@ -1,0 +1,20 @@
+{
+ "sources": [
+  "results/20261228_045735_e4_test_16x16",
+  "results/20261228_061117_e4_test_12x16"
+ ],
+ "name": "errors",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/errors.py"
+ ],
+ "commit": "754a055bee767d80ff9c585723ae84e14dec998f",
+ "dirty": true,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}

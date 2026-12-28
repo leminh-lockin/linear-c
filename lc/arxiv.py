@@ -17,8 +17,15 @@ def clean(s):
     return u if len(u) >= 700 and len(t) - len(u) <= 0.01 * len(t) else None
 
 
-def fetch(day, n=1000):
-    q = urllib.parse.urlencode(dict(search_query=f"submittedDate:[{day}0000 TO {day[:6]}302359]", start=0, max_results=n, sortBy="submittedDate", sortOrder="ascending"))
+def fetch(day):
+    """One slice, kept on disk so that a failure never means asking arXiv twice for the same thing."""
+    f = ROOT / f"data/raw_{day}.json"
+    if not f.exists(): f.write_text(json.dumps(download(day))); time.sleep(3.5)
+    return json.loads(f.read_text())
+
+
+def download(day, n=1000):
+    q = urllib.parse.urlencode(dict(search_query=f"submittedDate:[{day}0000 TO {day[:6]}282359]", start=0, max_results=n, sortBy="submittedDate", sortOrder="ascending"))
     for wait in (0, 20, 60):
         time.sleep(wait)
         try:
@@ -41,7 +48,7 @@ def main():
                 keys = {i.split("v")[0], hashlib.sha256(re.sub(r"\W", "", t.lower())[:200].encode()).hexdigest()}
                 if keys & seen: continue
                 seen |= keys; rows.append(dict(id=i, date=date, text=t))
-            print(split, day, len(rows), flush=True); time.sleep(3.5)
+            print(split, day, len(rows), flush=True)
         (ROOT / f"data/arxiv_{split}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
 
 

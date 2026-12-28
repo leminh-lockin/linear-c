@@ -50,3 +50,31 @@
   2. New secondary arm `s20`: same settings, but trained and validated on pages with a random offset of 1 to 15 px (`lc/e3_shift.py`). New check `shift9x6` for all 16x16 arms. Neither enters the PROMISING rule; both decide how the result may be worded.
   3. The style run with learning rate 0.003 is dropped to pay for this. Style is chosen from 0.03 and 0.01.
   4. The decision table is unchanged. Whatever its outcome, a failure under shift goes in the first lines of the report.
+
+---
+
+# Run 002: letters against signs (fixed 2026-12-28 13:20, before any English page was read)
+
+**Question.** With the same 64 visual tokens, which carries English best into a frozen Qwen3-VL-2B-Instruct: small human letters, small learned letters, or fewer, larger learned signs of one or more letters? Does the winner cost fewer tokens than plain text?
+
+- **Text:** arXiv abstracts by first submission date in 2026 (`lc/arxiv.py`): train January to October (18,123), validation November (1,804), test December (1,768). Printable ASCII, single spaces, at least 700 characters. Abstracts found in a later split are removed from the earlier one.
+- **Signs** (`lc/signs.py`): the 95 printable ASCII characters plus merges of the most frequent neighbours in training text, inside one word; a leading space belongs to its word. `data/signs_256.json` sha 3ab33167c850, `data/signs_512.json` sha a326d0f7e80d.
+- **Passage:** the start of an abstract, cut at a word end, at most 256 signs of the 256 set and at most 512 characters, so that every arm can hold it. Unused cells stay white. S512 reads its own, longer passages (same starts), because on the shared passages it would only leave cells empty; its CER is therefore not paired with the other arms.
+- **Page:** 64 visual tokens for every arm, 512 x 128 px for L and S. L: 95 letters in 8 x 16 px cells. S: 16 x 16 px cells. H: any face, size, letter width, line distance, wrapping, darkness, blank strip and page shape (512 x 128, 256 x 256, 1024 x 64) at 64 tokens, chosen on validation (`lc/human2.py`).
+- **Target:** the plain text. One prompt for all arms (`lc/read2.py: PROMPT`).
+- **CER:** edit distance / reference length after collapsing white space to single spaces, capped at 1 per page, greedy generation, cap 410 tokens, batch 8, 8-bit PNG through the official processor. Secondary: without any spaces, because a line break inside a word is not a reading error.
+- **Validation pages:** H is chosen on passages 0 to 99, checkpoints on 100 to 139, fresh validation numbers on 200 and up. **Test:** passages 0 to 119, read once.
+- **Uncertainty:** 95% paired bootstrap over pages, 10,000 draws. **Gain:** mean plain-text tokens of the passage / 64.
+- **Floors:** a blank page, and the page of another passage. **Capacity check:** pages of uniformly random signs. For S the 65,536-entry confusion matrix cannot be estimated from 30,000 signs, so bits per token use the Fano bound from the share of signs read exactly; for L the confusion matrix is used as well.
+- **Training** (`lc/train2.py`): one bitmap per sign, 8-bit straight-through, jitter as in Night 001, Adam, learning rate 0.03 for L and S alike (no tuning for either), 4 pages per step, 70% passages and 30% random signs, same steps for L and S, checkpoint = lowest validation CER.
+- **Order:** S256 seed 0, L seed 0, S256 seed 1, L seed 1, S512 seed 0.
+- **Early check** at 25% of the steps: if S256 is above 60% CER and its loss is flat, grow the set from V = 128 instead.
+
+| Verdict | Requires |
+|---|---|
+| `SIGNS WIN` | S256 has gain of at least 1.5 and CER of at most 5%, and beats both H and L with intervals that exclude zero, in both seeds. S512 is exploratory |
+| `LETTERS SUFFICE` | L has CER of at most 5% with gain above 1, and is as good as or better than the signs |
+| `STOP COMPRESSION` | No learned arm reaches CER of at most 5% with gain above 1 |
+| `INCONCLUSIVE` | Anything else, naming the measurement that would settle it |
+
+**Known before training, from token counts alone.** On 300 validation passages the 256 set holds 1.87 letters per sign and 474.5 characters per page, which is 90.3 text tokens: a gain of **1.41**, below the 1.5 that `SIGNS WIN` requires. That verdict is therefore out of reach on this text whatever the CER. The threshold is not moved. The passages are technical English, which this tokenizer packs well (5.24 characters per token). S512 has a gain of 1.76. Because all arms share the passage, H and L have the same gain of 1.41.

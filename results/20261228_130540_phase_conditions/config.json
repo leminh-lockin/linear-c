@@ -1,0 +1,68 @@
+{
+ "conditions": {
+  "A_grid_64": [
+   512,
+   128,
+   0,
+   0,
+   32
+  ],
+  "B_grid_blank_85": [
+   544,
+   160,
+   0,
+   0,
+   32
+  ],
+  "C_moved4_85": [
+   544,
+   160,
+   4,
+   4,
+   32
+  ],
+  "D_moved4right_31col_64": [
+   512,
+   128,
+   4,
+   0,
+   31
+  ],
+  "D0_grid_31col_64": [
+   512,
+   128,
+   0,
+   0,
+   31
+  ],
+  "E_moved16_85": [
+   544,
+   160,
+   16,
+   16,
+   32
+  ],
+  "E_moved32_85": [
+   544,
+   160,
+   32,
+   32,
+   32
+  ]
+ },
+ "name": "phase_conditions",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/phase.py",
+  "conditions"
+ ],
+ "commit": "754a055bee767d80ff9c585723ae84e14dec998f",
+ "dirty": false,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}

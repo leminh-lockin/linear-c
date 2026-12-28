@@ -1,0 +1,1 @@
+{"cmd":["python","-m","lc.train2","--arm","S512","--seed","0","--steps","3000"],"timeout_min":90}
