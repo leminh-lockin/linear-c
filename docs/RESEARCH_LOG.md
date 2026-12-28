@@ -85,3 +85,8 @@
 ### 16:08
 - **Which blank tokens carry which letters** (`results/20261228_160422_blankparts`, 60 validation pages; Codex 1's proposal). Right column, bottom row and corner of the strip taken from three different pages. The bottom row carries text rows 2 and 8: 294 of 1,217 and 263 of 1,298 wrong letters there are its donor's (24% and 20%), against 30 and 35 for a page not involved. The right column carries part of rows 2 and 4. The corner carries nothing. CER: strip 11.2%, corner foreign 11.3%, right column foreign 16.2%, bottom row foreign 41.5%. Seen for one font, one page shape and one model; why row 2 lies in the bottom row is unknown.
 - S256 seed 0 finished: best validation CER 3.6% at step 1750 (then 3.9 to 5.0%). Mean over 40 pages, minimum of 13 looks. The untrained human font has 1.8% (other validation pages).
+
+### 18:11
+- Learning rate chosen on validation, seed 0, best of 13 looks each: S256 3.64% at 0.03 (4.21% at 0.01), L 4.44% at 0.01 (5.54% at 0.03, before it collapsed). Seed 1: S256 at 0.03, L at 0.01. At 0.01 nothing collapses, but L's validation still jumps between 4 and 11%: a few lost pages decide the mean.
+- Untrained letters of arm L start at 8.1%; the untrained human font H is at 1.8% (other passages). Learned letters start from a worse layout: fixed 8x16 cells.
+- Test order changed for time: clean, 4-bit, capacity, robust, other, bill. The bill was already measured in the rehearsal (24 validation pages).
