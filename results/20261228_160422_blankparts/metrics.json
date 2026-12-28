@@ -1,0 +1,47 @@
+{
+ "status": "complete",
+ "three_donors": {
+  "cer": 0.4490234375,
+  "minus_three_donors": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "runaways": 10,
+  "median": 0.33984375,
+  "tokens": 85
+ },
+ "right_from_another": {
+  "cer": 0.1615234375,
+  "minus_three_donors": [
+   -0.2875,
+   -0.3595052083333333,
+   -0.21848958333333332
+  ],
+  "runaways": 1,
+  "median": 0.140625,
+  "tokens": 85
+ },
+ "bottom_from_another": {
+  "cer": 0.4154296875,
+  "minus_three_donors": [
+   -0.03359375,
+   -0.12597981770833333,
+   0.06484537760416664
+  ],
+  "runaways": 11,
+  "median": 0.28515625,
+  "tokens": 85
+ },
+ "corner_from_another": {
+  "cer": 0.11328125,
+  "minus_three_donors": [
+   -0.3357421875,
+   -0.4028011067708333,
+   -0.27434895833333334
+  ],
+  "runaways": 0,
+  "median": 0.1171875,
+  "tokens": 85
+ }
+}

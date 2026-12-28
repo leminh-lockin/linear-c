@@ -1,0 +1,85 @@
+{
+ "conditions": {
+  "three_donors": [
+   [
+    544,
+    160
+   ],
+   [
+    544,
+    160
+   ],
+   null,
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "right_from_another": [
+   [
+    544,
+    160
+   ],
+   [
+    544,
+    160
+   ],
+   null,
+   [
+    1,
+    0,
+    0
+   ]
+  ],
+  "bottom_from_another": [
+   [
+    544,
+    160
+   ],
+   [
+    544,
+    160
+   ],
+   null,
+   [
+    0,
+    1,
+    0
+   ]
+  ],
+  "corner_from_another": [
+   [
+    544,
+    160
+   ],
+   [
+    544,
+    160
+   ],
+   null,
+   [
+    0,
+    0,
+    1
+   ]
+  ]
+ },
+ "pages": 60,
+ "name": "blankparts",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/blank.py",
+  "60",
+  "parts"
+ ],
+ "commit": "77cc332d7461b52fa64cd0a2080b5ffafc6ac312",
+ "dirty": false,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}
