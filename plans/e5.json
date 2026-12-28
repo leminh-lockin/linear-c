@@ -1,0 +1,42 @@
+{
+ "cell": "16x16",
+ "human": [
+  [
+   "UbuntuSansMono-300",
+   "stretch2",
+   "plain"
+  ],
+  [
+   "UbuntuSansMono",
+   "stretch",
+   "plain"
+  ],
+  [
+   "CourierNewBold",
+   "stretch",
+   "plain"
+  ],
+  [
+   "NotoSans",
+   "native",
+   "plain"
+  ],
+  [
+   "Verdana",
+   "native",
+   "plain"
+  ],
+  [
+   "MesloLGS",
+   "stretch2",
+   "plain"
+  ]
+ ],
+ "learned": {
+  "s0": "results/20261228_021737_e3_shapes_16x16_UbuntuSansMono-300_s0_n1200/g_01000.npy",
+  "s1": "results/20261228_030009_e3_shapes_16x16_UbuntuSansMono-300_s1_n1200/g_01100.npy",
+  "s2": "results/20261228_033140_e3_shapes_16x16_MesloLGS_s2_n1200/g_01200.npy"
+ },
+ "choose": 24,
+ "pages": 60
+}

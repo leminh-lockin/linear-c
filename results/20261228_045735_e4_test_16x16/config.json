@@ -1,0 +1,77 @@
+{
+ "plan": {
+  "split": "test",
+  "pages": 120,
+  "cell": "16x16",
+  "arms": {
+   "human": [
+    "UbuntuSansMono-300",
+    "stretch2",
+    "plain"
+   ],
+   "human2": [
+    "UbuntuSansMono",
+    "stretch",
+    "plain"
+   ],
+   "style": "results/20261228_041332_e3_style_16x16_UbuntuSansMono-300_s0_n1200/g_01200.npy",
+   "s0": "results/20261228_021737_e3_shapes_16x16_UbuntuSansMono-300_s0_n1200/g_01000.npy",
+   "s1": "results/20261228_030009_e3_shapes_16x16_UbuntuSansMono-300_s1_n1200/g_01100.npy",
+   "s2": "results/20261228_033140_e3_shapes_16x16_MesloLGS_s2_n1200/g_01200.npy",
+   "s20": "results/20261228_043526_shift_e3_shapes_16x16_UbuntuSansMono-300_s20_n1200/g_01200.npy"
+  },
+  "noise_like": {
+   "noise0": [
+    "human",
+    "s0",
+    0
+   ]
+  },
+  "shuffle_like": {
+   "shuffle0": [
+    "human",
+    "s0",
+    0
+   ]
+  },
+  "only": {
+   "noise0": [
+    "clean"
+   ],
+   "shuffle0": [
+    "clean"
+   ]
+  },
+  "checks": [
+   "clean",
+   "shift4",
+   "shift9x6",
+   "english",
+   "uuid",
+   "jpeg80",
+   "resize95"
+  ],
+  "sha256": {
+   "style": "d39fc346adb76a6453364b8f7413c7fee0d38aac83051a5aae3b4529acc6e831",
+   "s0": "3c276f96a431758830680d2a0ceae03d818b7b554b8217f8441ddd309ef03c24",
+   "s1": "19a081dde8d017372415800d51386946d07d299b073ed1872d50019b4d00bd1f",
+   "s2": "806535550ed1472158bc88557fa26927cf39a4927ac6dadfe1275b31e96a7969",
+   "s20": "e6ea68f81e4aedb012b179e4ee51edc724649d583359398230c27ac2f8aedff6"
+  }
+ },
+ "name": "e4_test_16x16",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/e4.py",
+  "plans/test16.json"
+ ],
+ "commit": "b90ef9ed1736c92549a2658ca00be448e2d8149e",
+ "dirty": false,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}

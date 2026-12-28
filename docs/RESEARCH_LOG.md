@@ -43,3 +43,5 @@
 - Validation rehearsal, 16 pages: s0 beats the human font on clean (0.062/0.177), JPEG (0.062/0.183), resize (0.098/0.236), UUID (0.040/0.091); loses on shift4 (0.418/0.133) and English (0.080/0.031).
 - Validation diagnosis, 48 pages: human 0.203, learned 0.087, change only in strokes 0.158, only in paper 0.311, learned in black and white 0.951, same values shuffled 1.000, random noise 1.000. The gain needs the exact gray pattern in strokes and paper together.
 - The human font itself reads better at shift4 (0.133 against 0.177), at more tokens (85 against 64).
+- Validation CER at the chosen checkpoint (40 pages, best of 13 looks): seed 2 0.182 -> 0.076; 12x16 seed 0 0.252 -> 0.146; style lr 0.01 0.194 -> 0.168; shift-trained s20 0.141 -> 0.107 (validated on shifted pages, lowest at the last step, so it may not have finished). No training step was skipped in any main run.
+- 04:57: the single 16x16 test run started (`plans/test16.json`, checkpoint hashes inside).

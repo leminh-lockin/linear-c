@@ -1,0 +1,48 @@
+{
+ "split": "test",
+ "pages": 120,
+ "cell": "12x16",
+ "arms": {
+  "human": [
+   "UbuntuSansMono-500",
+   "stretch",
+   "plain"
+  ],
+  "human2": [
+   "TrebuchetMS",
+   "tall2",
+   "plain"
+  ],
+  "s0": "results/20261228_035230_e3_shapes_12x16_UbuntuSansMono-500_s0_n1200/g_01200.npy"
+ },
+ "noise_like": {
+  "noise0": [
+   "human",
+   "s0",
+   0
+  ]
+ },
+ "shuffle_like": {
+  "shuffle0": [
+   "human",
+   "s0",
+   0
+  ]
+ },
+ "only": {
+  "noise0": [
+   "clean"
+  ],
+  "shuffle0": [
+   "clean"
+  ]
+ },
+ "checks": [
+  "clean",
+  "shift4",
+  "jpeg80"
+ ],
+ "sha256": {
+  "s0": "ad844aeaec179f340c98b8d245aeb6bce729f03c088bdea16b1172856f88c9bd"
+ }
+}
