@@ -64,11 +64,12 @@ def env2(newest, split="test"):
     e["PC"], e["PM"], e["BL"] = run("*_phase_conditions", False), run("*_phase_map", False), run("*_blank", False); e["WH"] = run("*_blankwhose", False); e["LA"] = {k: run(f"*_ladder_{k}", False) for k in ("2b4bit", "thinking", "4b")}
     if e["WH"]: from .whose import table; t = table(e["WH"].dir); e["whose"], e["whose_control"] = (t["blank_tokens_of_another_page/" + k] for k in ("page_the_blank_tokens_came_from", "page_not_involved"))
     for k, stage in dict(C="clean", RO="robust", FB="fourbit", OT="other", K="capacity").items(): e[k] = run(f"*_test2_{stage}_{split}")
-    b = newest(f"*_test2_bill_{split}"); e["BI"] = Bill(b) if b else None
+    b = newest(f"*_test2_bill_{split}") or newest("*_test2_bill_val"); e["BI"] = Bill(b) if b else None
     if e["PM"]: e["best_offset"] = lambda arm: min((e["PM"].mean(c, a), c) for c, a in e["PM"].data if a == arm)
     if e["K"]: cap = {a: capacity(e["K"], a, split) for _, a in e["K"].data}; e["cap"] = lambda a: cap[a]
     if e["C"]:
         C = e["C"]; count = tokenizer(); refs = {a: [r["ref"] for r in v.values()] for (c, a), v in C.data.items()}
         gain = {a: float(np.mean([count(t) for t in v])) / C.tokens("clean", a) for a, v in refs.items()}; e["gain"] = lambda a: gain[a]; e["density"] = lambda a: float(np.mean([len(t) for t in refs[a]])) / C.tokens("clean", a)
+        tex = np.array([("$" in C.data["clean", "H"][i]["ref"]) for i in range(C.pages("clean", "H"))]); e["n_tex"] = int(tex.sum()); e["with_tex"] = lambda a: num(C.raw("clean", a)[tex].mean()) + "%"; e["without_tex"] = lambda a: num(C.raw("clean", a)[~tex].mean()) + "%"  # looked at after the test
         pairs = [(a, b) for a in gain if a.startswith("S256") for b in ("H", "L" + a[4:])]; e["verdict"], e["settle"] = verdict({a: C.mean("clean", a) for a in gain}, gain, {(a, b): paired(C.data["clean", a], C.data["clean", b]) for a, b in pairs})
     return e
