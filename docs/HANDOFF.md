@@ -1,22 +1,28 @@
-# Handoff (updated 2026-12-28 06:50)
+# Handoff (2026-12-28 20:10): stopped by Loc, project set aside
 
-**Verdict: PROMISING by the frozen rule, with a serious limit.** See `reports/MORNING.md`.
+**Run 002 verdict: STOP COMPRESSION** (table fixed in advance; clean test read once; Codex 2 reached the same verdict with its own code: `docs/agent_reports/AUDIT_2_codex.md`).
 
-**Verified** (test sets read once; Codex 2 recomputed them: `docs/agent_reports/AUDIT3_codex.md`)
-- 16x16 `results/20261228_045735_e4_test_16x16`: human 19.9%, learned 7.5 / 7.1 / 7.6%. Moved by (4,4): 12.2% against 41 to 54%. Moved by (9,6): 13.9% against about 100%.
-- 12x16 `results/20261228_061117_e4_test_12x16`: human 23.6%, learned 14.2%; moved by (4,4) 17.1% against 15.0%.
-- Matched CER: learned 12x16 14.2% against human 16x16 19.9%, 25% fewer pixels. It does not beat the human font off the grid (12.2%, post hoc, more padding tokens).
-- Trained on moved pages (s20): 10.6 against 12.2% and 11.8 against 13.9% on moved pages; no gain on the normal layout.
-- Cost table `results/20261228_062922_bill_16x16`. Second model `results/20261228_063522_e5_smolvlm2_16x16`: human 21.6%, learned 97 to 100%.
+**Clean test** `results/*_test2_clean_test`, 120 passages, 64 visual tokens, mean CER: human font H 9.8%, learned letters L 9.5 / 9.0%, learned signs S256 8.4 / 7.6%, H512 (human font, longer text) 7.7%. Gain 1.44 (H512 1.76). No learned arm reaches 5%; every paired interval between arms includes 0.
+**4-bit** `results/*_test2_fourbit_test`: H 9.5%, L 12.9 / 12.5%, S256 13.4 / 9.6%. Three of four learned sets are worse than H there. Not audited.
+**Phase A** (validation, `docs/RESEARCH_LOG.md`): the human font gains from blank visual tokens, not from phase. Night 001's explanation was wrong; the correction is in `reports/MORNING.md`.
+**Best lead**: blank tokens carry the page's letters (`lc/blank.py`, `lc/whose.py`, `results/*_blankwhose`, `*_blankparts`). Exploratory: one font, one model, 60 validation pages, not repeated.
 
-**Rebuild the reports**: edit `reports/src/*.md`, then `.venv/bin/python -m lc.report` (fills every number from raw pages.jsonl). Figures: `lc.plot_curve`, `lc.picture`.
+**Not done**
+- Test stages capacity (one of four arms read; the stage starts over), robust (JPEG, resize), other (shuffled words, code, UUID), bill (exists for 24 validation pages: `*_test2_bill_val`, with an L checkpoint that was not chosen).
+- The repeat of the blank-token finding. Its pass mark is in `docs/PROTOCOL.md` (20:01).
+- The section 5.4 control `lc.direct` (never run on the GPU). S512 was cut.
+- Audit 2, part 2: task ready in `.night/tasks/AUDIT_2B.md` (local file, not in git).
+- `reports/MORNING-002.md` and the new page of `docs/HOC.md`: only drafts, `reports/drafts/MORNING-002.md` and `HOC-002.md`. Placeholders `@@MISSING@@` and `@@AUDITB@@` are open.
 
-**Next action**: train longer on moved pages (command at the end of `reports/MORNING.md`).
+**Resume**
+1. The remaining jobs wait in `queue/*.json`. Remove the stop marks, then start the queue:
+   `rm -f .night/STOP .night/STOP_NEW_JOBS && tmux new -d -s lc-queue '.venv/bin/python scripts/queue.py'`
+   To repeat only the blank-token finding (about 4 minutes):
+   `.venv/bin/python -m lc.blank 60 parts 300 1 && .venv/bin/python -m lc.whose parts`
+2. Do not run `lc.test2 clean` again: it refuses (`results/test2_clean.reserved`), and the test passages are now seen.
+3. Fill the two placeholders, move the drafts into `reports/src/` (append `HOC-002.md` to `HOC.md`), run `.venv/bin/python -m lc.report`.
+4. Do not edit `lc/{train2,signs,render,read2,learn,vlm,e3}.py` before the test stages are done: `lc.test2` checks that all arms were trained with the same code.
 
-**Open doubts**
-- Is anything left of the gain for a reader that never sees aligned letters? s20 stopped while still improving.
-- 12x16 has one seed. The style control has four global settings, not four per letter.
-- Why does the human font read worse when it sits exactly on the patch grid?
-- The test pages 0 to 119 have now been seen. A new claim needs new test pages.
+**Checkpoints on this disk**: every training run `results/*_t2_*` keeps `last.pt` (resumable) and `g_*.npy` (the signs at each validation). Chosen: S256 s0 step 1750 and s1 step 2750 (rate 0.03), L s0 and s1 step 1200 (rate 0.01). `last.pt` is not in git.
 
-**Other machines and accounts**: the Muse connection is closed with `lc/muse_bridge/up.sh stop`; Loc must turn off the schedule `muse-inbox-worker`.
+**Loc**: the schedule `Muse Inbox worker` at muse.ai still runs every minute; only you can turn it off.

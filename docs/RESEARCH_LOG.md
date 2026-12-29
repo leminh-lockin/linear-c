@@ -96,3 +96,6 @@
 - Audit 2 (Codex 2, own code, `docs/agent_reports/AUDIT_2_codex.md`): same verdict, all point estimates agree; interval ends differ by up to 0.13 points because of another random seed.
 - **After the test (post hoc).** Medians are 0.0% (H) and 1.0 to 1.7% (learned). The mean comes from 7 to 9 pages per arm that end in a loop. 23 of 120 test passages contain `$` (LaTeX): there CER is 27 to 38% in every arm, elsewhere 2 to 4%. H was chosen on 60 validation passages of which 6 contain `$`, so validation (1.8%) was much too kind. A 5% line on the mean is not met by the human font either.
 - Run inventory: 8 training folders. Chosen: S256 s0 and s1 at 0.03, L s0 and s1 at 0.01. Not chosen: L s0 at 0.03 (5.54%, collapsed), S256 s0 at 0.01 (4.21%). A 40-step smoke run. `20261228_165823_t2_S256_s1_n3000` was stopped after 45 steps and is superseded by the run that resumed from it at step 0.
+
+### 20:06, stopped by Loc
+- Everything stopped at Loc's request; the project is set aside. The capacity stage was interrupted and has to start over. State and how to resume: `docs/HANDOFF.md`.
