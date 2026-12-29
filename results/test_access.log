@@ -2,3 +2,4 @@
 2026-12-28 06:11:19 20261228_061117_e4_test_12x16 ['human', 'human2', 'noise0', 's0', 'shuffle0'] ['clean', 'shift4', 'jpeg80'] pages=120
 2026-12-28 06:38:47 20261228_063522_e5_smolvlm2_16x16 ['human', 's0', 's1', 's2'] second model pages=60
 2026-12-28 13:03:05 20261228_130303_e4_test_16x16 ['human', 's0'] ['clean'] pages=40
+2026-12-28 19:29:44 20261228_192944_test2_clean_test arms=['L_s0', 'L_s1', 'S256_s0', 'S256_s1'] pages=0+120

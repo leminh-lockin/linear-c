@@ -1,0 +1,65 @@
+{
+ "stage": "clean",
+ "without": [
+  "S512_s0"
+ ],
+ "split": "test",
+ "pages": 120,
+ "first": 0,
+ "H": {
+  "font": "Lato",
+  "squeeze": 0.85,
+  "W": 512,
+  "H": 128,
+  "pitch": 0.9,
+  "by": "word",
+  "dark": 1,
+  "blank": 0,
+  "track": 0.02,
+  "snap": false
+ },
+ "H512": {
+  "font": "Lato",
+  "squeeze": 0.85,
+  "W": 512,
+  "H": 128,
+  "pitch": 1.0,
+  "by": "word",
+  "dark": 1.0,
+  "blank": 0,
+  "track": 0.04,
+  "snap": false
+ },
+ "arms": {
+  "L_s0": "results/20261228_165953_t2_L_s0_n2400/g_01200.npy",
+  "L_s1": "results/20261228_185246_t2_L_s1_n2400/g_01200.npy",
+  "S256_s0": "results/20261228_152210_t2_S256_s0_n3000/g_01750.npy",
+  "S256_s1": "results/20261228_181123_t2_S256_s1_n3000/g_02750.npy"
+ },
+ "sha256": {
+  "L_s0": "f504f9e5fc63a56dfa3217a30e18971fd637f58b232bb45b929be179c19e320f",
+  "L_s1": "3e0867ff99dd26a357026f8c9420031af3c40c755fd249c21c86d778fc78a500",
+  "S256_s0": "1a5c4c1c6a7f3c2baabe331e2a755ca0ea582443c1f86af9cb5e9e1e905ffb55",
+  "S256_s1": "8975e1bf74f9824eb69e41c099611f371a238e634202f1af784a9431570e9ba5"
+ },
+ "prompt": "The image shows a passage of English text. Transcribe it exactly on one line. Output only the text.",
+ "name": "test2_clean_test",
+ "argv": [
+  "/home/leminhloc/projects/linear-c/lc/test2.py",
+  "clean",
+  "--split",
+  "test",
+  "--without",
+  "S512_s0"
+ ],
+ "commit": "cd4db82ea707aa1395f79afa1bd0d750eef9bfb9",
+ "dirty": false,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.1",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}
