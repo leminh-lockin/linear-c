@@ -60,6 +60,8 @@ def test_tracking_and_snapping_keep_the_text_on_the_page():
 
 
 def test_no_ink_is_cut_at_the_top_or_left():
+    from lc.runs import ROOT
+    if not (ROOT / "data/arxiv_val.jsonl").exists(): import pytest; pytest.skip("run python -m lc.arxiv first")
     from lc.signs import passage
     for font, kw in (("Lato-Medium", dict(W=1024, H=64, pitch=.85, snap=True)), ("Verdana", {})):
         for i in (2, 16, 58, 65):

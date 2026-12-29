@@ -28,6 +28,8 @@ def test_unknown_stage_is_refused():
 
 
 def test_shuffled_words_keep_the_words():
+    from lc.runs import ROOT
+    if not (ROOT / "data/arxiv_val.jsonl").exists(): import pytest; pytest.skip("run python -m lc.arxiv first")
     from lc import signs as S
     p = [S.passage("val", i) for i in range(120)]; q = T.shuffled(p); assert all(a != b and sorted(a.split(" ")) == sorted(b.split(" ")) for a, b in zip(p, q))
 

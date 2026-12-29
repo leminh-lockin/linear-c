@@ -80,6 +80,8 @@ Learn 16x16 letters, about 25 minutes:
 
 The human fonts come from the system, mainly Ubuntu's; a few small ones are in `fonts/`. Learned bitmaps and checkpoints are not in the repository, so the English experiment (`lc/train2.py`, `lc/test2.py`) first needs the text from `lc.arxiv` and the letters above; `S0` in `lc/train2.py` must point to them.
 
+Run the tests on the CPU with `HF_HUB_OFFLINE=1 .venv/bin/python -m pytest -q` once the model is downloaded. Tests that need the arXiv text or finished runs are skipped without them.
+
 ## Find your way
 
 | Path | What is there |
