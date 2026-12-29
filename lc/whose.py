@@ -9,10 +9,10 @@ import numpy as np
 from .confusion import align
 from .runs import ROOT
 
-FIRST, BATCH, NAME = 240, 8, "blank_tokens_of_another_page"
+BATCH, NAME = 8, "blank_tokens_of_another_page"
 
 
-def donor(i, ids, back=1): b = [j for j in ids if (j - FIRST) // BATCH == (i - FIRST) // BATCH]; return b[(b.index(i) - back) % len(b)]
+def donor(i, ids, back=1): b = [j for j in ids if (j - ids[0]) // BATCH == (i - ids[0]) // BATCH]; return b[(b.index(i) - back) % len(b)]
 
 
 def counts(ref, text, other):

@@ -5,6 +5,7 @@ Same glyph pixels in every condition. T: tight 512x128 page (64 visual tokens). 
 Then: the learned position embeddings of the other grid, and a strip on one side only. Fresh validation pages 240 on.
 python -m lc.blank 60 whose: the strip page as it is, but its 21 blank tokens come from another page or from an empty page. Do they carry something about this page?
 python -m lc.blank 60 parts: right column, bottom row and corner of the strip from three different pages, or only one of them from another page.
+python -m lc.blank 60 parts 300 1: the same on fresh pages from 300 on with the second human font, to repeat the finding.
 """
 import sys
 import numpy as np
@@ -77,9 +78,9 @@ class Swap:
 
 
 def main():
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 60; ids = list(range(240, 240 + n)); h = HUMAN["16x16"][0]; atlas = torch.tensor(glyphs.atlas(h[0], 16, 16, *h[1:]))
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 60; first_page = int(sys.argv[3]) if len(sys.argv) > 3 else 240; font = int(sys.argv[4]) if len(sys.argv) > 4 else 0; ids = list(range(first_page, first_page + n)); h = HUMAN["16x16"][font]; atlas = torch.tensor(glyphs.atlas(h[0], 16, 16, *h[1:]))
     mode = sys.argv[2] if len(sys.argv) > 2 else ""; table = {"": None, "whose": WHOSE, "parts": PARTS}[mode]; cond = {k: (STRIP, STRIP, None, w) for k, w in table.items()} if table else {k: (*v, None) for k, v in COND.items()}
-    run, q, m, got = Run("blank" + mode, conditions=cond, pages=n), Qwen(), {}, {}; first = next(iter(cond))
+    run, q, m, got = Run("blank" + mode, conditions=cond, pages=n, first_page=first_page, font=h), Qwen(), {}, {}; first = next(iter(cond))
     for name, (told, source, positions, w) in cond.items():
         rows = []
         for k in range(0, n, 8):
