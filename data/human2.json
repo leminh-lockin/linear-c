@@ -1,0 +1,20 @@
+{
+ "run": "20261228_131545_human2",
+ "H": {
+  "font": "Lato-Medium",
+  "squeeze": 1.0,
+  "W": 256,
+  "H": 256,
+  "pitch": 1.0,
+  "dark": 1.0,
+  "blank": 0
+ },
+ "L": [
+  "MesloLGS",
+  1.0
+ ],
+ "S": [
+  "UbuntuSansMono",
+  1.0
+ ]
+}

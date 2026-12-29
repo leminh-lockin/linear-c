@@ -1,0 +1,31 @@
+{
+ "runs": [
+  "20261228_131545_human2",
+  "20261228_133017_human3",
+  "20261228_150557_human4"
+ ],
+ "H": {
+  "font": "Lato",
+  "squeeze": 0.85,
+  "W": 512,
+  "H": 128,
+  "pitch": 0.9,
+  "by": "word",
+  "dark": 1,
+  "blank": 0,
+  "track": 0.02,
+  "snap": false
+ },
+ "H512": {
+  "font": "Lato",
+  "squeeze": 0.85,
+  "W": 512,
+  "H": 128,
+  "pitch": 1.0,
+  "by": "word",
+  "dark": 1.0,
+  "blank": 0,
+  "track": 0.04,
+  "snap": false
+ }
+}
