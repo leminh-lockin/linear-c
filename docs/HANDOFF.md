@@ -23,6 +23,6 @@
 3. Fill the two placeholders, move the drafts into `reports/src/` (append `HOC-002.md` to `HOC.md`), run `.venv/bin/python -m lc.report`.
 4. Do not edit `lc/{train2,signs,render,read2,learn,vlm,e3}.py` before the test stages are done: `lc.test2` checks that all arms were trained with the same code.
 
-**Checkpoints on this disk**: every training run `results/*_t2_*` keeps `last.pt` (resumable) and `g_*.npy` (the signs at each validation). Chosen: S256 s0 step 1750 and s1 step 2750 (rate 0.03), L s0 and s1 step 1200 (rate 0.01). `last.pt` is not in git.
+**Checkpoints on this disk**: every training run `results/*_t2_*` keeps `last.pt` (resumable) and `g_*.npy` (the signs at each validation). Chosen: S256 s0 step 1750 and s1 step 2750 (rate 0.03), L s0 and s1 step 1200 (rate 0.01). Neither file type is in git (`.gitignore`): they exist only on this disk, so do not delete `results/` (57 MB).
 
 **Loc**: the schedule `Muse Inbox worker` at muse.ai still runs every minute; only you can turn it off.
