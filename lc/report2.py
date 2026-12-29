@@ -66,6 +66,7 @@ def env2(newest, split="test"):
     for k, stage in dict(C="clean", RO="robust", FB="fourbit", OT="other", K="capacity").items(): e[k] = run(f"*_test2_{stage}_{split}")
     b = newest(f"*_test2_bill_{split}") or newest("*_test2_bill_val"); e["BI"] = Bill(b) if b else None
     if e["PM"]: e["best_offset"] = lambda arm: min((e["PM"].mean(c, a), c) for c, a in e["PM"].data if a == arm)
+    if e["C"] and e["FB"]: e["quant"] = lambda a: span(paired(e["FB"].data["fourbit", a], e["C"].data["clean", a]))  # 4-bit minus normal, same pages
     if e["K"]: cap = {a: capacity(e["K"], a, split) for _, a in e["K"].data}; e["cap"] = lambda a: cap[a]
     if e["C"]:
         C = e["C"]; count = tokenizer(); refs = {a: [r["ref"] for r in v.values()] for (c, a), v in C.data.items()}

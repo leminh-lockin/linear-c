@@ -1,4 +1,4 @@
-@@LEAD@@
+**{{verdict}}.** Không bộ chữ hay ký hiệu học được nào xuống tới 5% lỗi trên test: tốt nhất là {{C.cer('clean','S256_s1')}}, và không bộ nào hơn chữ in thường một cách chắc chắn. **Chạy model ở 4-bit thì mã học được mất luôn lợi thế nhỏ còn lại**: ba trong bốn bộ kém chữ thường rõ rệt, ví dụ S256 seed 0 sai {{FB.cer('fourbit','S256_s0')}} so với {{FB.cer('fourbit','H')}}; chữ thường gần như không đổi về trung bình. Bỏ hướng tiết kiệm token bằng chữ học được với model này.
 
 # Báo cáo Run 002: chữ cái hay ký hiệu? (28/12/2026)
 
@@ -20,7 +20,12 @@
 
 Chênh lệch theo cặp trang (điểm phần trăm, âm là nhánh đầu tốt hơn): L − H: {{C.diff('clean','L_s0','H')}} và {{C.diff('clean','L_s1','H')}}. S256 − H: {{C.diff('clean','S256_s0','H')}} và {{C.diff('clean','S256_s1','H')}}. S256 − L: {{C.diff('clean','S256_s0','L_s0')}} và {{C.diff('clean','S256_s1','L_s1')}}.
 
-@@READ@@
+**Đọc bảng này thế nào**
+
+- **Học không giúp được gì đo được.** S256 trông thấp hơn H khoảng hai điểm, nhưng cả sáu khoảng tin cậy đều chứa 0.
+- **Chữ thường tiết kiệm hơn.** H512 chứa đoạn dài hơn trong cùng 64 token (gain {{round(gain('H512'),2)}} so với {{round(gain('S256_s0'),2)}}) mà lỗi vẫn ngang ({{C.cer('clean','H512')}}), không cần huấn luyện.
+- **Số trung bình do vài trang quyết định.** Trung vị chỉ 0 đến 2%; mỗi nhánh có 7 đến 9 trang mà model lặp mãi một cụm. Phân tích sau khi đã xem test: {{n_tex}} trang có công thức LaTeX sai {{with_tex('H')}} ở H và {{with_tex('S256_s1')}} ở S256 seed 1; các trang còn lại {{without_tex('H')}} và {{without_tex('S256_s1')}}. Phán quyết vẫn theo số trung bình, như đã chốt trước.
+- **Validation đã quá lạc quan.** H chỉ sai 1,8% ở 60 trang dùng để chọn font, vì trong đó chỉ có 6 trang LaTeX.
 
 ![Cùng một đoạn ở H, L và S](run002_passage.png)
 
@@ -33,6 +38,7 @@ Chênh lệch theo cặp trang (điểm phần trăm, âm là nhánh đầu tố
 | CER | H | L seed 0 / 1 | S256 seed 0 / 1 |
 |---|---|---|---|
 | Model 4-bit | {{FB.cer('fourbit','H')}} | {{FB.cer('fourbit','L_s0')}} / {{FB.cer('fourbit','L_s1')}} | {{FB.cer('fourbit','S256_s0')}} / {{FB.cer('fourbit','S256_s1')}} |
+| *4-bit trừ bình thường, điểm* | {{quant('H')}} | {{quant('L_s0')}} / {{quant('L_s1')}} | {{quant('S256_s0')}} / {{quant('S256_s1')}} |
 | JPEG 80 | {{RO.cer('jpeg80','H')}} | {{RO.cer('jpeg80','L_s0')}} / {{RO.cer('jpeg80','L_s1')}} | {{RO.cer('jpeg80','S256_s0')}} / {{RO.cer('jpeg80','S256_s1')}} |
 | Thu nhỏ 5% rồi phóng lại | {{RO.cer('resize95','H')}} | {{RO.cer('resize95','L_s0')}} / {{RO.cer('resize95','L_s1')}} | {{RO.cer('resize95','S256_s0')}} / {{RO.cer('resize95','S256_s1')}} |
 | Cùng từ, xáo thứ tự | {{OT.cer('words','H')}} | {{OT.cer('words','L_s0')}} | {{OT.cer('words','S256_s0')}} |
@@ -54,4 +60,30 @@ Chênh lệch theo cặp trang (điểm phần trăm, âm là nhánh đầu tố
 4. **Mã thuộc về patch 16 px:** dời đúng 16 px vẫn đọc được ({{PC.cer('E_moved16_85','s0')}}), dời 4 px thì hỏng ({{PC.cer('C_moved4_85','s0')}}).
 5. **Chuyển model (chữ Night 001, so với font tốt nhất của chính model đó, 64 token).** 2B 4-bit: {{LA['2b4bit'].cer('clean','s0')}} / {{LA['2b4bit'].cer('clean','human')}}, còn lợi thế. 2B-Thinking: {{LA['thinking'].cer('clean','s0')}} / {{LA['thinking'].cer('clean','human')}}, mất lợi thế rõ ràng. 4B: {{LA['4b'].cer('clean','s0')}} / {{LA['4b'].cer('clean','human')}}, chỉ còn hai điểm. Gọi đúng là **mã cho một checkpoint**, đọc được trong cùng họ nhưng không còn tốt hơn hẳn.
 
-@@REST@@
+## 4. Những gì run này chưa chứng minh
+
+- Không loại trừ một lợi thế nhỏ của ký hiệu: 120 trang và hai seed chưa đủ để thấy chênh lệch cỡ hai điểm.
+- `SIGNS WIN` đã ngoài tầm với từ đầu: gain trên abstract là {{round(gain('H'),2)}}, dưới mức 1,5. Mình ghi điều này trước khi huấn luyện và không dời ngưỡng.
+- "Chữ nhỏ tiết kiệm token" không phải phát hiện của mình. [FICO](https://aclanthology.org/2026.findings-acl.1758/) đã đo cùng model này: 34% lỗi trên trang khoảng 1.600 token. Trang của mình ngắn hơn nhiều (khoảng 90 token), nên đừng suy ra cho tài liệu dài.
+- Chuyện token trắng mới thấy ở một font, một kiểu trang, một model, trên validation. Gần nhất là [2612.06293](https://arxiv.org/abs/2612.06293), về thông tin vật thể nằm trong token xung quanh nó.
+- S512 và phép thử "bỏ qua pixel" (§5.4) không chạy vì thiếu giờ.
+@@MISSING@@
+
+## 5. Audit và agent
+
+- **Lỗi huấn luyện.** Với learning rate 0,03, cả hai nhánh từng đột ngột thành không đọc được; L seed 0 không hồi lại. Trước khi mở test, mình cho L và S cùng hai mức learning rate rồi chọn trên validation. L được lợi 1,1 điểm, S không đổi.
+- **Codex 1 (audit 1, đáng tiền nhất).** Tìm ra phép đo dung lượng vẽ sai ký hiệu, và một kiểu chữ thường tốt hơn hẳn của mình (3,1% xuống 1,8%). Nó cũng nghĩ ra phép thử ba trang cho token trắng.
+- **Codex 2 (audit 2).** Tính lại từ dữ liệu thô bằng code riêng, không biết kết luận của mình: cùng phán quyết, các số khớp. @@AUDITB@@
+- **Muse.** Ba lượt tìm tài liệu; số nó trích đều đúng khi mình đối chiếu toàn văn, nhưng nó sót một bài (FocusVTC). **Kiro**: xác nhận không có bug ở phép thử token trắng; ý tưởng còn lại ít dùng được.
+
+## 6. Bước tiếp theo
+
+Theo §7: không dành thêm đêm nào cho việc tiết kiệm token với model này. Còn lại là một bài đo lường, và **Night 001 cộng Phase A chưa đủ cho bài đó**. Phần đáng theo nhất là token trắng: encoder viết chữ của trang vào các token trắng bên cạnh, và model đọc được chúng. Trước hết phải lặp lại trên trang mới với font thứ hai, khoảng 4 phút:
+
+```bash
+.venv/bin/python -m lc.blank 60 parts 300 1 && .venv/bin/python -m lc.whose parts
+```
+
+Nếu ở hàng 2 và hàng 8, chữ sai không còn trùng với trang cho token hàng dưới (lần đầu: 20 đến 24%, trang không liên quan khoảng 3%), thì bỏ luôn hướng này. Nếu lặp lại được, làm tiếp trên 4B.
+
+**Nhờ Loc một việc:** tắt lịch `Muse Inbox worker` ở muse.ai, nó vẫn chạy mỗi phút mà không còn nối vào đâu.
